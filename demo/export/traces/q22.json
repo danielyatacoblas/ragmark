@@ -1,0 +1,382 @@
+{
+  "id": "q22",
+  "title": "¿Dónde debe ir el bloque que se quiere cachear?",
+  "source": "synthetic",
+  "input": "¿Dónde debe ir el bloque que se quiere cachear?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.089,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "dd32d1e75a3fcebe",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "Cuándo se aprovecha"
+            ],
+            "score": 13.294336,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 5.44697,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 4.497563,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 3.620379,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "30bf17d3cbb591e4",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "La fórmula"
+            ],
+            "score": 3.59615,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 3.582259,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 3.197494,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 3.018263,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Indexado"
+            ],
+            "score": 2.853769,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 2.605418,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.089,
+      "duration_ms": 0.99,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "dd32d1e75a3fcebe",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "Cuándo se aprovecha"
+            ],
+            "score": 0.386332,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.287537,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.269504,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.268543,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.26157,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "a2e2dc381f53cca1",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Un solo archivo"
+            ],
+            "score": 0.25569,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.248554,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "875d35e5adeddee7",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas"
+            ],
+            "score": 0.244034,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "6f91071ed4bb82ee",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers"
+            ],
+            "score": 0.243374,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.184534,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.079,
+      "duration_ms": 0.088,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "dd32d1e75a3fcebe",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "Cuándo se aprovecha"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 13.294336,
+              "bm25_rank": 1.0,
+              "vector": 0.386332,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.031754,
+            "scores": {
+              "bm25": 3.620379,
+              "bm25_rank": 4.0,
+              "vector": 0.287537,
+              "vector_rank": 2.0,
+              "rrf": 0.031754
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.031746,
+            "scores": {
+              "bm25": 4.497563,
+              "bm25_rank": 3.0,
+              "vector": 0.269504,
+              "vector_rank": 3.0,
+              "rrf": 0.031746
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.031514,
+            "scores": {
+              "bm25": 5.44697,
+              "bm25_rank": 2.0,
+              "vector": 0.26157,
+              "vector_rank": 5.0,
+              "rrf": 0.031514
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.030777,
+            "scores": {
+              "bm25": 3.582259,
+              "bm25_rank": 6.0,
+              "vector": 0.268543,
+              "vector_rank": 4.0,
+              "rrf": 0.030777
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.167,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "El bloque cacheado debe ir al principio del prompt. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 318,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 3.83e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "El bloque cacheado debe ir al principio del prompt. [1]",
+  "metrics": {
+    "latency_ms": 1.167,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 3.83e-05
+  }
+}

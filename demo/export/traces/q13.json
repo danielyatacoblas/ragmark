@@ -1,0 +1,384 @@
+{
+  "id": "q13",
+  "title": "¿Vale la pena un reranker en una base chica?",
+  "source": "synthetic",
+  "input": "¿Vale la pena un reranker en una base chica?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.232,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "02bc19fdf19b0097",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cuándo vale la pena"
+            ],
+            "score": 9.560204,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "e79e3e0febcf6200",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda"
+            ],
+            "score": 5.042911,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 4.94523,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cómo puntúa"
+            ],
+            "score": 4.744345,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "6f91071ed4bb82ee",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers"
+            ],
+            "score": 3.754613,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 3.747755,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "0d00f2c42803c7e6",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Verificación"
+            ],
+            "score": 3.495376,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 3.494015,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 3.494015,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "f843d03d0feeb84d",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Ventana fija"
+            ],
+            "score": 3.053496,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.232,
+      "duration_ms": 1.013,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "30bf17d3cbb591e4",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "La fórmula"
+            ],
+            "score": 0.385303,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "02bc19fdf19b0097",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cuándo vale la pena"
+            ],
+            "score": 0.334668,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "81f868a879009afe",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "Duración"
+            ],
+            "score": 0.309186,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "0d00f2c42803c7e6",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Verificación"
+            ],
+            "score": 0.291832,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cómo puntúa"
+            ],
+            "score": 0.266345,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.264694,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "8f8338332473cc39",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Relevancia y corrección"
+            ],
+            "score": 0.25975,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.252058,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 0.222383,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "d06a1d422114dddd",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion"
+            ],
+            "score": 0.216095,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.2449999999999999,
+      "duration_ms": 0.112,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "02bc19fdf19b0097",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cuándo vale la pena"
+            ],
+            "score": 0.032522,
+            "scores": {
+              "bm25": 9.560204,
+              "bm25_rank": 1.0,
+              "vector": 0.334668,
+              "vector_rank": 2.0,
+              "rrf": 0.032522
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cómo puntúa"
+            ],
+            "score": 0.03101,
+            "scores": {
+              "bm25": 4.744345,
+              "bm25_rank": 4.0,
+              "vector": 0.266345,
+              "vector_rank": 5.0,
+              "rrf": 0.03101
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "0d00f2c42803c7e6",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Verificación"
+            ],
+            "score": 0.03055,
+            "scores": {
+              "bm25": 3.495376,
+              "bm25_rank": 7.0,
+              "vector": 0.291832,
+              "vector_rank": 4.0,
+              "rrf": 0.03055
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.029857,
+            "scores": {
+              "bm25": 3.747755,
+              "bm25_rank": 6.0,
+              "vector": 0.252058,
+              "vector_rank": 8.0,
+              "rrf": 0.029857
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "81f868a879009afe",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "Duración"
+            ],
+            "score": 0.029572,
+            "scores": {
+              "bm25": 2.919948,
+              "bm25_rank": 13.0,
+              "vector": 0.309186,
+              "vector_rank": 3.0,
+              "rrf": 0.029572
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.357,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "El reranker solo se aplica a unos pocos candidatos, por ejemplo 20 o 30. [1] La frecuencia se satura: repetir una palabra diez veces no vale diez veces más. [2]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 344,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 5.44e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "El reranker solo se aplica a unos pocos candidatos, por ejemplo 20 o 30. [1] La frecuencia se satura: repetir una palabra diez veces no vale diez veces más. [2]",
+  "metrics": {
+    "latency_ms": 1.357,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 5.44e-05
+  }
+}

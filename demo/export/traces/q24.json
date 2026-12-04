@@ -1,0 +1,385 @@
+{
+  "id": "q24",
+  "title": "¿Por qué conviene fijar la versión de sqlite-vec?",
+  "source": "synthetic",
+  "input": "¿Por qué conviene fijar la versión de sqlite-vec?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.112,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 18.808511,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "a2e2dc381f53cca1",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Un solo archivo"
+            ],
+            "score": 5.825057,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 5.246632,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "0d00f2c42803c7e6",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Verificación"
+            ],
+            "score": 4.912604,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "e79e3e0febcf6200",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda"
+            ],
+            "score": 4.342133,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "ac19637e8d3413f2",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Cuándo elegirlo"
+            ],
+            "score": 3.878458,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 3.537058,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 3.047714,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 2.982148,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 2.78188,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.112,
+      "duration_ms": 0.889,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 0.54064,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.345157,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "8f8338332473cc39",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Relevancia y corrección"
+            ],
+            "score": 0.341272,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.3251,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 0.309912,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 0.307259,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "1e75478ca0fe2e59",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Recursiva"
+            ],
+            "score": 0.303456,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.28988,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.28131,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.279874,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.0010000000000001,
+      "duration_ms": 0.109,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 18.808511,
+              "bm25_rank": 1.0,
+              "vector": 0.54064,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 0.031025,
+            "scores": {
+              "bm25": 5.246632,
+              "bm25_rank": 3.0,
+              "vector": 0.307259,
+              "vector_rank": 6.0,
+              "rrf": 0.031025
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 0.03031,
+            "scores": {
+              "bm25": 3.537058,
+              "bm25_rank": 7.0,
+              "vector": 0.309912,
+              "vector_rank": 5.0,
+              "rrf": 0.03031
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.030118,
+            "scores": {
+              "bm25": 2.982148,
+              "bm25_rank": 9.0,
+              "vector": 0.3251,
+              "vector_rank": 4.0,
+              "rrf": 0.030118
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "8f8338332473cc39",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Relevancia y corrección"
+            ],
+            "score": 0.029031,
+            "scores": {
+              "bm25": 2.1309,
+              "bm25_rank": 16.0,
+              "vector": 0.341272,
+              "vector_rank": 3.0,
+              "rrf": 0.029031
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.11,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Es software joven, anterior a la versión 1, así que conviene fijar la versión. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 322,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.22e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Es software joven, anterior a la versión 1, así que conviene fijar la versión. [1]",
+  "metrics": {
+    "latency_ms": 1.11,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.22e-05
+  }
+}

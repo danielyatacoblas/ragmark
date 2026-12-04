@@ -1,0 +1,386 @@
+{
+  "id": "q11",
+  "title": "¿Qué pasa si los fragmentos son demasiado grandes?",
+  "source": "synthetic",
+  "input": "¿Qué pasa si los fragmentos son demasiado grandes?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.197,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "c3a2c340121cec2e",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Tamaño"
+            ],
+            "score": 7.320603,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Indexado"
+            ],
+            "score": 5.280025,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "dafa94c864671f25",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Un umbral práctico"
+            ],
+            "score": 5.228009,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 4.805208,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "1c953c773ccd6936",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Formato"
+            ],
+            "score": 4.520517,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 4.068712,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 4.015986,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 3.929285,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 3.47224,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 3.109694,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.197,
+      "duration_ms": 2.137,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Indexado"
+            ],
+            "score": 0.287196,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.282099,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.26578,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.265664,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "88ffc681cdeec2ff",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cuándo funciona mejor"
+            ],
+            "score": 0.256076,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.232987,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "f843d03d0feeb84d",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Ventana fija"
+            ],
+            "score": 0.232658,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 0.228637,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.22783,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.213456,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 2.334,
+      "duration_ms": 0.097,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Indexado"
+            ],
+            "score": 0.032522,
+            "scores": {
+              "bm25": 5.280025,
+              "bm25_rank": 2.0,
+              "vector": 0.287196,
+              "vector_rank": 1.0,
+              "rrf": 0.032522
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.031754,
+            "scores": {
+              "bm25": 4.805208,
+              "bm25_rank": 4.0,
+              "vector": 0.282099,
+              "vector_rank": 2.0,
+              "rrf": 0.031754
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.030579,
+            "scores": {
+              "bm25": 3.929285,
+              "bm25_rank": 8.0,
+              "vector": 0.26578,
+              "vector_rank": 3.0,
+              "rrf": 0.030579
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.03055,
+            "scores": {
+              "bm25": 4.015986,
+              "bm25_rank": 7.0,
+              "vector": 0.265664,
+              "vector_rank": 4.0,
+              "rrf": 0.03055
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "c3a2c340121cec2e",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Tamaño"
+            ],
+            "score": 0.030282,
+            "scores": {
+              "bm25": 7.320603,
+              "bm25_rank": 1.0,
+              "vector": 0.207984,
+              "vector_rank": 12.0,
+              "rrf": 0.030282
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 2.431,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "El indexado se paga una vez: embeddings de todos los fragmentos y, si se usa, el contexto generado para cada fragmento. [1] Fragmentos muy grandes diluyen la información relevante y gastan más tokens en la respuesta. [5]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 286,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 5.61e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "El indexado se paga una vez: embeddings de todos los fragmentos y, si se usa, el contexto generado para cada fragmento. [1] Fragmentos muy grandes diluyen la información relevante y gastan más tokens en la respuesta. [5]",
+  "metrics": {
+    "latency_ms": 2.431,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 5.61e-05
+  }
+}

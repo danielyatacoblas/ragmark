@@ -1,0 +1,385 @@
+{
+  "id": "q20",
+  "title": "¿Con qué estadístico se valida un juez LLM contra personas?",
+  "source": "synthetic",
+  "input": "¿Con qué estadístico se valida un juez LLM contra personas?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.111,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 16.818678,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "0d00f2c42803c7e6",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Verificación"
+            ],
+            "score": 9.118075,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "a0a1bb4642f7ad01",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "nDCG"
+            ],
+            "score": 5.367623,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 4.156572,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 3.756002,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 3.466338,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "dafa94c864671f25",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Un umbral práctico"
+            ],
+            "score": 3.080378,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "La técnica"
+            ],
+            "score": 2.97902,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 2.963003,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 2.961279,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.111,
+      "duration_ms": 0.806,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.497729,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.275892,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "875d35e5adeddee7",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas"
+            ],
+            "score": 0.265569,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 0.262694,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.254426,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "a0a1bb4642f7ad01",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "nDCG"
+            ],
+            "score": 0.241159,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "deb4e9bfd6804e82",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación"
+            ],
+            "score": 0.23601,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.234338,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "0d00f2c42803c7e6",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Verificación"
+            ],
+            "score": 0.227326,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "6d4c87eede559dca",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Índices"
+            ],
+            "score": 0.213288,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 0.917,
+      "duration_ms": 0.08,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 16.818678,
+              "bm25_rank": 1.0,
+              "vector": 0.497729,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.031514,
+            "scores": {
+              "bm25": 3.756002,
+              "bm25_rank": 5.0,
+              "vector": 0.275892,
+              "vector_rank": 2.0,
+              "rrf": 0.031514
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 0.03125,
+            "scores": {
+              "bm25": 4.156572,
+              "bm25_rank": 4.0,
+              "vector": 0.262694,
+              "vector_rank": 4.0,
+              "rrf": 0.03125
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "a0a1bb4642f7ad01",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "nDCG"
+            ],
+            "score": 0.031025,
+            "scores": {
+              "bm25": 5.367623,
+              "bm25_rank": 3.0,
+              "vector": 0.241159,
+              "vector_rank": 6.0,
+              "rrf": 0.031025
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "0d00f2c42803c7e6",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Verificación"
+            ],
+            "score": 0.030622,
+            "scores": {
+              "bm25": 9.118075,
+              "bm25_rank": 2.0,
+              "vector": 0.227326,
+              "vector_rank": 9.0,
+              "rrf": 0.030622
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 0.997,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "El juez también se equivoca, así que se valida contra etiquetas humanas con el kappa de Cohen. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 314,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.34e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "El juez también se equivoca, así que se valida contra etiquetas humanas con el kappa de Cohen. [1]",
+  "metrics": {
+    "latency_ms": 0.997,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.34e-05
+  }
+}

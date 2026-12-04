@@ -1,0 +1,374 @@
+{
+  "id": "q06",
+  "title": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+  "source": "synthetic",
+  "input": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.296,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "d06a1d422114dddd",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion"
+            ],
+            "score": 15.145945,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "11971cd60c450a94",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "MRR"
+            ],
+            "score": 6.751188,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "30bf17d3cbb591e4",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "La fórmula"
+            ],
+            "score": 3.770541,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 3.746838,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "d709d0872875a2f6",
+            "file": "bm25.md",
+            "headings": [
+              "BM25"
+            ],
+            "score": 1.825164,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 1.821628,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 1.765166,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 1.725763,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 1.721992,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 1.671432,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.296,
+      "duration_ms": 1.376,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "d06a1d422114dddd",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion"
+            ],
+            "score": 0.622687,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.343032,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 0.331484,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 0.315803,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "d709d0872875a2f6",
+            "file": "bm25.md",
+            "headings": [
+              "BM25"
+            ],
+            "score": 0.298322,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 0.293343,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.290032,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.285752,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.284237,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.275949,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.672,
+      "duration_ms": 0.123,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "d06a1d422114dddd",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 15.145945,
+              "bm25_rank": 1.0,
+              "vector": 0.622687,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.031281,
+            "scores": {
+              "bm25": 1.821628,
+              "bm25_rank": 6.0,
+              "vector": 0.343032,
+              "vector_rank": 2.0,
+              "rrf": 0.031281
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 0.030777,
+            "scores": {
+              "bm25": 3.746838,
+              "bm25_rank": 4.0,
+              "vector": 0.293343,
+              "vector_rank": 6.0,
+              "rrf": 0.030777
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "d709d0872875a2f6",
+            "file": "bm25.md",
+            "headings": [
+              "BM25"
+            ],
+            "score": 0.030769,
+            "scores": {
+              "bm25": 1.825164,
+              "bm25_rank": 5.0,
+              "vector": 0.298322,
+              "vector_rank": 5.0,
+              "rrf": 0.030769
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "30bf17d3cbb591e4",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "La fórmula"
+            ],
+            "score": 0.029387,
+            "scores": {
+              "bm25": 3.770541,
+              "bm25_rank": 3.0,
+              "vector": 0.261157,
+              "vector_rank": 14.0,
+              "rrf": 0.029387
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.795,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Reciprocal Rank Fusion, o RRF, combina varias listas de resultados en una sola. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 284,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 3.84e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Reciprocal Rank Fusion, o RRF, combina varias listas de resultados en una sola. [1]",
+  "metrics": {
+    "latency_ms": 1.795,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 3.84e-05
+  }
+}

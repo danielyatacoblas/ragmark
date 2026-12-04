@@ -1,0 +1,568 @@
+[
+  {
+    "id": "d709d0872875a2f6",
+    "file": "bm25.md",
+    "index": 0,
+    "headings": [
+      "BM25"
+    ],
+    "text": "BM25\n\nBM25 es una función de puntuación léxica. Ordena documentos según cuántas veces aparecen en ellos los términos de la consulta."
+  },
+  {
+    "id": "56611a99fdaee75c",
+    "file": "bm25.md",
+    "index": 1,
+    "headings": [
+      "BM25",
+      "Cómo puntúa"
+    ],
+    "text": "Cómo puntúa\n\nCada término aporta su frecuencia en el documento multiplicada por su IDF, la frecuencia inversa de documentos. Un término raro en la colección pesa más que uno común.\n\nLa frecuencia se satura: repetir una palabra diez veces no vale diez veces más. El parámetro k1 controla esa saturación; un valor típico es 1,2."
+  },
+  {
+    "id": "2d65ae5a6bb8d8ff",
+    "file": "bm25.md",
+    "index": 2,
+    "headings": [
+      "BM25",
+      "Normalización por longitud"
+    ],
+    "text": "Normalización por longitud\n\nUn documento largo contiene más palabras por azar. El parámetro b, normalmente 0,75, corrige la puntuación según la longitud del documento frente a la longitud media."
+  },
+  {
+    "id": "88ffc681cdeec2ff",
+    "file": "bm25.md",
+    "index": 3,
+    "headings": [
+      "BM25",
+      "Cuándo funciona mejor"
+    ],
+    "text": "Cuándo funciona mejor\n\nBM25 acierta con nombres propios, códigos de producto, siglas y números exactos. Falla cuando la consulta usa sinónimos o paráfrasis que no comparten palabras con el texto."
+  },
+  {
+    "id": "c5271a781b08efc8",
+    "file": "cache-de-prompt.md",
+    "index": 0,
+    "headings": [
+      "Caché de prompt"
+    ],
+    "text": "Caché de prompt\n\nMuchos proveedores de modelos permiten guardar en caché el inicio de un prompt que se repite. Las llamadas siguientes leen ese bloque de la caché y lo cobran mucho más barato."
+  },
+  {
+    "id": "dd32d1e75a3fcebe",
+    "file": "cache-de-prompt.md",
+    "index": 1,
+    "headings": [
+      "Caché de prompt",
+      "Cuándo se aprovecha"
+    ],
+    "text": "Cuándo se aprovecha\n\nSirve cuando un bloque largo se repite casi igual: un documento completo, instrucciones extensas o ejemplos fijos. El bloque cacheado debe ir al principio del prompt."
+  },
+  {
+    "id": "81f868a879009afe",
+    "file": "cache-de-prompt.md",
+    "index": 2,
+    "headings": [
+      "Caché de prompt",
+      "Duración"
+    ],
+    "text": "Duración\n\nLa caché dura unos minutos desde el último uso. Escribir en la caché cuesta algo más que una entrada normal; leer de ella cuesta una fracción."
+  },
+  {
+    "id": "88c5a3ae24a311e1",
+    "file": "cache-de-prompt.md",
+    "index": 3,
+    "headings": [
+      "Caché de prompt",
+      "En RAG"
+    ],
+    "text": "En RAG\n\nEn contextual retrieval, el documento completo se repite en cada llamada, una por fragmento. Es el caso ideal para la caché."
+  },
+  {
+    "id": "7a976af33f587475",
+    "file": "chunking.md",
+    "index": 0,
+    "headings": [
+      "Estrategias de chunking"
+    ],
+    "text": "Estrategias de chunking\n\nChunking es partir cada documento en fragmentos antes de indexarlo. El buscador devuelve fragmentos, no documentos enteros."
+  },
+  {
+    "id": "f843d03d0feeb84d",
+    "file": "chunking.md",
+    "index": 1,
+    "headings": [
+      "Estrategias de chunking",
+      "Ventana fija"
+    ],
+    "text": "Ventana fija\n\nLa estrategia más simple corta cada cierto número de caracteres o tokens, con un solapamiento entre fragmentos vecinos para no partir una idea en dos."
+  },
+  {
+    "id": "1e75478ca0fe2e59",
+    "file": "chunking.md",
+    "index": 2,
+    "headings": [
+      "Estrategias de chunking",
+      "Recursiva"
+    ],
+    "text": "Recursiva\n\nLa partición recursiva intenta cortar primero por párrafos, luego por líneas, luego por oraciones y al final por palabras. Respeta mejor la estructura del texto."
+  },
+  {
+    "id": "cfb1e30cb9203431",
+    "file": "chunking.md",
+    "index": 3,
+    "headings": [
+      "Estrategias de chunking",
+      "Por encabezados"
+    ],
+    "text": "Por encabezados\n\nEn documentos con secciones, conviene un fragmento por sección. El título de la sección se repite al inicio de cada fragmento para no perder el contexto."
+  },
+  {
+    "id": "c3a2c340121cec2e",
+    "file": "chunking.md",
+    "index": 4,
+    "headings": [
+      "Estrategias de chunking",
+      "Tamaño"
+    ],
+    "text": "Tamaño\n\nFragmentos muy pequeños pierden contexto. Fragmentos muy grandes diluyen la información relevante y gastan más tokens en la respuesta."
+  },
+  {
+    "id": "875d35e5adeddee7",
+    "file": "citas.md",
+    "index": 0,
+    "headings": [
+      "Respuestas con citas"
+    ],
+    "text": "Respuestas con citas\n\nUna respuesta con citas indica qué fragmento respalda cada afirmación. El lector puede comprobarla y el sistema puede verificarla."
+  },
+  {
+    "id": "1c953c773ccd6936",
+    "file": "citas.md",
+    "index": 1,
+    "headings": [
+      "Respuestas con citas",
+      "Formato"
+    ],
+    "text": "Formato\n\nLo habitual es numerar los fragmentos del contexto y pedir al modelo que cite con corchetes, como [1] o [2]."
+  },
+  {
+    "id": "0d00f2c42803c7e6",
+    "file": "citas.md",
+    "index": 2,
+    "headings": [
+      "Respuestas con citas",
+      "Verificación"
+    ],
+    "text": "Verificación\n\nUn verificador revisa cada oración citada contra su fragmento. Una versión simple mide cuántas palabras de contenido de la oración aparecen en el fragmento. Una versión más estricta usa un juez LLM."
+  },
+  {
+    "id": "60e998ada6404dbe",
+    "file": "citas.md",
+    "index": 3,
+    "headings": [
+      "Respuestas con citas",
+      "Cuando no hay respuesta"
+    ],
+    "text": "Cuando no hay respuesta\n\nSi el contexto no contiene la respuesta, el modelo debe decirlo y no citar nada. Inventar una cita es peor que no responder."
+  },
+  {
+    "id": "f4ea9b3ff37c4d09",
+    "file": "contexto-completo.md",
+    "index": 0,
+    "headings": [
+      "Contexto completo frente a RAG"
+    ],
+    "text": "Contexto completo frente a RAG\n\nSi todo el corpus cabe en la ventana de contexto del modelo, se puede saltar la recuperación y enviar todos los documentos en el prompt."
+  },
+  {
+    "id": "55da45f9f28de242",
+    "file": "contexto-completo.md",
+    "index": 1,
+    "headings": [
+      "Contexto completo frente a RAG",
+      "Ventajas"
+    ],
+    "text": "Ventajas\n\nEl modelo ve toda la información: no hay fragmentos perdidos por un mal ranking. Para un corpus de unas pocas decenas de páginas puede rendir igual o mejor que RAG."
+  },
+  {
+    "id": "35dff3a3178137a3",
+    "file": "contexto-completo.md",
+    "index": 2,
+    "headings": [
+      "Contexto completo frente a RAG",
+      "Desventajas"
+    ],
+    "text": "Desventajas\n\nCada pregunta paga todos los tokens del corpus. Con caché de prompt el costo baja, pero la latencia crece con el tamaño del contexto."
+  },
+  {
+    "id": "dafa94c864671f25",
+    "file": "contexto-completo.md",
+    "index": 3,
+    "headings": [
+      "Contexto completo frente a RAG",
+      "Un umbral práctico"
+    ],
+    "text": "Un umbral práctico\n\nUna regla razonable es usar contexto completo solo si el corpus no pasa de unos 90 000 tokens, y medir el resultado contra el híbrido."
+  },
+  {
+    "id": "381b7444c0ef53f8",
+    "file": "contextual-retrieval.md",
+    "index": 0,
+    "headings": [
+      "Contextual retrieval"
+    ],
+    "text": "Contextual retrieval\n\nUn fragmento aislado pierde información. La frase \"las ventas subieron un 3 %\" no dice de qué empresa ni de qué año."
+  },
+  {
+    "id": "57e0b76c4f744d1a",
+    "file": "contextual-retrieval.md",
+    "index": 1,
+    "headings": [
+      "Contextual retrieval",
+      "La técnica"
+    ],
+    "text": "La técnica\n\nContextual retrieval agrega a cada fragmento una o dos oraciones que lo sitúan dentro del documento completo. Un modelo de lenguaje barato escribe ese contexto antes de indexar.\n\nEl texto con contexto se usa tanto para los embeddings como para el índice BM25."
+  },
+  {
+    "id": "8d737b5d9e51a635",
+    "file": "contextual-retrieval.md",
+    "index": 2,
+    "headings": [
+      "Contextual retrieval",
+      "Costo de indexado"
+    ],
+    "text": "Costo de indexado\n\nHay que llamar al modelo una vez por fragmento, siempre con el documento completo en el prompt. La caché de prompt hace que el documento se cobre a precio reducido desde la segunda llamada."
+  },
+  {
+    "id": "dd1839aa8f82e9d0",
+    "file": "contextual-retrieval.md",
+    "index": 3,
+    "headings": [
+      "Contextual retrieval",
+      "Qué medir"
+    ],
+    "text": "Qué medir\n\nSe compara el recall@5 con y sin contexto sobre las mismas preguntas, y se reporta el costo total de indexado."
+  },
+  {
+    "id": "6474364e1fe64a1f",
+    "file": "costos.md",
+    "index": 0,
+    "headings": [
+      "Costo por consulta"
+    ],
+    "text": "Costo por consulta\n\nEl costo de un sistema RAG se mide en dólares por cada mil consultas. Así se comparan configuraciones y proveedores."
+  },
+  {
+    "id": "868ae508728479a4",
+    "file": "costos.md",
+    "index": 1,
+    "headings": [
+      "Costo por consulta",
+      "Qué entra en la cuenta"
+    ],
+    "text": "Qué entra en la cuenta\n\nEntran los tokens de entrada y salida del modelo que responde, los embeddings de la consulta, el reranker si existe y la infraestructura del almacén de vectores."
+  },
+  {
+    "id": "15f9dbc65facb3d2",
+    "file": "costos.md",
+    "index": 2,
+    "headings": [
+      "Costo por consulta",
+      "Indexado"
+    ],
+    "text": "Indexado\n\nEl indexado se paga una vez: embeddings de todos los fragmentos y, si se usa, el contexto generado para cada fragmento."
+  },
+  {
+    "id": "4fa42ea3d57b513b",
+    "file": "costos.md",
+    "index": 3,
+    "headings": [
+      "Costo por consulta",
+      "Servicios gestionados"
+    ],
+    "text": "Servicios gestionados\n\nUn servicio gestionado de RAG no siempre cobra una tarifa propia, pero sí cobra los recursos que usa por debajo, como la base de datos que queda encendida aunque no haya consultas."
+  },
+  {
+    "id": "90411aad6ddbe4e7",
+    "file": "embeddings.md",
+    "index": 0,
+    "headings": [
+      "Embeddings y búsqueda vectorial"
+    ],
+    "text": "Embeddings y búsqueda vectorial\n\nUn embedding es un vector de números que representa el significado de un texto. Un modelo de embeddings convierte frases parecidas en vectores cercanos."
+  },
+  {
+    "id": "be7755ff649dfb87",
+    "file": "embeddings.md",
+    "index": 1,
+    "headings": [
+      "Embeddings y búsqueda vectorial",
+      "Similitud coseno"
+    ],
+    "text": "Similitud coseno\n\nLa cercanía se mide casi siempre con la similitud coseno: el coseno del ángulo entre dos vectores. Vale 1 cuando apuntan en la misma dirección y 0 cuando no tienen relación.\n\nSi los vectores están normalizados a longitud 1, el coseno es igual al producto punto, que es más barato de calcular."
+  },
+  {
+    "id": "42e859e0ef20a6b3",
+    "file": "embeddings.md",
+    "index": 2,
+    "headings": [
+      "Embeddings y búsqueda vectorial",
+      "Ventajas y límites"
+    ],
+    "text": "Ventajas y límites\n\nLa búsqueda vectorial encuentra paráfrasis y sinónimos que la búsqueda léxica no ve. A cambio, confunde a veces términos exactos, como dos códigos de producto que solo difieren en un dígito."
+  },
+  {
+    "id": "c1a3c42e36472108",
+    "file": "embeddings.md",
+    "index": 3,
+    "headings": [
+      "Embeddings y búsqueda vectorial",
+      "Modelos locales"
+    ],
+    "text": "Modelos locales\n\nUn modelo multilingüe local, como bge-m3, genera embeddings sin enviar texto a un tercero. Es la opción recomendada para datos privados."
+  },
+  {
+    "id": "deb4e9bfd6804e82",
+    "file": "evaluacion-recuperacion.md",
+    "index": 0,
+    "headings": [
+      "Métricas de recuperación"
+    ],
+    "text": "Métricas de recuperación\n\nPara evaluar un buscador hace falta un conjunto de preguntas con sus documentos relevantes marcados a mano."
+  },
+  {
+    "id": "6ca0bd0b32c91a36",
+    "file": "evaluacion-recuperacion.md",
+    "index": 1,
+    "headings": [
+      "Métricas de recuperación",
+      "Recall@k"
+    ],
+    "text": "Recall@k\n\nRecall@k es la fracción de documentos relevantes que aparecen entre los k primeros resultados. Con un solo documento relevante, vale 1 si aparece y 0 si no."
+  },
+  {
+    "id": "11971cd60c450a94",
+    "file": "evaluacion-recuperacion.md",
+    "index": 2,
+    "headings": [
+      "Métricas de recuperación",
+      "MRR"
+    ],
+    "text": "MRR\n\nEl Mean Reciprocal Rank promedia 1 dividido por la posición del primer resultado relevante. Si el primero relevante sale en la posición 2, esa pregunta aporta 0,5."
+  },
+  {
+    "id": "a0a1bb4642f7ad01",
+    "file": "evaluacion-recuperacion.md",
+    "index": 3,
+    "headings": [
+      "Métricas de recuperación",
+      "nDCG"
+    ],
+    "text": "nDCG\n\nnDCG premia que los relevantes salgan arriba, con un descuento logarítmico por posición, y normaliza contra el orden ideal."
+  },
+  {
+    "id": "3acca6884c0ae97d",
+    "file": "evaluacion-recuperacion.md",
+    "index": 4,
+    "headings": [
+      "Métricas de recuperación",
+      "Intervalos de confianza"
+    ],
+    "text": "Intervalos de confianza\n\nCon pocas preguntas, las métricas varían mucho. Un intervalo de confianza por bootstrap muestra si la diferencia entre dos configuraciones es real."
+  },
+  {
+    "id": "9dc2376c51b241f2",
+    "file": "evaluacion-respuestas.md",
+    "index": 0,
+    "headings": [
+      "Evaluación de respuestas"
+    ],
+    "text": "Evaluación de respuestas\n\nMedir la recuperación no basta. También importa si la respuesta generada es fiel al contexto y si responde la pregunta."
+  },
+  {
+    "id": "c61ce3c98359e4cb",
+    "file": "evaluacion-respuestas.md",
+    "index": 1,
+    "headings": [
+      "Evaluación de respuestas",
+      "Faithfulness"
+    ],
+    "text": "Faithfulness\n\nFaithfulness mide qué parte de las afirmaciones de la respuesta está respaldada por los fragmentos recuperados. Una respuesta con datos inventados tiene faithfulness baja, aunque suene correcta."
+  },
+  {
+    "id": "8f8338332473cc39",
+    "file": "evaluacion-respuestas.md",
+    "index": 2,
+    "headings": [
+      "Evaluación de respuestas",
+      "Relevancia y corrección"
+    ],
+    "text": "Relevancia y corrección\n\nLa relevancia mide si la respuesta atiende la pregunta. La corrección la compara con una respuesta de oro escrita por una persona."
+  },
+  {
+    "id": "6d4b2794337f4ab3",
+    "file": "evaluacion-respuestas.md",
+    "index": 3,
+    "headings": [
+      "Evaluación de respuestas",
+      "Juez LLM"
+    ],
+    "text": "Juez LLM\n\nEstas métricas suelen calcularlas un modelo de lenguaje que actúa como juez. El juez también se equivoca, así que se valida contra etiquetas humanas con el kappa de Cohen. Un kappa menor que 0,6 indica que el juez no es confiable."
+  },
+  {
+    "id": "0092af50be333cf1",
+    "file": "pgvector.md",
+    "index": 0,
+    "headings": [
+      "Postgres con pgvector"
+    ],
+    "text": "Postgres con pgvector\n\npgvector es una extensión de Postgres que agrega el tipo vector y operadores de distancia. Permite guardar embeddings junto a los datos de la aplicación."
+  },
+  {
+    "id": "6d4c87eede559dca",
+    "file": "pgvector.md",
+    "index": 1,
+    "headings": [
+      "Postgres con pgvector",
+      "Índices"
+    ],
+    "text": "Índices\n\npgvector ofrece índices aproximados HNSW e IVFFlat. HNSW suele dar mejor recall con buena velocidad, a cambio de más memoria y un tiempo de construcción mayor."
+  },
+  {
+    "id": "9c1558df116154fa",
+    "file": "pgvector.md",
+    "index": 2,
+    "headings": [
+      "Postgres con pgvector",
+      "Búsqueda léxica en Postgres"
+    ],
+    "text": "Búsqueda léxica en Postgres\n\nPostgres tiene búsqueda de texto con tsvector y la función ts_rank_cd. Esa función no es BM25: no satura la frecuencia de términos igual. Un benchmark debe decir qué variante léxica usó cada motor."
+  },
+  {
+    "id": "ac19637e8d3413f2",
+    "file": "pgvector.md",
+    "index": 3,
+    "headings": [
+      "Postgres con pgvector",
+      "Cuándo elegirlo"
+    ],
+    "text": "Cuándo elegirlo\n\nConviene cuando la aplicación ya usa Postgres o cuando varios procesos escriben a la vez."
+  },
+  {
+    "id": "6f91071ed4bb82ee",
+    "file": "reranking.md",
+    "index": 0,
+    "headings": [
+      "Rerankers"
+    ],
+    "text": "Rerankers\n\nUn reranker reordena los candidatos que devolvió el buscador. Lee la consulta y cada fragmento juntos, y estima qué tan relevante es el fragmento."
+  },
+  {
+    "id": "5deffaac37189ce0",
+    "file": "reranking.md",
+    "index": 1,
+    "headings": [
+      "Rerankers",
+      "Cross-encoder frente a bi-encoder"
+    ],
+    "text": "Cross-encoder frente a bi-encoder\n\nLos embeddings usan un bi-encoder: codifican consulta y documento por separado. Un cross-encoder los procesa juntos, por eso es más preciso y también mucho más lento."
+  },
+  {
+    "id": "02bc19fdf19b0097",
+    "file": "reranking.md",
+    "index": 2,
+    "headings": [
+      "Rerankers",
+      "Cuándo vale la pena"
+    ],
+    "text": "Cuándo vale la pena\n\nEl reranker solo se aplica a unos pocos candidatos, por ejemplo 20 o 30. En bases chicas, la mejora suele ser pequeña frente a su costo y su latencia."
+  },
+  {
+    "id": "ecd41f3116ff68b3",
+    "file": "reranking.md",
+    "index": 3,
+    "headings": [
+      "Rerankers",
+      "Opciones"
+    ],
+    "text": "Opciones\n\nHay rerankers locales de código abierto y servicios pagos que cobran por millón de tokens. Un benchmark honesto mide la ganancia en recall y el costo extra por consulta."
+  },
+  {
+    "id": "d06a1d422114dddd",
+    "file": "rrf.md",
+    "index": 0,
+    "headings": [
+      "Reciprocal Rank Fusion"
+    ],
+    "text": "Reciprocal Rank Fusion\n\nReciprocal Rank Fusion, o RRF, combina varias listas de resultados en una sola. Es la forma más simple de construir una búsqueda híbrida."
+  },
+  {
+    "id": "30bf17d3cbb591e4",
+    "file": "rrf.md",
+    "index": 1,
+    "headings": [
+      "Reciprocal Rank Fusion",
+      "La fórmula"
+    ],
+    "text": "La fórmula\n\nCada documento recibe la suma de 1 / (k + posición) en cada lista donde aparece. La posición empieza en 1. La constante k suele valer 60.\n\nUn documento que sale tercero en BM25 y primero en la búsqueda vectorial suma 1/63 + 1/61."
+  },
+  {
+    "id": "5277568c29f7f5d8",
+    "file": "rrf.md",
+    "index": 2,
+    "headings": [
+      "Reciprocal Rank Fusion",
+      "Por qué es robusta"
+    ],
+    "text": "Por qué es robusta\n\nRRF solo usa posiciones, no puntajes. No hace falta calibrar la escala de BM25 contra la escala del coseno, que son muy distintas."
+  },
+  {
+    "id": "5f84821c6ff414f8",
+    "file": "rrf.md",
+    "index": 3,
+    "headings": [
+      "Reciprocal Rank Fusion",
+      "Uso típico"
+    ],
+    "text": "Uso típico\n\nSe recuperan unos 20 candidatos con cada método, se fusionan con RRF y se toman los primeros cinco. Si hay un reranker, se aplica después de la fusión."
+  },
+  {
+    "id": "e79e3e0febcf6200",
+    "file": "sqlite-fts5.md",
+    "index": 0,
+    "headings": [
+      "SQLite como motor de búsqueda"
+    ],
+    "text": "SQLite como motor de búsqueda\n\nSQLite guarda toda la base en un solo archivo y no necesita servidor. Para bases chicas es suficiente también como motor de búsqueda."
+  },
+  {
+    "id": "fc0e9a7ab29db55c",
+    "file": "sqlite-fts5.md",
+    "index": 1,
+    "headings": [
+      "SQLite como motor de búsqueda",
+      "FTS5"
+    ],
+    "text": "FTS5\n\nFTS5 es la extensión de búsqueda de texto completo de SQLite. Trae una función bm25() nativa para ordenar resultados. Su tokenizador unicode61 puede ignorar tildes."
+  },
+  {
+    "id": "8a429325a5eecc83",
+    "file": "sqlite-fts5.md",
+    "index": 2,
+    "headings": [
+      "SQLite como motor de búsqueda",
+      "Vectores con sqlite-vec"
+    ],
+    "text": "Vectores con sqlite-vec\n\nLa extensión sqlite-vec agrega tablas virtuales para vectores y búsqueda de vecinos más cercanos con distancia coseno. Es software joven, anterior a la versión 1, así que conviene fijar la versión."
+  },
+  {
+    "id": "a2e2dc381f53cca1",
+    "file": "sqlite-fts5.md",
+    "index": 3,
+    "headings": [
+      "SQLite como motor de búsqueda",
+      "Un solo archivo"
+    ],
+    "text": "Un solo archivo\n\nCon FTS5 y sqlite-vec, el texto, el índice léxico y los vectores viven en el mismo archivo. Copiar el índice es copiar un archivo."
+  }
+]

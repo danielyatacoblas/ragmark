@@ -1,0 +1,378 @@
+{
+  "id": "q12",
+  "title": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+  "source": "synthetic",
+  "input": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.314,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "5deffaac37189ce0",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cross-encoder frente a bi-encoder"
+            ],
+            "score": 16.546637,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 5.06671,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 3.951289,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 3.925194,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 3.872984,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cómo puntúa"
+            ],
+            "score": 3.371578,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 3.335946,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 3.306828,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 3.234854,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 3.225656,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.314,
+      "duration_ms": 2.044,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "5deffaac37189ce0",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cross-encoder frente a bi-encoder"
+            ],
+            "score": 0.61632,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.434494,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.36307,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 0.331454,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.314095,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.30198,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cómo puntúa"
+            ],
+            "score": 0.274556,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.264919,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 0.260662,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 0.251792,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 2.358,
+      "duration_ms": 0.265,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "5deffaac37189ce0",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cross-encoder frente a bi-encoder"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 16.546637,
+              "bm25_rank": 1.0,
+              "vector": 0.61632,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.031258,
+            "scores": {
+              "bm25": 3.872984,
+              "bm25_rank": 5.0,
+              "vector": 0.36307,
+              "vector_rank": 3.0,
+              "rrf": 0.031258
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 0.030622,
+            "scores": {
+              "bm25": 5.06671,
+              "bm25_rank": 2.0,
+              "vector": 0.260662,
+              "vector_rank": 9.0,
+              "rrf": 0.030622
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.030622,
+            "scores": {
+              "bm25": 3.234854,
+              "bm25_rank": 9.0,
+              "vector": 0.434494,
+              "vector_rank": 2.0,
+              "rrf": 0.030622
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 0.030159,
+            "scores": {
+              "bm25": 3.951289,
+              "bm25_rank": 3.0,
+              "vector": 0.251792,
+              "vector_rank": 10.0,
+              "rrf": 0.030159
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 2.623,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Los embeddings usan un bi-encoder: codifican consulta y documento por separado. [1] Un cross-encoder los procesa juntos, por eso es más preciso y también mucho más lento. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 314,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 5.29e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Los embeddings usan un bi-encoder: codifican consulta y documento por separado. [1] Un cross-encoder los procesa juntos, por eso es más preciso y también mucho más lento. [1]",
+  "metrics": {
+    "latency_ms": 2.623,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 5.29e-05
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "id": "q04",
+  "title": "¿Cómo se mide qué tan parecidos son dos vectores?",
+  "source": "synthetic",
+  "input": "¿Cómo se mide qué tan parecidos son dos vectores?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.564,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 7.550645,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "La técnica"
+            ],
+            "score": 5.210345,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "42e859e0ef20a6b3",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Ventajas y límites"
+            ],
+            "score": 4.98799,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6f91071ed4bb82ee",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers"
+            ],
+            "score": 4.93865,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 4.805208,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 4.365891,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 4.339858,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 3.72206,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 3.253213,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 3.14927,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.564,
+      "duration_ms": 1.645,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 0.286746,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.276568,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "42e859e0ef20a6b3",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Ventajas y límites"
+            ],
+            "score": 0.275453,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 0.26583,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.247257,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "e79e3e0febcf6200",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda"
+            ],
+            "score": 0.215834,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.213304,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "875d35e5adeddee7",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas"
+            ],
+            "score": 0.210143,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.203759,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.189456,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 2.209,
+      "duration_ms": 0.172,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.031778,
+            "scores": {
+              "bm25": 7.550645,
+              "bm25_rank": 1.0,
+              "vector": 0.247257,
+              "vector_rank": 5.0,
+              "rrf": 0.031778
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "42e859e0ef20a6b3",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Ventajas y límites"
+            ],
+            "score": 0.031746,
+            "scores": {
+              "bm25": 4.98799,
+              "bm25_rank": 3.0,
+              "vector": 0.275453,
+              "vector_rank": 3.0,
+              "rrf": 0.031746
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 0.031545,
+            "scores": {
+              "bm25": 4.365891,
+              "bm25_rank": 6.0,
+              "vector": 0.286746,
+              "vector_rank": 1.0,
+              "rrf": 0.031545
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.031054,
+            "scores": {
+              "bm25": 4.339858,
+              "bm25_rank": 7.0,
+              "vector": 0.276568,
+              "vector_rank": 2.0,
+              "rrf": 0.031054
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 0.030331,
+            "scores": {
+              "bm25": 3.72206,
+              "bm25_rank": 8.0,
+              "vector": 0.26583,
+              "vector_rank": 4.0,
+              "rrf": 0.030331
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 2.3810000000000002,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "La cercanía se mide casi siempre con la similitud coseno: el coseno del ángulo entre dos vectores. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 382,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 5.07e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "La cercanía se mide casi siempre con la similitud coseno: el coseno del ángulo entre dos vectores. [1]",
+  "metrics": {
+    "latency_ms": 2.381,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 5.07e-05
+  }
+}

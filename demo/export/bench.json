@@ -1,0 +1,6071 @@
+{
+  "meta": {
+    "name": "demo-es",
+    "lang": "es",
+    "date": "2026-12-04T06:02:51+00:00",
+    "git_commit": "uncommitted",
+    "python": "3.12.10",
+    "packages": {
+      "ragmark": "0.1.0",
+      "sqlite-vec": "0.1.9",
+      "httpx": "0.29.0",
+      "pyyaml": "6.0.4",
+      "sentence-transformers": "6.3.0"
+    },
+    "config_file": "configs\\bench\\demo-es.yaml",
+    "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunker": {
+      "strategy": "heading",
+      "size": 1200,
+      "overlap": 100
+    },
+    "k": 5,
+    "k_values": [
+      1,
+      5,
+      10
+    ],
+    "repetitions": 3,
+    "seed": 0,
+    "spend_allowed": false,
+    "prices": {
+      "consulted": "2026-12-03",
+      "usd_per_mtok": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_read": 0.01,
+          "cache_write": 0.125,
+          "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "consulted": "2026-12-03"
+        },
+        "claude-sonnet-5-5": {
+          "input": 2.0,
+          "output": 10.0,
+          "cache_read": 0.1,
+          "cache_write": null,
+          "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "consulted": "2026-12-03"
+        },
+        "claude-opus-5-5": {
+          "input": 4.0,
+          "output": 20.0,
+          "cache_read": null,
+          "cache_write": null,
+          "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "consulted": "2026-12-03"
+        },
+        "gemini-embedding-001": {
+          "input": 0.15,
+          "output": 0.0,
+          "cache_read": null,
+          "cache_write": null,
+          "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "consulted": "2026-12-03"
+        },
+        "voyage-4": {
+          "input": 0.06,
+          "output": 0.0,
+          "cache_read": null,
+          "cache_write": null,
+          "price_source": "https://docs.voyageai.com/docs/pricing",
+          "consulted": "2026-12-03"
+        },
+        "voyage-4-lite": {
+          "input": 0.02,
+          "output": 0.0,
+          "cache_read": null,
+          "cache_write": null,
+          "price_source": "https://docs.voyageai.com/docs/pricing",
+          "consulted": "2026-12-03"
+        },
+        "voyage-4-large": {
+          "input": 0.12,
+          "output": 0.0,
+          "cache_read": null,
+          "cache_write": null,
+          "price_source": "https://docs.voyageai.com/docs/pricing",
+          "consulted": "2026-12-03"
+        },
+        "rerank-2.5": {
+          "input": 0.05,
+          "output": 0.0,
+          "cache_read": null,
+          "cache_write": null,
+          "price_source": "https://docs.voyageai.com/docs/pricing",
+          "consulted": "2026-12-03"
+        }
+      }
+    }
+  },
+  "corpora": [
+    {
+      "id": "demo-es",
+      "type": "dir",
+      "doc_key": "file name",
+      "items_total": 30,
+      "items": 30,
+      "item_ids": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06",
+        "q07",
+        "q08",
+        "q09",
+        "q10",
+        "q11",
+        "q12",
+        "q13",
+        "q14",
+        "q15",
+        "q16",
+        "q17",
+        "q18",
+        "q19",
+        "q20",
+        "q21",
+        "q22",
+        "q23",
+        "q24",
+        "q25",
+        "q26",
+        "q27",
+        "q28",
+        "q29",
+        "q30"
+      ],
+      "documents": 14
+    }
+  ],
+  "runs": [
+    {
+      "config": "C1",
+      "label": "Vector only (baseline)",
+      "corpus": "demo-es",
+      "retriever": "vector",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": false,
+      "status": "done",
+      "index": {
+        "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "contextual": null,
+        "documents": 14,
+        "chunks": 58,
+        "skipped": [],
+        "seconds": 14.166917599999579
+      },
+      "retrieval": {
+        "retriever": "vector",
+        "n_items": 30,
+        "skipped_no_relevant": 0,
+        "k_values": [
+          1,
+          5,
+          10
+        ],
+        "sources": [
+          "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+        ],
+        "aggregates": {
+          "recall@1": {
+            "n": 30,
+            "mean": 0.8666666666666667,
+            "ci_low": 0.75,
+            "ci_high": 0.967083333333333
+          },
+          "recall@5": {
+            "n": 30,
+            "mean": 0.9833333333333333,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "recall@10": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "hit@1": {
+            "n": 30,
+            "mean": 0.9,
+            "ci_low": 0.8,
+            "ci_high": 1.0
+          },
+          "hit@5": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "hit@10": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr@10": {
+            "n": 30,
+            "mean": 0.95,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "ndcg@10": {
+            "n": 30,
+            "mean": 0.9524896265277583,
+            "ci_low": 0.9127014251630814,
+            "ci_high": 0.9901320477177453
+          },
+          "latency_ms": {
+            "p50": 348.53999999177177,
+            "p95": 1365.844714984997
+          },
+          "cost_usd_estimated_total": 0.0
+        },
+        "rows": [
+          {
+            "id": "q01",
+            "question": "¿Qué valor suele tener el parámetro k1 en BM25?",
+            "retrieved": [
+              "bm25.md",
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "pgvector.md",
+              "contextual-retrieval.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 290.731599990977,
+            "stage_latency_ms": {
+              "embed": 277.294,
+              "search": 13.267,
+              "total": 290.595
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q02",
+            "question": "¿Para qué sirve el parámetro b de BM25?",
+            "retrieved": [
+              "bm25.md",
+              "rrf.md",
+              "pgvector.md",
+              "evaluacion-respuestas.md",
+              "evaluacion-recuperacion.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 222.63499998371117,
+            "stage_latency_ms": {
+              "embed": 217.394,
+              "search": 5.137,
+              "total": 222.562
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q03",
+            "question": "¿Por qué la búsqueda por palabras falla con sinónimos?",
+            "retrieved": [
+              "embeddings.md",
+              "citas.md",
+              "chunking.md",
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "bm25.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 6,
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 0.5,
+              "hit@1": 1.0,
+              "recall@5": 0.5,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 0.8315546295836225
+            },
+            "latency_ms": 865.3890999848954,
+            "stage_latency_ms": {
+              "embed": 859.552,
+              "search": 5.776,
+              "total": 865.346
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q04",
+            "question": "¿Cómo se mide qué tan parecidos son dos vectores?",
+            "retrieved": [
+              "embeddings.md",
+              "pgvector.md",
+              "costos.md",
+              "rrf.md",
+              "evaluacion-recuperacion.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 394.7619999817107,
+            "stage_latency_ms": {
+              "embed": 387.403,
+              "search": 7.279,
+              "total": 394.708
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q05",
+            "question": "¿Qué modelo de embeddings conviene para datos privados?",
+            "retrieved": [
+              "embeddings.md",
+              "reranking.md",
+              "costos.md",
+              "sqlite-fts5.md",
+              "cache-de-prompt.md",
+              "evaluacion-recuperacion.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 358.8677999796346,
+            "stage_latency_ms": {
+              "embed": 345.712,
+              "search": 12.309,
+              "total": 358.73
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q06",
+            "question": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+            "retrieved": [
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "embeddings.md",
+              "pgvector.md",
+              "evaluacion-respuestas.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2509.1159000003245,
+            "stage_latency_ms": {
+              "embed": 2498.971,
+              "search": 10.022,
+              "total": 2509.051
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q07",
+            "question": "¿Qué valor se usa normalmente para la constante k de RRF?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "bm25.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 431.0098999994807,
+            "stage_latency_ms": {
+              "embed": 422.793,
+              "search": 8.106,
+              "total": 430.975
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q08",
+            "question": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+            "retrieved": [
+              "rrf.md",
+              "chunking.md",
+              "embeddings.md",
+              "evaluacion-respuestas.md",
+              "evaluacion-recuperacion.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 256.7251000145916,
+            "stage_latency_ms": {
+              "embed": 248.161,
+              "search": 8.448,
+              "total": 256.641
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q09",
+            "question": "¿Qué es el solapamiento entre fragmentos?",
+            "retrieved": [
+              "chunking.md",
+              "cache-de-prompt.md",
+              "citas.md",
+              "reranking.md",
+              "embeddings.md",
+              "contextual-retrieval.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 149.7920000110753,
+            "stage_latency_ms": {
+              "embed": 145.085,
+              "search": 4.65,
+              "total": 149.763
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q10",
+            "question": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+            "retrieved": [
+              "chunking.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "contexto-completo.md",
+              "evaluacion-recuperacion.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 286.45779998623766,
+            "stage_latency_ms": {
+              "embed": 281.243,
+              "search": 5.033,
+              "total": 286.35
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q11",
+            "question": "¿Qué pasa si los fragmentos son demasiado grandes?",
+            "retrieved": [
+              "chunking.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md",
+              "rrf.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 320.81319999997504,
+            "stage_latency_ms": {
+              "embed": 314.176,
+              "search": 6.441,
+              "total": 320.694
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q12",
+            "question": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+            "retrieved": [
+              "reranking.md",
+              "embeddings.md",
+              "bm25.md",
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 241.34350000531413,
+            "stage_latency_ms": {
+              "embed": 232.76,
+              "search": 8.453,
+              "total": 241.267
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q13",
+            "question": "¿Vale la pena un reranker en una base chica?",
+            "retrieved": [
+              "reranking.md",
+              "evaluacion-respuestas.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 603.9993999875151,
+            "stage_latency_ms": {
+              "embed": 590.753,
+              "search": 13.173,
+              "total": 603.954
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q14",
+            "question": "¿Qué agrega contextual retrieval a cada fragmento?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "chunking.md",
+              "costos.md",
+              "reranking.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "contextual-retrieval.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 364.88269999972545,
+            "stage_latency_ms": {
+              "embed": 359.278,
+              "search": 5.555,
+              "total": 364.854
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q15",
+            "question": "¿Cómo se abarata el indexado con contexto generado por un modelo?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "costos.md",
+              "citas.md",
+              "contexto-completo.md",
+              "cache-de-prompt.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 5,
+              "contextual-retrieval.md": 1
+            },
+            "metrics": {
+              "recall@1": 0.5,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 0.8503449055347546
+            },
+            "latency_ms": 398.3085000072606,
+            "stage_latency_ms": {
+              "embed": 387.334,
+              "search": 10.868,
+              "total": 398.242
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q16",
+            "question": "¿Qué significa recall@5?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "costos.md",
+              "pgvector.md",
+              "sqlite-fts5.md",
+              "bm25.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 221.13809999427758,
+            "stage_latency_ms": {
+              "embed": 214.085,
+              "search": 6.762,
+              "total": 220.924
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q17",
+            "question": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 380.3314999968279,
+            "stage_latency_ms": {
+              "embed": 372.423,
+              "search": 7.748,
+              "total": 380.264
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q18",
+            "question": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "embeddings.md",
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "bm25.md",
+              "cache-de-prompt.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 209.6705000149086,
+            "stage_latency_ms": {
+              "embed": 200.904,
+              "search": 8.671,
+              "total": 209.606
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q19",
+            "question": "¿Qué mide faithfulness?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "bm25.md",
+              "evaluacion-recuperacion.md",
+              "citas.md",
+              "embeddings.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 249.4963000062853,
+            "stage_latency_ms": {
+              "embed": 237.418,
+              "search": 11.987,
+              "total": 249.442
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q20",
+            "question": "¿Con qué estadístico se valida un juez LLM contra personas?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "evaluacion-recuperacion.md",
+              "contexto-completo.md",
+              "citas.md",
+              "bm25.md",
+              "contextual-retrieval.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 449.08140000188723,
+            "stage_latency_ms": {
+              "embed": 440.226,
+              "search": 8.393,
+              "total": 448.705
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q21",
+            "question": "¿Cuánto dura la caché de prompt?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "bm25.md",
+              "pgvector.md",
+              "contexto-completo.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 422.4555999971926,
+            "stage_latency_ms": {
+              "embed": 413.866,
+              "search": 8.469,
+              "total": 422.387
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q22",
+            "question": "¿Dónde debe ir el bloque que se quiere cachear?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "costos.md",
+              "chunking.md",
+              "contexto-completo.md",
+              "evaluacion-recuperacion.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 811.5787999995518,
+            "stage_latency_ms": {
+              "embed": 723.273,
+              "search": 88.216,
+              "total": 811.53
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q23",
+            "question": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "cache-de-prompt.md",
+              "chunking.md",
+              "costos.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1775.3083999850787,
+            "stage_latency_ms": {
+              "embed": 1766.356,
+              "search": 8.882,
+              "total": 1775.271
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q24",
+            "question": "¿Por qué conviene fijar la versión de sqlite-vec?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "pgvector.md",
+              "embeddings.md",
+              "rrf.md",
+              "costos.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 695.5604999966454,
+            "stage_latency_ms": {
+              "embed": 688.718,
+              "search": 6.75,
+              "total": 695.503
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q25",
+            "question": "¿ts_rank_cd de Postgres es BM25?",
+            "retrieved": [
+              "pgvector.md",
+              "bm25.md",
+              "rrf.md",
+              "sqlite-fts5.md",
+              "evaluacion-recuperacion.md",
+              "contextual-retrieval.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 338.21220000390895,
+            "stage_latency_ms": {
+              "embed": 331.997,
+              "search": 6.065,
+              "total": 338.152
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q26",
+            "question": "¿Qué índice de pgvector da mejor recall?",
+            "retrieved": [
+              "pgvector.md",
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "bm25.md",
+              "reranking.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 197.38590001361445,
+            "stage_latency_ms": {
+              "embed": 191.049,
+              "search": 6.203,
+              "total": 197.317
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q27",
+            "question": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+            "retrieved": [
+              "contexto-completo.md",
+              "cache-de-prompt.md",
+              "pgvector.md",
+              "bm25.md",
+              "contextual-retrieval.md",
+              "citas.md"
+            ],
+            "relevant_ranks": {
+              "contexto-completo.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 293.31889998866245,
+            "stage_latency_ms": {
+              "embed": 285.259,
+              "search": 7.984,
+              "total": 293.27
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q28",
+            "question": "¿En qué unidad se compara el costo de un sistema RAG?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "reranking.md",
+              "contexto-completo.md",
+              "cache-de-prompt.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 198.63539998186752,
+            "stage_latency_ms": {
+              "embed": 187.479,
+              "search": 11.008,
+              "total": 198.557
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q29",
+            "question": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+            "retrieved": [
+              "costos.md",
+              "reranking.md",
+              "contexto-completo.md",
+              "cache-de-prompt.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 467.5874999957159,
+            "stage_latency_ms": {
+              "embed": 461.341,
+              "search": 6.122,
+              "total": 467.51
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q30",
+            "question": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+            "retrieved": [
+              "citas.md",
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "citas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 209.31109998491593,
+            "stage_latency_ms": {
+              "embed": 200.024,
+              "search": 9.072,
+              "total": 209.228
+            },
+            "method": "vector",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          }
+        ]
+      },
+      "cost": {
+        "retrieval_usd_per_1k_queries": 0.0
+      },
+      "sources": [
+        "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+      ]
+    },
+    {
+      "config": "C1f",
+      "label": "Vector only, fake hashing embedder (browser demo index)",
+      "corpus": "demo-es",
+      "retriever": "vector",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "fake:256",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": false,
+      "status": "done",
+      "index": {
+        "embedder": "fake:256",
+        "contextual": null,
+        "documents": 14,
+        "chunks": 58,
+        "skipped": [],
+        "seconds": 0.21100339997792616
+      },
+      "retrieval": {
+        "retriever": "vector",
+        "n_items": 30,
+        "skipped_no_relevant": 0,
+        "k_values": [
+          1,
+          5,
+          10
+        ],
+        "sources": [
+          "local:fake:256"
+        ],
+        "aggregates": {
+          "recall@1": {
+            "n": 30,
+            "mean": 0.6,
+            "ci_low": 0.43333333333333335,
+            "ci_high": 0.7666666666666667
+          },
+          "recall@5": {
+            "n": 30,
+            "mean": 0.9166666666666666,
+            "ci_low": 0.8166666666666667,
+            "ci_high": 1.0
+          },
+          "recall@10": {
+            "n": 30,
+            "mean": 0.95,
+            "ci_low": 0.8666666666666667,
+            "ci_high": 1.0
+          },
+          "hit@1": {
+            "n": 30,
+            "mean": 0.6,
+            "ci_low": 0.43333333333333335,
+            "ci_high": 0.7666666666666667
+          },
+          "hit@5": {
+            "n": 30,
+            "mean": 0.9333333333333333,
+            "ci_low": 0.8333333333333334,
+            "ci_high": 1.0
+          },
+          "hit@10": {
+            "n": 30,
+            "mean": 0.9666666666666667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "mrr@10": {
+            "n": 30,
+            "mean": 0.7225396825396826,
+            "ci_low": 0.5966607142857142,
+            "ci_high": 0.840892857142857
+          },
+          "ndcg@10": {
+            "n": 30,
+            "mean": 0.7758007626748048,
+            "ci_low": 0.6755121275150764,
+            "ci_high": 0.8764113354975773
+          },
+          "latency_ms": {
+            "p50": 3.0915000097593293,
+            "p95": 4.927455000870396
+          },
+          "cost_usd_estimated_total": 0.0
+        },
+        "rows": [
+          {
+            "id": "q01",
+            "question": "¿Qué valor suele tener el parámetro k1 en BM25?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "reranking.md",
+              "bm25.md",
+              "rrf.md",
+              "sqlite-fts5.md",
+              "cache-de-prompt.md",
+              "evaluacion-recuperacion.md",
+              "chunking.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 3
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@10": 0.5
+            },
+            "latency_ms": 5.815899989102036,
+            "stage_latency_ms": {
+              "embed": 0.454,
+              "search": 5.099,
+              "total": 5.66
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q02",
+            "question": "¿Para qué sirve el parámetro b de BM25?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "chunking.md",
+              "costos.md",
+              "pgvector.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": null
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 0.0,
+              "hit@5": 0.0,
+              "recall@10": 0.0,
+              "hit@10": 0.0,
+              "mrr@10": 0.0,
+              "ndcg@10": 0.0
+            },
+            "latency_ms": 3.4636000054888427,
+            "stage_latency_ms": {
+              "embed": 0.153,
+              "search": 3.254,
+              "total": 3.425
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q03",
+            "question": "¿Por qué la búsqueda por palabras falla con sinónimos?",
+            "retrieved": [
+              "chunking.md",
+              "rrf.md",
+              "bm25.md",
+              "contextual-retrieval.md",
+              "embeddings.md",
+              "costos.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 3,
+              "embeddings.md": 5
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@10": 0.5437713091520254
+            },
+            "latency_ms": 3.207400004612282,
+            "stage_latency_ms": {
+              "embed": 0.122,
+              "search": 2.983,
+              "total": 3.135
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q04",
+            "question": "¿Cómo se mide qué tan parecidos son dos vectores?",
+            "retrieved": [
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md",
+              "sqlite-fts5.md",
+              "rrf.md",
+              "citas.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 3
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@10": 0.5
+            },
+            "latency_ms": 3.3361000241711736,
+            "stage_latency_ms": {
+              "embed": 0.315,
+              "search": 2.972,
+              "total": 3.318
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q05",
+            "question": "¿Qué modelo de embeddings conviene para datos privados?",
+            "retrieved": [
+              "embeddings.md",
+              "contextual-retrieval.md",
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "pgvector.md",
+              "contexto-completo.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.1254000021144748,
+            "stage_latency_ms": {
+              "embed": 0.105,
+              "search": 2.003,
+              "total": 2.113
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q06",
+            "question": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+            "retrieved": [
+              "rrf.md",
+              "evaluacion-respuestas.md",
+              "chunking.md",
+              "pgvector.md",
+              "bm25.md",
+              "embeddings.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 4.054799996083602,
+            "stage_latency_ms": {
+              "embed": 0.09,
+              "search": 3.871,
+              "total": 3.986
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q07",
+            "question": "¿Qué valor se usa normalmente para la constante k de RRF?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "costos.md",
+              "rrf.md",
+              "evaluacion-respuestas.md",
+              "chunking.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 3
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@10": 0.5
+            },
+            "latency_ms": 2.1287999988999218,
+            "stage_latency_ms": {
+              "embed": 0.095,
+              "search": 1.998,
+              "total": 2.099
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q08",
+            "question": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+            "retrieved": [
+              "rrf.md",
+              "costos.md",
+              "bm25.md",
+              "evaluacion-recuperacion.md",
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "pgvector.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.0800000056624413,
+            "stage_latency_ms": {
+              "embed": 0.133,
+              "search": 1.929,
+              "total": 2.066
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q09",
+            "question": "¿Qué es el solapamiento entre fragmentos?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "reranking.md",
+              "citas.md",
+              "chunking.md",
+              "embeddings.md",
+              "contexto-completo.md",
+              "costos.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 4
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@10": 0.43067655807339306
+            },
+            "latency_ms": 2.2655999928247184,
+            "stage_latency_ms": {
+              "embed": 0.074,
+              "search": 2.177,
+              "total": 2.255
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q10",
+            "question": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+            "retrieved": [
+              "pgvector.md",
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md",
+              "reranking.md",
+              "cache-de-prompt.md",
+              "chunking.md",
+              "rrf.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 7
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 0.0,
+              "hit@5": 0.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.14285714285714285,
+              "ndcg@10": 0.3333333333333333
+            },
+            "latency_ms": 2.14239998604171,
+            "stage_latency_ms": {
+              "embed": 0.131,
+              "search": 1.994,
+              "total": 2.131
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q11",
+            "question": "¿Qué pasa si los fragmentos son demasiado grandes?",
+            "retrieved": [
+              "costos.md",
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "bm25.md",
+              "chunking.md",
+              "citas.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 5
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.2,
+              "ndcg@10": 0.38685280723454163
+            },
+            "latency_ms": 3.1649999727960676,
+            "stage_latency_ms": {
+              "embed": 0.092,
+              "search": 3.05,
+              "total": 3.147
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q12",
+            "question": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+            "retrieved": [
+              "reranking.md",
+              "embeddings.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md",
+              "costos.md",
+              "contextual-retrieval.md",
+              "bm25.md",
+              "evaluacion-recuperacion.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 5.535000003874302,
+            "stage_latency_ms": {
+              "embed": 0.084,
+              "search": 5.433,
+              "total": 5.523
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q13",
+            "question": "¿Vale la pena un reranker en una base chica?",
+            "retrieved": [
+              "rrf.md",
+              "reranking.md",
+              "cache-de-prompt.md",
+              "citas.md",
+              "bm25.md",
+              "embeddings.md",
+              "evaluacion-respuestas.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 1.6904999793041497,
+            "stage_latency_ms": {
+              "embed": 0.092,
+              "search": 1.582,
+              "total": 1.681
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q14",
+            "question": "¿Qué agrega contextual retrieval a cada fragmento?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "reranking.md",
+              "cache-de-prompt.md",
+              "bm25.md",
+              "chunking.md",
+              "embeddings.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "contextual-retrieval.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.1465999889187515,
+            "stage_latency_ms": {
+              "embed": 0.093,
+              "search": 2.039,
+              "total": 2.137
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q15",
+            "question": "¿Cómo se abarata el indexado con contexto generado por un modelo?",
+            "retrieved": [
+              "chunking.md",
+              "contextual-retrieval.md",
+              "costos.md",
+              "citas.md",
+              "contexto-completo.md",
+              "embeddings.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": null,
+              "contextual-retrieval.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 0.5,
+              "hit@5": 1.0,
+              "recall@10": 0.5,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.38685280723454163
+            },
+            "latency_ms": 2.061800012597814,
+            "stage_latency_ms": {
+              "embed": 0.113,
+              "search": 1.932,
+              "total": 2.05
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q16",
+            "question": "¿Qué significa recall@5?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "evaluacion-respuestas.md",
+              "reranking.md",
+              "pgvector.md",
+              "citas.md",
+              "rrf.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 1.8016000103671104,
+            "stage_latency_ms": {
+              "embed": 0.043,
+              "search": 1.744,
+              "total": 1.791
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q17",
+            "question": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "evaluacion-respuestas.md",
+              "rrf.md",
+              "chunking.md",
+              "contexto-completo.md",
+              "costos.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 3.858300013234839,
+            "stage_latency_ms": {
+              "embed": 0.14,
+              "search": 3.697,
+              "total": 3.846
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q18",
+            "question": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+            "retrieved": [
+              "embeddings.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "costos.md",
+              "reranking.md",
+              "sqlite-fts5.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 4
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@10": 0.43067655807339306
+            },
+            "latency_ms": 4.184899997198954,
+            "stage_latency_ms": {
+              "embed": 0.363,
+              "search": 3.755,
+              "total": 4.163
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q19",
+            "question": "¿Qué mide faithfulness?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "costos.md",
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "reranking.md",
+              "sqlite-fts5.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 3.236699994886294,
+            "stage_latency_ms": {
+              "embed": 0.135,
+              "search": 3.083,
+              "total": 3.225
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q20",
+            "question": "¿Con qué estadístico se valida un juez LLM contra personas?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 3.1275000073947012,
+            "stage_latency_ms": {
+              "embed": 0.129,
+              "search": 2.983,
+              "total": 3.116
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q21",
+            "question": "¿Cuánto dura la caché de prompt?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "contextual-retrieval.md",
+              "costos.md",
+              "contexto-completo.md",
+              "chunking.md",
+              "pgvector.md",
+              "rrf.md",
+              "citas.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 4.180799995083362,
+            "stage_latency_ms": {
+              "embed": 0.084,
+              "search": 4.079,
+              "total": 4.169
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q22",
+            "question": "¿Dónde debe ir el bloque que se quiere cachear?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "sqlite-fts5.md",
+              "reranking.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 3.5465999972075224,
+            "stage_latency_ms": {
+              "embed": 0.093,
+              "search": 3.432,
+              "total": 3.531
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q23",
+            "question": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "pgvector.md",
+              "embeddings.md",
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 3.3900999987963587,
+            "stage_latency_ms": {
+              "embed": 0.12,
+              "search": 3.249,
+              "total": 3.377
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q24",
+            "question": "¿Por qué conviene fijar la versión de sqlite-vec?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "rrf.md",
+              "chunking.md",
+              "contextual-retrieval.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 3.0264999950304627,
+            "stage_latency_ms": {
+              "embed": 0.105,
+              "search": 2.908,
+              "total": 3.017
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q25",
+            "question": "¿ts_rank_cd de Postgres es BM25?",
+            "retrieved": [
+              "pgvector.md",
+              "bm25.md",
+              "sqlite-fts5.md",
+              "chunking.md",
+              "evaluacion-recuperacion.md",
+              "embeddings.md",
+              "cache-de-prompt.md",
+              "rrf.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.6996000087819993,
+            "stage_latency_ms": {
+              "embed": 0.078,
+              "search": 2.604,
+              "total": 2.688
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q26",
+            "question": "¿Qué índice de pgvector da mejor recall?",
+            "retrieved": [
+              "pgvector.md",
+              "reranking.md",
+              "evaluacion-respuestas.md",
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "contexto-completo.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.6969999889843166,
+            "stage_latency_ms": {
+              "embed": 0.083,
+              "search": 2.594,
+              "total": 2.682
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q27",
+            "question": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+            "retrieved": [
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "chunking.md",
+              "cache-de-prompt.md",
+              "sqlite-fts5.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "contexto-completo.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 3.4883000189438462,
+            "stage_latency_ms": {
+              "embed": 0.142,
+              "search": 3.323,
+              "total": 3.473
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q28",
+            "question": "¿En qué unidad se compara el costo de un sistema RAG?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md",
+              "chunking.md",
+              "citas.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.2951999853830785,
+            "stage_latency_ms": {
+              "embed": 0.1,
+              "search": 2.182,
+              "total": 2.286
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q29",
+            "question": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "rrf.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md",
+              "evaluacion-recuperacion.md",
+              "chunking.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.1630999981425703,
+            "stage_latency_ms": {
+              "embed": 0.115,
+              "search": 2.034,
+              "total": 2.154
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q30",
+            "question": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+            "retrieved": [
+              "citas.md",
+              "contexto-completo.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md",
+              "contextual-retrieval.md"
+            ],
+            "relevant_ranks": {
+              "citas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 3.0555000121239573,
+            "stage_latency_ms": {
+              "embed": 0.121,
+              "search": 2.918,
+              "total": 3.044
+            },
+            "method": "vector",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          }
+        ]
+      },
+      "cost": {
+        "retrieval_usd_per_1k_queries": 0.0
+      },
+      "sources": [
+        "local:fake:256"
+      ]
+    },
+    {
+      "config": "C2",
+      "label": "BM25 only",
+      "corpus": "demo-es",
+      "retriever": "bm25",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": false,
+      "status": "done",
+      "index": {
+        "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "contextual": null,
+        "documents": 14,
+        "chunks": 58,
+        "skipped": [],
+        "seconds": 14.166917599999579
+      },
+      "retrieval": {
+        "retriever": "bm25",
+        "n_items": 30,
+        "skipped_no_relevant": 0,
+        "k_values": [
+          1,
+          5,
+          10
+        ],
+        "sources": [
+          "local:ragmark"
+        ],
+        "aggregates": {
+          "recall@1": {
+            "n": 30,
+            "mean": 0.8833333333333333,
+            "ci_low": 0.7666666666666667,
+            "ci_high": 0.9833333333333333
+          },
+          "recall@5": {
+            "n": 30,
+            "mean": 0.9833333333333333,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "recall@10": {
+            "n": 30,
+            "mean": 0.9833333333333333,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "hit@1": {
+            "n": 30,
+            "mean": 0.9,
+            "ci_low": 0.8,
+            "ci_high": 1.0
+          },
+          "hit@5": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "hit@10": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr@10": {
+            "n": 30,
+            "mean": 0.95,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "ndcg@10": {
+            "n": 30,
+            "mean": 0.9549570771459152,
+            "ci_low": 0.9017782560805999,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 0.9882500016828999,
+            "p95": 2.496849989984185
+          },
+          "cost_usd_estimated_total": 0.0
+        },
+        "rows": [
+          {
+            "id": "q01",
+            "question": "¿Qué valor suele tener el parámetro k1 en BM25?",
+            "retrieved": [
+              "bm25.md",
+              "rrf.md",
+              "reranking.md",
+              "pgvector.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 4.976500000339001,
+            "stage_latency_ms": {
+              "search": 4.931,
+              "total": 4.957
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q02",
+            "question": "¿Para qué sirve el parámetro b de BM25?",
+            "retrieved": [
+              "bm25.md",
+              "cache-de-prompt.md",
+              "sqlite-fts5.md",
+              "contextual-retrieval.md",
+              "rrf.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1.6214000061154366,
+            "stage_latency_ms": {
+              "search": 1.592,
+              "total": 1.597
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q03",
+            "question": "¿Por qué la búsqueda por palabras falla con sinónimos?",
+            "retrieved": [
+              "bm25.md",
+              "embeddings.md",
+              "chunking.md",
+              "pgvector.md",
+              "sqlite-fts5.md",
+              "citas.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 1,
+              "embeddings.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.5,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.076800010399893,
+            "stage_latency_ms": {
+              "search": 2.028,
+              "total": 2.051
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q04",
+            "question": "¿Cómo se mide qué tan parecidos son dos vectores?",
+            "retrieved": [
+              "embeddings.md",
+              "contextual-retrieval.md",
+              "reranking.md",
+              "rrf.md",
+              "costos.md",
+              "sqlite-fts5.md",
+              "evaluacion-respuestas.md",
+              "evaluacion-recuperacion.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.0926999859511852,
+            "stage_latency_ms": {
+              "search": 2.049,
+              "total": 2.071
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q05",
+            "question": "¿Qué modelo de embeddings conviene para datos privados?",
+            "retrieved": [
+              "embeddings.md",
+              "contextual-retrieval.md",
+              "pgvector.md",
+              "chunking.md",
+              "sqlite-fts5.md",
+              "costos.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.1772999898530543,
+            "stage_latency_ms": {
+              "search": 2.15,
+              "total": 2.156
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q06",
+            "question": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+            "retrieved": [
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "pgvector.md",
+              "chunking.md",
+              "bm25.md",
+              "citas.md",
+              "embeddings.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.8668000227771699,
+            "stage_latency_ms": {
+              "search": 0.842,
+              "total": 0.845
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q07",
+            "question": "¿Qué valor se usa normalmente para la constante k de RRF?",
+            "retrieved": [
+              "rrf.md",
+              "costos.md",
+              "evaluacion-recuperacion.md",
+              "contextual-retrieval.md",
+              "bm25.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1.9994000031147152,
+            "stage_latency_ms": {
+              "search": 1.968,
+              "total": 1.978
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q08",
+            "question": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+            "retrieved": [
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "contextual-retrieval.md",
+              "chunking.md",
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.002799999900162,
+            "stage_latency_ms": {
+              "search": 1.975,
+              "total": 1.979
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q09",
+            "question": "¿Qué es el solapamiento entre fragmentos?",
+            "retrieved": [
+              "chunking.md",
+              "evaluacion-recuperacion.md",
+              "citas.md",
+              "embeddings.md",
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1.1525999871082604,
+            "stage_latency_ms": {
+              "search": 1.14,
+              "total": 1.143
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q10",
+            "question": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+            "retrieved": [
+              "chunking.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "reranking.md",
+              "rrf.md",
+              "costos.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 2.758299990091473,
+            "stage_latency_ms": {
+              "search": 2.746,
+              "total": 2.75
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q11",
+            "question": "¿Qué pasa si los fragmentos son demasiado grandes?",
+            "retrieved": [
+              "chunking.md",
+              "contexto-completo.md",
+              "costos.md",
+              "rrf.md",
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "evaluacion-recuperacion.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1.5154000138863921,
+            "stage_latency_ms": {
+              "search": 1.494,
+              "total": 1.5
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q12",
+            "question": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+            "retrieved": [
+              "reranking.md",
+              "evaluacion-recuperacion.md",
+              "costos.md",
+              "rrf.md",
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.8570999780204147,
+            "stage_latency_ms": {
+              "search": 0.847,
+              "total": 0.85
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q13",
+            "question": "¿Vale la pena un reranker en una base chica?",
+            "retrieved": [
+              "reranking.md",
+              "costos.md",
+              "sqlite-fts5.md",
+              "bm25.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.8291999984066933,
+            "stage_latency_ms": {
+              "search": 0.815,
+              "total": 0.819
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q14",
+            "question": "¿Qué agrega contextual retrieval a cada fragmento?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "pgvector.md",
+              "sqlite-fts5.md",
+              "reranking.md",
+              "chunking.md",
+              "citas.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "contextual-retrieval.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1.257299998542294,
+            "stage_latency_ms": {
+              "search": 1.243,
+              "total": 1.247
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q15",
+            "question": "¿Cómo se abarata el indexado con contexto generado por un modelo?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "contexto-completo.md",
+              "evaluacion-respuestas.md",
+              "chunking.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": null,
+              "contextual-retrieval.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 0.5,
+              "hit@5": 1.0,
+              "recall@10": 0.5,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.38685280723454163
+            },
+            "latency_ms": 1.3413999986369163,
+            "stage_latency_ms": {
+              "search": 1.301,
+              "total": 1.314
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q16",
+            "question": "¿Qué significa recall@5?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "pgvector.md",
+              "reranking.md",
+              "evaluacion-respuestas.md",
+              "rrf.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 0.6304999988060445,
+            "stage_latency_ms": {
+              "search": 0.621,
+              "total": 0.624
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q17",
+            "question": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "citas.md",
+              "bm25.md",
+              "contexto-completo.md",
+              "evaluacion-respuestas.md",
+              "rrf.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1.0550000006332994,
+            "stage_latency_ms": {
+              "search": 1.045,
+              "total": 1.048
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q18",
+            "question": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "embeddings.md",
+              "chunking.md",
+              "costos.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.8646000060252845,
+            "stage_latency_ms": {
+              "search": 0.856,
+              "total": 0.858
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q19",
+            "question": "¿Qué mide faithfulness?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "costos.md",
+              "reranking.md",
+              "citas.md",
+              "embeddings.md",
+              "contextual-retrieval.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.6733000045642257,
+            "stage_latency_ms": {
+              "search": 0.664,
+              "total": 0.667
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q20",
+            "question": "¿Con qué estadístico se valida un juez LLM contra personas?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "costos.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.7419000030495226,
+            "stage_latency_ms": {
+              "search": 0.733,
+              "total": 0.735
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q21",
+            "question": "¿Cuánto dura la caché de prompt?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "contextual-retrieval.md",
+              "contexto-completo.md",
+              "costos.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.7781999884173274,
+            "stage_latency_ms": {
+              "search": 0.766,
+              "total": 0.77
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q22",
+            "question": "¿Dónde debe ir el bloque que se quiere cachear?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "rrf.md",
+              "citas.md",
+              "pgvector.md",
+              "contextual-retrieval.md",
+              "costos.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.8546000171918422,
+            "stage_latency_ms": {
+              "search": 0.845,
+              "total": 0.848
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q23",
+            "question": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "contextual-retrieval.md",
+              "pgvector.md",
+              "embeddings.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.7095000182744116,
+            "stage_latency_ms": {
+              "search": 0.701,
+              "total": 0.704
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q24",
+            "question": "¿Por qué conviene fijar la versión de sqlite-vec?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "citas.md",
+              "chunking.md",
+              "pgvector.md",
+              "costos.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1.7266999930143356,
+            "stage_latency_ms": {
+              "search": 1.716,
+              "total": 1.719
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q25",
+            "question": "¿ts_rank_cd de Postgres es BM25?",
+            "retrieved": [
+              "pgvector.md",
+              "bm25.md",
+              "sqlite-fts5.md",
+              "rrf.md",
+              "contextual-retrieval.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.5808999994769692,
+            "stage_latency_ms": {
+              "search": 0.572,
+              "total": 0.575
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q26",
+            "question": "¿Qué índice de pgvector da mejor recall?",
+            "retrieved": [
+              "pgvector.md",
+              "sqlite-fts5.md",
+              "evaluacion-recuperacion.md",
+              "contextual-retrieval.md",
+              "chunking.md",
+              "reranking.md",
+              "bm25.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.5705000075977296,
+            "stage_latency_ms": {
+              "search": 0.561,
+              "total": 0.563
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q27",
+            "question": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+            "retrieved": [
+              "pgvector.md",
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "chunking.md",
+              "costos.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "contexto-completo.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 0.7130000158213079,
+            "stage_latency_ms": {
+              "search": 0.705,
+              "total": 0.707
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q28",
+            "question": "¿En qué unidad se compara el costo de un sistema RAG?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md",
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.7566999993287027,
+            "stage_latency_ms": {
+              "search": 0.747,
+              "total": 0.75
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q29",
+            "question": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+            "retrieved": [
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "contexto-completo.md",
+              "sqlite-fts5.md",
+              "chunking.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 1.0716000106185675,
+            "stage_latency_ms": {
+              "search": 1.054,
+              "total": 1.057
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q30",
+            "question": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+            "retrieved": [
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "pgvector.md",
+              "contexto-completo.md",
+              "chunking.md",
+              "contextual-retrieval.md"
+            ],
+            "relevant_ranks": {
+              "citas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 0.9215000027325004,
+            "stage_latency_ms": {
+              "search": 0.908,
+              "total": 0.912
+            },
+            "method": "bm25",
+            "source": "local:ragmark",
+            "cost_usd_estimated": 0.0
+          }
+        ]
+      },
+      "cost": {
+        "retrieval_usd_per_1k_queries": 0.0
+      },
+      "sources": [
+        "local:ragmark"
+      ]
+    },
+    {
+      "config": "C3",
+      "label": "Hybrid BM25 + vector + RRF",
+      "corpus": "demo-es",
+      "retriever": "hybrid",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": false,
+      "status": "done",
+      "index": {
+        "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "contextual": null,
+        "documents": 14,
+        "chunks": 58,
+        "skipped": [],
+        "seconds": 14.166917599999579
+      },
+      "retrieval": {
+        "retriever": "hybrid",
+        "n_items": 30,
+        "skipped_no_relevant": 0,
+        "k_values": [
+          1,
+          5,
+          10
+        ],
+        "sources": [
+          "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+        ],
+        "aggregates": {
+          "recall@1": {
+            "n": 30,
+            "mean": 0.8833333333333333,
+            "ci_low": 0.7666666666666667,
+            "ci_high": 0.9833333333333333
+          },
+          "recall@5": {
+            "n": 30,
+            "mean": 0.9833333333333333,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "recall@10": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "hit@1": {
+            "n": 30,
+            "mean": 0.9,
+            "ci_low": 0.8,
+            "ci_high": 1.0
+          },
+          "hit@5": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "hit@10": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr@10": {
+            "n": 30,
+            "mean": 0.95,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "ndcg@10": {
+            "n": 30,
+            "mean": 0.962237325039854,
+            "ci_low": 0.9227633494451246,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 206.30294999864418,
+            "p95": 287.8944799886085
+          },
+          "cost_usd_estimated_total": 0.0
+        },
+        "rows": [
+          {
+            "id": "q01",
+            "question": "¿Qué valor suele tener el parámetro k1 en BM25?",
+            "retrieved": [
+              "bm25.md",
+              "rrf.md",
+              "pgvector.md",
+              "reranking.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 223.8041999808047,
+            "stage_latency_ms": {
+              "embed": 213.354,
+              "vector": 7.16,
+              "bm25": 2.928,
+              "rrf": 0.2,
+              "total": 223.757
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q02",
+            "question": "¿Para qué sirve el parámetro b de BM25?",
+            "retrieved": [
+              "bm25.md",
+              "rrf.md",
+              "sqlite-fts5.md",
+              "pgvector.md",
+              "contextual-retrieval.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 218.06700000888668,
+            "stage_latency_ms": {
+              "embed": 207.449,
+              "vector": 7.05,
+              "bm25": 2.821,
+              "rrf": 0.372,
+              "total": 217.956
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q03",
+            "question": "¿Por qué la búsqueda por palabras falla con sinónimos?",
+            "retrieved": [
+              "embeddings.md",
+              "bm25.md",
+              "chunking.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 2,
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 0.5,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 188.7812000059057,
+            "stage_latency_ms": {
+              "embed": 180.374,
+              "vector": 6.474,
+              "bm25": 1.662,
+              "rrf": 0.132,
+              "total": 188.737
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q04",
+            "question": "¿Cómo se mide qué tan parecidos son dos vectores?",
+            "retrieved": [
+              "embeddings.md",
+              "rrf.md",
+              "costos.md",
+              "reranking.md",
+              "evaluacion-respuestas.md",
+              "evaluacion-recuperacion.md",
+              "chunking.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 128.66099999519065,
+            "stage_latency_ms": {
+              "embed": 116.386,
+              "vector": 8.998,
+              "bm25": 2.335,
+              "rrf": 0.725,
+              "total": 128.603
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q05",
+            "question": "¿Qué modelo de embeddings conviene para datos privados?",
+            "retrieved": [
+              "embeddings.md",
+              "sqlite-fts5.md",
+              "costos.md",
+              "contextual-retrieval.md",
+              "contexto-completo.md",
+              "reranking.md",
+              "evaluacion-recuperacion.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 218.58449999126606,
+            "stage_latency_ms": {
+              "embed": 206.148,
+              "vector": 9.568,
+              "bm25": 2.197,
+              "rrf": 0.394,
+              "total": 218.453
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q06",
+            "question": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+            "retrieved": [
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "embeddings.md",
+              "pgvector.md",
+              "reranking.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 295.83409999031574,
+            "stage_latency_ms": {
+              "embed": 289.946,
+              "vector": 4.335,
+              "bm25": 1.266,
+              "rrf": 0.163,
+              "total": 295.766
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q07",
+            "question": "¿Qué valor se usa normalmente para la constante k de RRF?",
+            "retrieved": [
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "bm25.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 161.73979997984134,
+            "stage_latency_ms": {
+              "embed": 153.698,
+              "vector": 5.499,
+              "bm25": 2.166,
+              "rrf": 0.167,
+              "total": 161.616
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q08",
+            "question": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+            "retrieved": [
+              "rrf.md",
+              "embeddings.md",
+              "evaluacion-respuestas.md",
+              "chunking.md",
+              "citas.md",
+              "contexto-completo.md",
+              "bm25.md",
+              "evaluacion-recuperacion.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 180.6831999856513,
+            "stage_latency_ms": {
+              "embed": 173.079,
+              "vector": 4.988,
+              "bm25": 2.252,
+              "rrf": 0.192,
+              "total": 180.625
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q09",
+            "question": "¿Qué es el solapamiento entre fragmentos?",
+            "retrieved": [
+              "chunking.md",
+              "citas.md",
+              "reranking.md",
+              "costos.md",
+              "embeddings.md",
+              "cache-de-prompt.md",
+              "evaluacion-recuperacion.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 213.80840000347234,
+            "stage_latency_ms": {
+              "embed": 202.415,
+              "vector": 8.723,
+              "bm25": 2.078,
+              "rrf": 0.446,
+              "total": 213.773
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q10",
+            "question": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+            "retrieved": [
+              "chunking.md",
+              "reranking.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "contextual-retrieval.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 234.81860000174493,
+            "stage_latency_ms": {
+              "embed": 224.558,
+              "vector": 6.862,
+              "bm25": 2.35,
+              "rrf": 0.593,
+              "total": 234.671
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q11",
+            "question": "¿Qué pasa si los fragmentos son demasiado grandes?",
+            "retrieved": [
+              "chunking.md",
+              "rrf.md",
+              "citas.md",
+              "costos.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 150.15370000037365,
+            "stage_latency_ms": {
+              "embed": 138.891,
+              "vector": 6.621,
+              "bm25": 3.975,
+              "rrf": 0.32,
+              "total": 150.104
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q12",
+            "question": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+            "retrieved": [
+              "reranking.md",
+              "evaluacion-recuperacion.md",
+              "embeddings.md",
+              "evaluacion-respuestas.md",
+              "costos.md",
+              "bm25.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 127.08269999711774,
+            "stage_latency_ms": {
+              "embed": 116.781,
+              "vector": 6.877,
+              "bm25": 2.818,
+              "rrf": 0.279,
+              "total": 126.96
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q13",
+            "question": "¿Vale la pena un reranker en una base chica?",
+            "retrieved": [
+              "reranking.md",
+              "sqlite-fts5.md",
+              "cache-de-prompt.md",
+              "evaluacion-respuestas.md",
+              "rrf.md",
+              "embeddings.md",
+              "costos.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 172.9607000015676,
+            "stage_latency_ms": {
+              "embed": 150.011,
+              "vector": 20.454,
+              "bm25": 2.049,
+              "rrf": 0.242,
+              "total": 172.891
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q14",
+            "question": "¿Qué agrega contextual retrieval a cada fragmento?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "reranking.md",
+              "chunking.md",
+              "costos.md",
+              "citas.md",
+              "evaluacion-recuperacion.md"
+            ],
+            "relevant_ranks": {
+              "contextual-retrieval.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 112.04050001106225,
+            "stage_latency_ms": {
+              "embed": 105.705,
+              "vector": 4.88,
+              "bm25": 1.128,
+              "rrf": 0.177,
+              "total": 111.949
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q15",
+            "question": "¿Cómo se abarata el indexado con contexto generado por un modelo?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "contexto-completo.md",
+              "chunking.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 6,
+              "contextual-retrieval.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 0.5,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6052602440527057
+            },
+            "latency_ms": 152.2021999990102,
+            "stage_latency_ms": {
+              "embed": 141.079,
+              "vector": 7.073,
+              "bm25": 3.677,
+              "rrf": 0.174,
+              "total": 152.075
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q16",
+            "question": "¿Qué significa recall@5?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "pgvector.md",
+              "costos.md",
+              "rrf.md",
+              "citas.md",
+              "sqlite-fts5.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 211.02129999781027,
+            "stage_latency_ms": {
+              "embed": 200.904,
+              "vector": 6.688,
+              "bm25": 2.948,
+              "rrf": 0.184,
+              "total": 210.938
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q17",
+            "question": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md",
+              "contexto-completo.md",
+              "bm25.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 232.52119999960996,
+            "stage_latency_ms": {
+              "embed": 225.302,
+              "vector": 2.929,
+              "bm25": 3.025,
+              "rrf": 1.029,
+              "total": 232.399
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q18",
+            "question": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "embeddings.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "chunking.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 242.40390001796186,
+            "stage_latency_ms": {
+              "embed": 230.279,
+              "vector": 9.573,
+              "bm25": 2.242,
+              "rrf": 0.171,
+              "total": 242.334
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q19",
+            "question": "¿Qué mide faithfulness?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "embeddings.md",
+              "reranking.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 278.1904999865219,
+            "stage_latency_ms": {
+              "embed": 269.282,
+              "vector": 6.109,
+              "bm25": 2.45,
+              "rrf": 0.186,
+              "total": 278.09
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q20",
+            "question": "¿Con qué estadístico se valida un juez LLM contra personas?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "bm25.md",
+              "reranking.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 168.47810000763275,
+            "stage_latency_ms": {
+              "embed": 157.184,
+              "vector": 8.974,
+              "bm25": 1.886,
+              "rrf": 0.151,
+              "total": 168.41
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q21",
+            "question": "¿Cuánto dura la caché de prompt?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "costos.md",
+              "rrf.md",
+              "bm25.md",
+              "evaluacion-recuperacion.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 132.68840001546778,
+            "stage_latency_ms": {
+              "embed": 121.333,
+              "vector": 8.261,
+              "bm25": 2.461,
+              "rrf": 0.413,
+              "total": 132.613
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q22",
+            "question": "¿Dónde debe ir el bloque que se quiere cachear?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "rrf.md",
+              "citas.md",
+              "contexto-completo.md",
+              "costos.md",
+              "reranking.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 201.5845999994781,
+            "stage_latency_ms": {
+              "embed": 191.614,
+              "vector": 7.791,
+              "bm25": 1.728,
+              "rrf": 0.251,
+              "total": 201.49
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q23",
+            "question": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "pgvector.md",
+              "evaluacion-recuperacion.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 230.5781000177376,
+            "stage_latency_ms": {
+              "embed": 217.65,
+              "vector": 9.14,
+              "bm25": 3.249,
+              "rrf": 0.255,
+              "total": 230.461
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q24",
+            "question": "¿Por qué conviene fijar la versión de sqlite-vec?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "pgvector.md",
+              "citas.md",
+              "rrf.md",
+              "reranking.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 134.5638999773655,
+            "stage_latency_ms": {
+              "embed": 126.892,
+              "vector": 5.701,
+              "bm25": 1.566,
+              "rrf": 0.2,
+              "total": 134.486
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q25",
+            "question": "¿ts_rank_cd de Postgres es BM25?",
+            "retrieved": [
+              "pgvector.md",
+              "bm25.md",
+              "rrf.md",
+              "sqlite-fts5.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 113.2964999997057,
+            "stage_latency_ms": {
+              "embed": 102.526,
+              "vector": 7.92,
+              "bm25": 2.577,
+              "rrf": 0.142,
+              "total": 113.249
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q26",
+            "question": "¿Qué índice de pgvector da mejor recall?",
+            "retrieved": [
+              "pgvector.md",
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "sqlite-fts5.md",
+              "reranking.md",
+              "contexto-completo.md",
+              "rrf.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 408.77500001806766,
+            "stage_latency_ms": {
+              "embed": 397.253,
+              "vector": 8.361,
+              "bm25": 2.751,
+              "rrf": 0.158,
+              "total": 408.652
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q27",
+            "question": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+            "retrieved": [
+              "pgvector.md",
+              "contexto-completo.md",
+              "cache-de-prompt.md",
+              "contextual-retrieval.md",
+              "chunking.md",
+              "citas.md"
+            ],
+            "relevant_ranks": {
+              "contexto-completo.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 258.4318000008352,
+            "stage_latency_ms": {
+              "embed": 246.843,
+              "vector": 8.614,
+              "bm25": 2.648,
+              "rrf": 0.139,
+              "total": 258.327
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q28",
+            "question": "¿En qué unidad se compara el costo de un sistema RAG?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "reranking.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 154.60340000572614,
+            "stage_latency_ms": {
+              "embed": 141.277,
+              "vector": 10.318,
+              "bm25": 2.443,
+              "rrf": 0.213,
+              "total": 154.371
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q29",
+            "question": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+            "retrieved": [
+              "costos.md",
+              "reranking.md",
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 278.02309999242425,
+            "stage_latency_ms": {
+              "embed": 257.026,
+              "vector": 16.219,
+              "bm25": 3.698,
+              "rrf": 0.633,
+              "total": 277.96
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q30",
+            "question": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+            "retrieved": [
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "chunking.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "citas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 222.23059998941608,
+            "stage_latency_ms": {
+              "embed": 213.255,
+              "vector": 6.024,
+              "bm25": 2.517,
+              "rrf": 0.176,
+              "total": 222.161
+            },
+            "method": "hybrid",
+            "source": "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            "cost_usd_estimated": 0.0
+          }
+        ]
+      },
+      "cost": {
+        "retrieval_usd_per_1k_queries": 0.0
+      },
+      "sources": [
+        "local:st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+      ]
+    },
+    {
+      "config": "C3f",
+      "label": "Hybrid with the fake hashing embedder (same as the browser demo)",
+      "corpus": "demo-es",
+      "retriever": "hybrid",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "fake:256",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": false,
+      "status": "done",
+      "index": {
+        "embedder": "fake:256",
+        "contextual": null,
+        "documents": 14,
+        "chunks": 58,
+        "skipped": [],
+        "seconds": 0.21100339997792616
+      },
+      "retrieval": {
+        "retriever": "hybrid",
+        "n_items": 30,
+        "skipped_no_relevant": 0,
+        "k_values": [
+          1,
+          5,
+          10
+        ],
+        "sources": [
+          "local:fake:256"
+        ],
+        "aggregates": {
+          "recall@1": {
+            "n": 30,
+            "mean": 0.7833333333333333,
+            "ci_low": 0.6333333333333333,
+            "ci_high": 0.9166666666666666
+          },
+          "recall@5": {
+            "n": 30,
+            "mean": 0.95,
+            "ci_low": 0.8666666666666667,
+            "ci_high": 1.0
+          },
+          "recall@10": {
+            "n": 30,
+            "mean": 0.9833333333333333,
+            "ci_low": 0.95,
+            "ci_high": 1.0
+          },
+          "hit@1": {
+            "n": 30,
+            "mean": 0.8,
+            "ci_low": 0.6333333333333333,
+            "ci_high": 0.9333333333333333
+          },
+          "hit@5": {
+            "n": 30,
+            "mean": 0.9666666666666667,
+            "ci_low": 0.9,
+            "ci_high": 1.0
+          },
+          "hit@10": {
+            "n": 30,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "mrr@10": {
+            "n": 30,
+            "mean": 0.8742063492063491,
+            "ci_low": 0.7761904761904762,
+            "ci_high": 0.955625
+          },
+          "ndcg@10": {
+            "n": 30,
+            "mean": 0.8944147664977458,
+            "ci_low": 0.8206296905996082,
+            "ci_high": 0.964882684203293
+          },
+          "latency_ms": {
+            "p50": 9.690150007372722,
+            "p95": 16.455199987103697
+          },
+          "cost_usd_estimated_total": 0.0
+        },
+        "rows": [
+          {
+            "id": "q01",
+            "question": "¿Qué valor suele tener el parámetro k1 en BM25?",
+            "retrieved": [
+              "bm25.md",
+              "rrf.md",
+              "reranking.md",
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "costos.md",
+              "contexto-completo.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 13.963400007924065,
+            "stage_latency_ms": {
+              "embed": 0.211,
+              "vector": 8.379,
+              "bm25": 4.611,
+              "rrf": 0.584,
+              "total": 13.901
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q02",
+            "question": "¿Para qué sirve el parámetro b de BM25?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "contextual-retrieval.md",
+              "costos.md",
+              "chunking.md",
+              "evaluacion-respuestas.md",
+              "rrf.md",
+              "bm25.md",
+              "contexto-completo.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 7
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 0.0,
+              "hit@5": 0.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.14285714285714285,
+              "ndcg@10": 0.3333333333333333
+            },
+            "latency_ms": 18.49329998367466,
+            "stage_latency_ms": {
+              "embed": 0.246,
+              "vector": 3.478,
+              "bm25": 13.217,
+              "rrf": 1.068,
+              "total": 18.267
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q03",
+            "question": "¿Por qué la búsqueda por palabras falla con sinónimos?",
+            "retrieved": [
+              "chunking.md",
+              "bm25.md",
+              "embeddings.md",
+              "pgvector.md",
+              "rrf.md",
+              "sqlite-fts5.md",
+              "contextual-retrieval.md"
+            ],
+            "relevant_ranks": {
+              "bm25.md": 2,
+              "embeddings.md": 3
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6934264036172708
+            },
+            "latency_ms": 9.537700010696426,
+            "stage_latency_ms": {
+              "embed": 0.24,
+              "vector": 5.471,
+              "bm25": 2.819,
+              "rrf": 0.75,
+              "total": 9.394
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q04",
+            "question": "¿Cómo se mide qué tan parecidos son dos vectores?",
+            "retrieved": [
+              "embeddings.md",
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "sqlite-fts5.md",
+              "rrf.md",
+              "contextual-retrieval.md",
+              "citas.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 8.732799993595108,
+            "stage_latency_ms": {
+              "embed": 0.153,
+              "vector": 5.206,
+              "bm25": 2.554,
+              "rrf": 0.725,
+              "total": 8.696
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q05",
+            "question": "¿Qué modelo de embeddings conviene para datos privados?",
+            "retrieved": [
+              "embeddings.md",
+              "contextual-retrieval.md",
+              "pgvector.md",
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "contexto-completo.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "embeddings.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 11.500599997816607,
+            "stage_latency_ms": {
+              "embed": 0.238,
+              "vector": 7.531,
+              "bm25": 3.19,
+              "rrf": 0.389,
+              "total": 11.391
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q06",
+            "question": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+            "retrieved": [
+              "rrf.md",
+              "chunking.md",
+              "pgvector.md",
+              "evaluacion-respuestas.md",
+              "bm25.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 13.038600009167567,
+            "stage_latency_ms": {
+              "embed": 0.345,
+              "vector": 8.399,
+              "bm25": 3.526,
+              "rrf": 0.416,
+              "total": 12.926
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q07",
+            "question": "¿Qué valor se usa normalmente para la constante k de RRF?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "bm25.md",
+              "chunking.md",
+              "sqlite-fts5.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 3
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@10": 0.5
+            },
+            "latency_ms": 13.922200014349073,
+            "stage_latency_ms": {
+              "embed": 0.227,
+              "vector": 8.477,
+              "bm25": 4.465,
+              "rrf": 0.423,
+              "total": 13.852
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q08",
+            "question": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+            "retrieved": [
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "costos.md",
+              "embeddings.md",
+              "citas.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "rrf.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 16.447499976493418,
+            "stage_latency_ms": {
+              "embed": 0.268,
+              "vector": 9.788,
+              "bm25": 5.623,
+              "rrf": 0.454,
+              "total": 16.238
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q09",
+            "question": "¿Qué es el solapamiento entre fragmentos?",
+            "retrieved": [
+              "chunking.md",
+              "reranking.md",
+              "embeddings.md",
+              "citas.md",
+              "evaluacion-recuperacion.md",
+              "costos.md",
+              "contexto-completo.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 9.858900011749938,
+            "stage_latency_ms": {
+              "embed": 0.451,
+              "vector": 7.816,
+              "bm25": 1.253,
+              "rrf": 0.16,
+              "total": 9.753
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q10",
+            "question": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+            "retrieved": [
+              "chunking.md",
+              "costos.md",
+              "embeddings.md",
+              "contextual-retrieval.md",
+              "rrf.md",
+              "pgvector.md",
+              "reranking.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 10.821399977430701,
+            "stage_latency_ms": {
+              "embed": 0.14,
+              "vector": 6.965,
+              "bm25": 3.398,
+              "rrf": 0.179,
+              "total": 10.777
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q11",
+            "question": "¿Qué pasa si los fragmentos son demasiado grandes?",
+            "retrieved": [
+              "costos.md",
+              "rrf.md",
+              "evaluacion-recuperacion.md",
+              "chunking.md",
+              "contexto-completo.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "chunking.md": 4
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@10": 0.43067655807339306
+            },
+            "latency_ms": 11.005000007571653,
+            "stage_latency_ms": {
+              "embed": 0.217,
+              "vector": 6.978,
+              "bm25": 3.221,
+              "rrf": 0.308,
+              "total": 10.87
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q12",
+            "question": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+            "retrieved": [
+              "reranking.md",
+              "evaluacion-recuperacion.md",
+              "costos.md",
+              "cache-de-prompt.md",
+              "rrf.md",
+              "contextual-retrieval.md",
+              "bm25.md",
+              "contexto-completo.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 8.701100014150143,
+            "stage_latency_ms": {
+              "embed": 0.3,
+              "vector": 6.464,
+              "bm25": 1.412,
+              "rrf": 0.156,
+              "total": 8.653
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q13",
+            "question": "¿Vale la pena un reranker en una base chica?",
+            "retrieved": [
+              "reranking.md",
+              "bm25.md",
+              "costos.md",
+              "cache-de-prompt.md",
+              "citas.md",
+              "rrf.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "reranking.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 9.632200002670288,
+            "stage_latency_ms": {
+              "embed": 0.155,
+              "vector": 6.54,
+              "bm25": 2.408,
+              "rrf": 0.339,
+              "total": 9.528
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q14",
+            "question": "¿Qué agrega contextual retrieval a cada fragmento?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "cache-de-prompt.md",
+              "reranking.md",
+              "chunking.md",
+              "embeddings.md",
+              "costos.md",
+              "sqlite-fts5.md",
+              "citas.md"
+            ],
+            "relevant_ranks": {
+              "contextual-retrieval.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 9.748100012075156,
+            "stage_latency_ms": {
+              "embed": 0.277,
+              "vector": 5.636,
+              "bm25": 3.456,
+              "rrf": 0.221,
+              "total": 9.676
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q15",
+            "question": "¿Cómo se abarata el indexado con contexto generado por un modelo?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "costos.md",
+              "chunking.md",
+              "citas.md",
+              "contexto-completo.md",
+              "embeddings.md",
+              "evaluacion-respuestas.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": null,
+              "contextual-retrieval.md": 1
+            },
+            "metrics": {
+              "recall@1": 0.5,
+              "hit@1": 1.0,
+              "recall@5": 0.5,
+              "hit@5": 1.0,
+              "recall@10": 0.5,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 0.6131471927654584
+            },
+            "latency_ms": 11.222000000998378,
+            "stage_latency_ms": {
+              "embed": 0.767,
+              "vector": 7.14,
+              "bm25": 2.902,
+              "rrf": 0.227,
+              "total": 11.112
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q16",
+            "question": "¿Qué significa recall@5?",
+            "retrieved": [
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "evaluacion-respuestas.md",
+              "pgvector.md",
+              "reranking.md",
+              "rrf.md",
+              "costos.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 8.858899993356317,
+            "stage_latency_ms": {
+              "embed": 0.167,
+              "vector": 6.662,
+              "bm25": 1.66,
+              "rrf": 0.159,
+              "total": 8.723
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q17",
+            "question": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+            "retrieved": [
+              "evaluacion-recuperacion.md",
+              "evaluacion-respuestas.md",
+              "rrf.md",
+              "chunking.md",
+              "contexto-completo.md",
+              "embeddings.md",
+              "costos.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 8.483499987050891,
+            "stage_latency_ms": {
+              "embed": 0.282,
+              "vector": 6.008,
+              "bm25": 1.919,
+              "rrf": 0.134,
+              "total": 8.435
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q18",
+            "question": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+            "retrieved": [
+              "embeddings.md",
+              "evaluacion-recuperacion.md",
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "rrf.md",
+              "sqlite-fts5.md",
+              "contexto-completo.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-recuperacion.md": 2
+            },
+            "metrics": {
+              "recall@1": 0.0,
+              "hit@1": 0.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.6309297535714575
+            },
+            "latency_ms": 7.804699998814613,
+            "stage_latency_ms": {
+              "embed": 0.322,
+              "vector": 5.776,
+              "bm25": 1.456,
+              "rrf": 0.139,
+              "total": 7.764
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q19",
+            "question": "¿Qué mide faithfulness?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "reranking.md",
+              "costos.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "cache-de-prompt.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 16.461499995784834,
+            "stage_latency_ms": {
+              "embed": 0.29,
+              "vector": 14.622,
+              "bm25": 1.294,
+              "rrf": 0.176,
+              "total": 16.423
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q20",
+            "question": "¿Con qué estadístico se valida un juez LLM contra personas?",
+            "retrieved": [
+              "evaluacion-respuestas.md",
+              "contextual-retrieval.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md",
+              "citas.md",
+              "cache-de-prompt.md",
+              "costos.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "evaluacion-respuestas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 8.507499995175749,
+            "stage_latency_ms": {
+              "embed": 0.259,
+              "vector": 5.644,
+              "bm25": 1.996,
+              "rrf": 0.467,
+              "total": 8.416
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q21",
+            "question": "¿Cuánto dura la caché de prompt?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "contextual-retrieval.md",
+              "contexto-completo.md",
+              "costos.md",
+              "evaluacion-respuestas.md",
+              "pgvector.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 14.265900012105703,
+            "stage_latency_ms": {
+              "embed": 0.323,
+              "vector": 9.059,
+              "bm25": 4.432,
+              "rrf": 0.181,
+              "total": 14.163
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q22",
+            "question": "¿Dónde debe ir el bloque que se quiere cachear?",
+            "retrieved": [
+              "cache-de-prompt.md",
+              "citas.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "costos.md",
+              "reranking.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "cache-de-prompt.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 9.140500013018027,
+            "stage_latency_ms": {
+              "embed": 0.19,
+              "vector": 6.423,
+              "bm25": 2.186,
+              "rrf": 0.203,
+              "total": 9.052
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q23",
+            "question": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "pgvector.md",
+              "contextual-retrieval.md",
+              "embeddings.md",
+              "evaluacion-recuperacion.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 10.032400023192167,
+            "stage_latency_ms": {
+              "embed": 0.352,
+              "vector": 5.639,
+              "bm25": 3.612,
+              "rrf": 0.215,
+              "total": 9.933
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q24",
+            "question": "¿Por qué conviene fijar la versión de sqlite-vec?",
+            "retrieved": [
+              "sqlite-fts5.md",
+              "chunking.md",
+              "rrf.md",
+              "evaluacion-respuestas.md",
+              "citas.md",
+              "pgvector.md"
+            ],
+            "relevant_ranks": {
+              "sqlite-fts5.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 8.404099993640557,
+            "stage_latency_ms": {
+              "embed": 0.137,
+              "vector": 5.409,
+              "bm25": 2.706,
+              "rrf": 0.103,
+              "total": 8.38
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q25",
+            "question": "¿ts_rank_cd de Postgres es BM25?",
+            "retrieved": [
+              "pgvector.md",
+              "bm25.md",
+              "sqlite-fts5.md",
+              "chunking.md",
+              "evaluacion-recuperacion.md",
+              "evaluacion-respuestas.md",
+              "embeddings.md",
+              "rrf.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 5.650899984175339,
+            "stage_latency_ms": {
+              "embed": 0.095,
+              "vector": 4.038,
+              "bm25": 1.362,
+              "rrf": 0.113,
+              "total": 5.629
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q26",
+            "question": "¿Qué índice de pgvector da mejor recall?",
+            "retrieved": [
+              "pgvector.md",
+              "reranking.md",
+              "evaluacion-recuperacion.md",
+              "contextual-retrieval.md",
+              "evaluacion-respuestas.md",
+              "contexto-completo.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "pgvector.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 6.184899975778535,
+            "stage_latency_ms": {
+              "embed": 0.108,
+              "vector": 5.065,
+              "bm25": 0.85,
+              "rrf": 0.096,
+              "total": 6.159
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q27",
+            "question": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+            "retrieved": [
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "chunking.md",
+              "cache-de-prompt.md",
+              "pgvector.md",
+              "embeddings.md"
+            ],
+            "relevant_ranks": {
+              "contexto-completo.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 6.417099997634068,
+            "stage_latency_ms": {
+              "embed": 0.137,
+              "vector": 4.475,
+              "bm25": 1.542,
+              "rrf": 0.181,
+              "total": 6.388
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q28",
+            "question": "¿En qué unidad se compara el costo de un sistema RAG?",
+            "retrieved": [
+              "costos.md",
+              "contextual-retrieval.md",
+              "citas.md",
+              "cache-de-prompt.md",
+              "contexto-completo.md",
+              "evaluacion-respuestas.md",
+              "reranking.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 10.003600007621571,
+            "stage_latency_ms": {
+              "embed": 0.174,
+              "vector": 7.617,
+              "bm25": 1.859,
+              "rrf": 0.213,
+              "total": 9.924
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q29",
+            "question": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+            "retrieved": [
+              "costos.md",
+              "contexto-completo.md",
+              "evaluacion-respuestas.md",
+              "rrf.md",
+              "chunking.md",
+              "evaluacion-recuperacion.md",
+              "citas.md",
+              "bm25.md"
+            ],
+            "relevant_ranks": {
+              "costos.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 6.371499999659136,
+            "stage_latency_ms": {
+              "embed": 0.254,
+              "vector": 3.501,
+              "bm25": 2.082,
+              "rrf": 0.322,
+              "total": 6.268
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          },
+          {
+            "id": "q30",
+            "question": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+            "retrieved": [
+              "citas.md",
+              "evaluacion-respuestas.md",
+              "contexto-completo.md",
+              "contextual-retrieval.md",
+              "costos.md",
+              "chunking.md"
+            ],
+            "relevant_ranks": {
+              "citas.md": 1
+            },
+            "metrics": {
+              "recall@1": 1.0,
+              "hit@1": 1.0,
+              "recall@5": 1.0,
+              "hit@5": 1.0,
+              "recall@10": 1.0,
+              "hit@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0
+            },
+            "latency_ms": 7.999299996299669,
+            "stage_latency_ms": {
+              "embed": 0.263,
+              "vector": 5.965,
+              "bm25": 1.537,
+              "rrf": 0.118,
+              "total": 7.94
+            },
+            "method": "hybrid",
+            "source": "local:fake:256",
+            "cost_usd_estimated": 0.0
+          }
+        ]
+      },
+      "cost": {
+        "retrieval_usd_per_1k_queries": 0.0
+      },
+      "sources": [
+        "local:fake:256"
+      ]
+    },
+    {
+      "config": "C4",
+      "label": "Hybrid + contextual retrieval (local Ollama)",
+      "corpus": "demo-es",
+      "retriever": "hybrid",
+      "reranker": null,
+      "contextual": true,
+      "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": "ollama:deepseek-r1:8b"
+      },
+      "requires_spend": false,
+      "status": "pending",
+      "reason": "pendiente: Ollama en CPU (~3 tok/s, modelo con razonamiento): 58 fragmentos tardan horas; correr a mano"
+    },
+    {
+      "config": "C5",
+      "label": "Hybrid + local reranker",
+      "corpus": "demo-es",
+      "retriever": "hybrid",
+      "reranker": "local:BAAI/bge-reranker-v2-m3",
+      "contextual": false,
+      "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": false,
+      "status": "pending",
+      "reason": "pendiente: descarga del reranker (~2 GB) no aprobada"
+    },
+    {
+      "config": "C6",
+      "label": "Full context (whole corpus in the prompt)",
+      "corpus": "demo-es",
+      "retriever": "full",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": false,
+      "status": "pending",
+      "reason": "pendiente: el modo completo se mide con un generador LLM; sin él la recuperación no aplica"
+    },
+    {
+      "config": "C0",
+      "label": "Closed-book (no retrieval), contamination control",
+      "corpus": "demo-es",
+      "retriever": "none",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "llm": {
+        "generation": "ollama:deepseek-r1:8b",
+        "judge": "ollama:deepseek-r1:8b",
+        "contextual": null
+      },
+      "requires_spend": false,
+      "status": "pending",
+      "reason": "pendiente: Ollama en CPU (~3 tok/s): 30 respuestas + juez tardan horas; correr a mano"
+    },
+    {
+      "config": "V1",
+      "label": "Vertex AI RAG Engine, default parameters",
+      "corpus": "demo-es",
+      "retriever": "vertex",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": true,
+      "status": "pending",
+      "reason": "pendiente: requiere gasto"
+    },
+    {
+      "config": "V2",
+      "label": "C1 with the V1 embedding (engine vs embedding control)",
+      "corpus": "demo-es",
+      "retriever": "vector",
+      "reranker": null,
+      "contextual": false,
+      "embedder": "vertex:gemini-embedding-001",
+      "llm": {
+        "generation": null,
+        "judge": null,
+        "contextual": null
+      },
+      "requires_spend": true,
+      "status": "pending",
+      "reason": "pendiente: requiere gasto"
+    }
+  ],
+  "output_path": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\tmpumiva6yx\\demo-es-20261204.json"
+}
