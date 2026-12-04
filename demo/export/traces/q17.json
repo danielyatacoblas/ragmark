@@ -1,0 +1,384 @@
+{
+  "id": "q17",
+  "title": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+  "source": "synthetic",
+  "input": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 1.396,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "11971cd60c450a94",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "MRR"
+            ],
+            "score": 27.502721,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cómo puntúa"
+            ],
+            "score": 6.309777,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "dafa94c864671f25",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Un umbral práctico"
+            ],
+            "score": 5.65385,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "1c953c773ccd6936",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Formato"
+            ],
+            "score": 5.515675,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "30bf17d3cbb591e4",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "La fórmula"
+            ],
+            "score": 5.164849,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 4.912695,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 4.852912,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "c3a2c340121cec2e",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Tamaño"
+            ],
+            "score": 4.372531,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 4.307478,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 4.085531,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 1.396,
+      "duration_ms": 4.675,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "11971cd60c450a94",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "MRR"
+            ],
+            "score": 0.652589,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.397141,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "30bf17d3cbb591e4",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "La fórmula"
+            ],
+            "score": 0.337982,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 0.325445,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.317253,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 0.288578,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "c3a2c340121cec2e",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Tamaño"
+            ],
+            "score": 0.286119,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.285077,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Indexado"
+            ],
+            "score": 0.277423,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.266921,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 6.071,
+      "duration_ms": 0.181,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "11971cd60c450a94",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "MRR"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 27.502721,
+              "bm25_rank": 1.0,
+              "vector": 0.652589,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.031281,
+            "scores": {
+              "bm25": 4.912695,
+              "bm25_rank": 6.0,
+              "vector": 0.397141,
+              "vector_rank": 2.0,
+              "rrf": 0.031281
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "30bf17d3cbb591e4",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "La fórmula"
+            ],
+            "score": 0.031258,
+            "scores": {
+              "bm25": 5.164849,
+              "bm25_rank": 5.0,
+              "vector": 0.337982,
+              "vector_rank": 3.0,
+              "rrf": 0.031258
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.03031,
+            "scores": {
+              "bm25": 4.852912,
+              "bm25_rank": 7.0,
+              "vector": 0.317253,
+              "vector_rank": 5.0,
+              "rrf": 0.03031
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 0.029911,
+            "scores": {
+              "bm25": 4.085531,
+              "bm25_rank": 10.0,
+              "vector": 0.325445,
+              "vector_rank": 4.0,
+              "rrf": 0.029911
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 6.252,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "El Mean Reciprocal Rank promedia 1 dividido por la posición del primer resultado relevante. [1] Si el primero relevante sale en la posición 2, esa pregunta aporta 0,5. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 326,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 5.36e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "El Mean Reciprocal Rank promedia 1 dividido por la posición del primer resultado relevante. [1] Si el primero relevante sale en la posición 2, esa pregunta aporta 0,5. [1]",
+  "metrics": {
+    "latency_ms": 6.252,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 5.36e-05
+  }
+}

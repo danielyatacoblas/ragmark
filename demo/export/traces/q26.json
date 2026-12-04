@@ -1,0 +1,383 @@
+{
+  "id": "q26",
+  "title": "¿Qué índice de pgvector da mejor recall?",
+  "source": "synthetic",
+  "input": "¿Qué índice de pgvector da mejor recall?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.143,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6d4c87eede559dca",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Índices"
+            ],
+            "score": 9.021703,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 5.652366,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 4.550641,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "a2e2dc381f53cca1",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Un solo archivo"
+            ],
+            "score": 4.393565,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 3.969698,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 3.707181,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 3.658303,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "88ffc681cdeec2ff",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cuándo funciona mejor"
+            ],
+            "score": 3.583961,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "La técnica"
+            ],
+            "score": 3.569603,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "1e75478ca0fe2e59",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Recursiva"
+            ],
+            "score": 2.690844,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.143,
+      "duration_ms": 1.11,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6d4c87eede559dca",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Índices"
+            ],
+            "score": 0.40809,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.316196,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.286913,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.28152,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.269703,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.261285,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.250249,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 0.247017,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.244979,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.231495,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.2530000000000001,
+      "duration_ms": 0.247,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6d4c87eede559dca",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Índices"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 9.021703,
+              "bm25_rank": 1.0,
+              "vector": 0.40809,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.032258,
+            "scores": {
+              "bm25": 5.652366,
+              "bm25_rank": 2.0,
+              "vector": 0.316196,
+              "vector_rank": 2.0,
+              "rrf": 0.032258
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.031025,
+            "scores": {
+              "bm25": 3.707181,
+              "bm25_rank": 6.0,
+              "vector": 0.286913,
+              "vector_rank": 3.0,
+              "rrf": 0.031025
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.030798,
+            "scores": {
+              "bm25": 4.550641,
+              "bm25_rank": 3.0,
+              "vector": 0.250249,
+              "vector_rank": 7.0,
+              "rrf": 0.030798
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.030536,
+            "scores": {
+              "bm25": 3.969698,
+              "bm25_rank": 5.0,
+              "vector": 0.261285,
+              "vector_rank": 6.0,
+              "rrf": 0.030536
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.5,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "HNSW suele dar mejor recall con buena velocidad, a cambio de más memoria y un tiempo de construcción mayor. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 288,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.23e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "HNSW suele dar mejor recall con buena velocidad, a cambio de más memoria y un tiempo de construcción mayor. [1]",
+  "metrics": {
+    "latency_ms": 1.5,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.23e-05
+  }
+}

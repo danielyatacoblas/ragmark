@@ -1,0 +1,381 @@
+{
+  "id": "q10",
+  "title": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+  "source": "synthetic",
+  "input": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.114,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "1e75478ca0fe2e59",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Recursiva"
+            ],
+            "score": 15.44764,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "f843d03d0feeb84d",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Ventana fija"
+            ],
+            "score": 4.12198,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "La técnica"
+            ],
+            "score": 3.569603,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 2.275553,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "42e859e0ef20a6b3",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Ventajas y límites"
+            ],
+            "score": 2.045066,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 2.026035,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 1.978615,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "6f91071ed4bb82ee",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers"
+            ],
+            "score": 1.895574,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 1.864493,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 1.864493,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.114,
+      "duration_ms": 1.014,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.300073,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.281994,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.280271,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "42e859e0ef20a6b3",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Ventajas y límites"
+            ],
+            "score": 0.274259,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.267561,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.263712,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "1e75478ca0fe2e59",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Recursiva"
+            ],
+            "score": 0.262204,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.261515,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 0.25273,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.251032,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.1280000000000001,
+      "duration_ms": 0.087,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.031754,
+            "scores": {
+              "bm25": 2.275553,
+              "bm25_rank": 4.0,
+              "vector": 0.281994,
+              "vector_rank": 2.0,
+              "rrf": 0.031754
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "1e75478ca0fe2e59",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Recursiva"
+            ],
+            "score": 0.031319,
+            "scores": {
+              "bm25": 15.44764,
+              "bm25_rank": 1.0,
+              "vector": 0.262204,
+              "vector_rank": 7.0,
+              "rrf": 0.031319
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "42e859e0ef20a6b3",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Ventajas y límites"
+            ],
+            "score": 0.03101,
+            "scores": {
+              "bm25": 2.045066,
+              "bm25_rank": 5.0,
+              "vector": 0.274259,
+              "vector_rank": 4.0,
+              "rrf": 0.03101
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.030679,
+            "scores": {
+              "bm25": 1.864493,
+              "bm25_rank": 10.0,
+              "vector": 0.300073,
+              "vector_rank": 1.0,
+              "rrf": 0.030679
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.03031,
+            "scores": {
+              "bm25": 1.978615,
+              "bm25_rank": 7.0,
+              "vector": 0.267561,
+              "vector_rank": 5.0,
+              "rrf": 0.03031
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.215,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "La partición recursiva intenta cortar primero por párrafos, luego por líneas, luego por oraciones y al final por palabras. [2]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 321,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.76e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "La partición recursiva intenta cortar primero por párrafos, luego por líneas, luego por oraciones y al final por palabras. [2]",
+  "metrics": {
+    "latency_ms": 1.215,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.76e-05
+  }
+}

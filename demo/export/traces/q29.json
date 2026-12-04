@@ -1,0 +1,382 @@
+{
+  "id": "q29",
+  "title": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+  "source": "synthetic",
+  "input": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.152,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 12.486584,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 5.235938,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 5.128188,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "875d35e5adeddee7",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas"
+            ],
+            "score": 4.607663,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 2.951158,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "a0a1bb4642f7ad01",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "nDCG"
+            ],
+            "score": 2.920986,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 2.690844,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 2.541432,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 2.416363,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "5deffaac37189ce0",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cross-encoder frente a bi-encoder"
+            ],
+            "score": 2.388879,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.152,
+      "duration_ms": 0.89,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.452142,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.334251,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.232971,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.232436,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.231075,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.206497,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "a0a1bb4642f7ad01",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "nDCG"
+            ],
+            "score": 0.199002,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 0.192109,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cómo puntúa"
+            ],
+            "score": 0.191782,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "2d65ae5a6bb8d8ff",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Normalización por longitud"
+            ],
+            "score": 0.188346,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.042,
+      "duration_ms": 0.076,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 12.486584,
+              "bm25_rank": 1.0,
+              "vector": 0.452142,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 0.030214,
+            "scores": {
+              "bm25": 5.235938,
+              "bm25_rank": 2.0,
+              "vector": 0.18485,
+              "vector_rank": 11.0,
+              "rrf": 0.030214
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "a0a1bb4642f7ad01",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "nDCG"
+            ],
+            "score": 0.030077,
+            "scores": {
+              "bm25": 2.920986,
+              "bm25_rank": 6.0,
+              "vector": 0.199002,
+              "vector_rank": 7.0,
+              "rrf": 0.030077
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.029572,
+            "scores": {
+              "bm25": 2.216358,
+              "bm25_rank": 13.0,
+              "vector": 0.232971,
+              "vector_rank": 3.0,
+              "rrf": 0.029572
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.029462,
+            "scores": {
+              "bm25": 2.027312,
+              "bm25_rank": 15.0,
+              "vector": 0.334251,
+              "vector_rank": 2.0,
+              "rrf": 0.029462
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.118,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Un servicio gestionado de RAG no siempre cobra una tarifa propia, pero sí cobra los recursos que usa por debajo, como la base de datos que queda encendida aunque no haya consultas. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 300,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 5.3e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Un servicio gestionado de RAG no siempre cobra una tarifa propia, pero sí cobra los recursos que usa por debajo, como la base de datos que queda encendida aunque no haya consultas. [1]",
+  "metrics": {
+    "latency_ms": 1.118,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 5.3e-05
+  }
+}

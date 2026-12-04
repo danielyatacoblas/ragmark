@@ -1,0 +1,382 @@
+{
+  "id": "q18",
+  "title": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+  "source": "synthetic",
+  "input": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.175,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 19.218659,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 8.426348,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 7.455047,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "f843d03d0feeb84d",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Ventana fija"
+            ],
+            "score": 6.606116,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "42e859e0ef20a6b3",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Ventajas y límites"
+            ],
+            "score": 6.300778,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 6.063328,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "e79e3e0febcf6200",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda"
+            ],
+            "score": 5.678757,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 5.538695,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 5.341497,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 5.000359,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.175,
+      "duration_ms": 1.97,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.478184,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.415434,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.3805,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 0.37576,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "5f84821c6ff414f8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Uso típico"
+            ],
+            "score": 0.37134,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.368617,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 0.343387,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "02bc19fdf19b0097",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cuándo vale la pena"
+            ],
+            "score": 0.304306,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 0.298578,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "88ffc681cdeec2ff",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cuándo funciona mejor"
+            ],
+            "score": 0.293839,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 2.145,
+      "duration_ms": 0.353,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.032522,
+            "scores": {
+              "bm25": 8.426348,
+              "bm25_rank": 2.0,
+              "vector": 0.478184,
+              "vector_rank": 1.0,
+              "rrf": 0.032522
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 0.032018,
+            "scores": {
+              "bm25": 19.218659,
+              "bm25_rank": 1.0,
+              "vector": 0.37576,
+              "vector_rank": 4.0,
+              "rrf": 0.032018
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.031025,
+            "scores": {
+              "bm25": 7.455047,
+              "bm25_rank": 3.0,
+              "vector": 0.368617,
+              "vector_rank": 6.0,
+              "rrf": 0.031025
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.030835,
+            "scores": {
+              "bm25": 5.538695,
+              "bm25_rank": 8.0,
+              "vector": 0.415434,
+              "vector_rank": 2.0,
+              "rrf": 0.030835
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.030366,
+            "scores": {
+              "bm25": 5.341497,
+              "bm25_rank": 9.0,
+              "vector": 0.3805,
+              "vector_rank": 3.0,
+              "rrf": 0.030366
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 2.498,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Un intervalo de confianza por bootstrap muestra si la diferencia entre dos configuraciones es real. [2]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 348,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.73e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Un intervalo de confianza por bootstrap muestra si la diferencia entre dos configuraciones es real. [2]",
+  "metrics": {
+    "latency_ms": 2.498,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.73e-05
+  }
+}
