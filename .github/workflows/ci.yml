@@ -1,0 +1,58 @@
+name: ci
+
+# versiones de actions sin verificar 2026-12-03 (pinned by major version)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # No secrets, no paid APIs: embeddings use the offline `fake` embedder.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run pyright
+      - run: uv run pytest
+
+  postgres:
+    # PgVectorStore against a throwaway Postgres + pgvector service. Mocks only:
+    # no secrets, RAGMARK_ALLOW_SPEND unset.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17  # tag sin verificar 2026-12-03
+        env:
+          POSTGRES_USER: ragmark
+          POSTGRES_HOST_AUTH_METHOD: trust  # throwaway CI container, no password in repo
+          POSTGRES_DB: ragmark
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ragmark -d ragmark"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      RAGMARK_PG_DSN: postgresql://ragmark@localhost:5432/ragmark
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra pg
+      - run: uv run pytest tests/test_pgvector.py
