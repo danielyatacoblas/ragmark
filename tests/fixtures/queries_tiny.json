@@ -1,0 +1,8 @@
+[
+  {"id": "h1", "question": "¿A qué hora abre la biblioteca?", "relevant_doc_ids": ["horario.md"],
+   "answers": ["A las 8:00"], "lang": "es"},
+  {"id": "h2", "question": "¿Cuántos días tengo para devolver un producto?",
+   "relevant_doc_ids": ["devoluciones.md"], "answers": ["30 días"], "lang": "es"},
+  {"id": "h3", "question": "¿Cuánto cuesta el envío a provincias?",
+   "relevant_doc_ids": ["envios.md"], "answers": ["15 soles"], "lang": "es"}
+]
