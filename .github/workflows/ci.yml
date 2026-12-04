@@ -1,6 +1,6 @@
 name: ci
 
-# Actions pinned by major version (latest releases checked 2026-12-04).
+# checkout pinned by major; setup-uv by exact version (it publishes no floating major tag). Checked 2026-12-04.
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --locked
@@ -51,7 +51,7 @@ jobs:
       RAGMARK_PG_DSN: postgresql://ragmark@localhost:5432/ragmark
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --locked --extra pg
