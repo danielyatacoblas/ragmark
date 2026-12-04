@@ -1,0 +1,60 @@
+# Spanish benchmark: MIRACL-es (retrieval, qrels) and SQAC (end to end, gold answers).
+# Data under data/ comes from scripts/download_datasets.py and is never versioned.
+# Generator and judge per plan §5: claude-haiku-5-5 (paid, pending without spend approval).
+name: es
+lang: es
+embedder: bge-m3
+chunker: {strategy: heading, size: 1200, overlap: 100}
+corpus:
+  - id: miracl-es
+    type: miracl
+    topics: data/miracl-es/topics.miracl-v1.0-es-dev.tsv
+    qrels: data/miracl-es/qrels.miracl-v1.0-es-dev.tsv
+    corpus_files: [data/miracl-es/corpus/docs-0.jsonl.gz]
+    regroup: true             # passages -> articles; docid format "<article>#<n>" sin verificar
+  - id: sqac
+    type: squad
+    dataset: sqac
+    path: data/sqac/dev.json
+sample: 300
+k: 5
+k_values: [1, 5, 10]
+repetitions: 3
+seed: 0
+configs:
+  - id: C0
+    label: Closed-book (no retrieval), contamination control
+    retriever: none
+    corpora: [sqac]
+    llm: {generation: "anthropic:claude-haiku-5-5", judge: "anthropic:claude-haiku-5-5"}
+  - {id: C1, label: Vector only (baseline), retriever: vector}
+  - {id: C2, label: BM25 only, retriever: bm25}
+  - id: C3
+    label: Hybrid BM25 + vector + RRF
+    retriever: hybrid
+    options: {k_candidates: 20, rrf_k: 60}
+  - id: C4
+    label: C3 + contextual retrieval (Haiku 5.5 + cache)
+    retriever: hybrid
+    contextual: true
+    llm: {contextual: "anthropic:claude-haiku-5-5"}
+    options: {k_candidates: 20, rrf_k: 60}
+  - id: C5
+    label: Hybrid + local reranker
+    retriever: hybrid
+    reranker: "local:BAAI/bge-reranker-v2-m3"   # model id sin verificar 2026-12-03
+    options: {k_candidates: 20, rrf_k: 60}
+  - id: C6
+    label: Full context (only if the corpus fits in 90K tokens)
+    retriever: full
+    options: {max_tokens: 90000}
+  - id: V1
+    label: Vertex AI RAG Engine, default parameters
+    retriever: vertex
+    requires_spend: true
+    options: {project: "<gcp-project>", location: us-central1, rag_corpus: null}
+  - id: V2
+    label: C1 with the V1 embedding (engine vs embedding control)
+    retriever: vector
+    embedder: "vertex:gemini-embedding-001"
+    requires_spend: true

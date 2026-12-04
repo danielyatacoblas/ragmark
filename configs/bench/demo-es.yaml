@@ -1,0 +1,63 @@
+# Small Spanish demo corpus (corpora/ragmark-demo-es). Gold labels are file names.
+# Run: uv run python -c "from ragmark.bench import run_bench; run_bench('configs/bench/demo-es.yaml')"
+# Configs that cannot run on this machine are written as status "pending" with the reason.
+name: demo-es
+lang: es
+# Local multilingual model (~470 MB, 384 dim, approved download). bge-m3 (~2.2 GB) is the
+# plan's default for the full benchmark; switch here once its download is approved.
+embedder: "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+chunker: {strategy: heading, size: 1200, overlap: 100}
+corpus:
+  type: dir
+  path: corpora/ragmark-demo-es/docs
+queries: corpora/ragmark-demo-es/queries.json
+k: 5                        # chunks given to the generator
+k_values: [1, 5, 10]
+repetitions: 3              # generation configs only; retrieval is deterministic
+seed: 0
+configs:
+  - {id: C1, label: Vector only (baseline), retriever: vector}
+  - {id: C1f, label: "Vector only, fake hashing embedder (browser demo index)", retriever: vector, embedder: "fake:256"}
+  - {id: C2, label: BM25 only, retriever: bm25}
+  - id: C3
+    label: Hybrid BM25 + vector + RRF
+    retriever: hybrid
+    options: {k_candidates: 20, rrf_k: 60}
+  - id: C3f
+    label: "Hybrid with the fake hashing embedder (same as the browser demo)"
+    retriever: hybrid
+    embedder: "fake:256"
+    options: {k_candidates: 20, rrf_k: 60}
+  - id: C4
+    label: Hybrid + contextual retrieval (local Ollama)
+    retriever: hybrid
+    contextual: true
+    llm: {contextual: "ollama:deepseek-r1:8b"}
+    options: {k_candidates: 20, rrf_k: 60}
+    pending: "Ollama en CPU (~3 tok/s, modelo con razonamiento): 58 fragmentos tardan horas; correr a mano"
+  - id: C5
+    label: Hybrid + local reranker
+    retriever: hybrid
+    reranker: "local:BAAI/bge-reranker-v2-m3"   # model id sin verificar 2026-12-03
+    pending: "descarga del reranker (~2 GB) no aprobada"
+    options: {k_candidates: 20, rrf_k: 60}
+  - id: C6
+    label: Full context (whole corpus in the prompt)
+    retriever: full
+    options: {max_tokens: 90000}
+    pending: "el modo completo se mide con un generador LLM; sin él la recuperación no aplica"
+  - id: C0
+    label: Closed-book (no retrieval), contamination control
+    retriever: none
+    llm: {generation: "ollama:deepseek-r1:8b", judge: "ollama:deepseek-r1:8b"}
+    pending: "Ollama en CPU (~3 tok/s): 30 respuestas + juez tardan horas; correr a mano"
+  - id: V1
+    label: Vertex AI RAG Engine, default parameters
+    retriever: vertex
+    requires_spend: true
+    options: {project: "<gcp-project>", location: us-central1, rag_corpus: null}
+  - id: V2
+    label: C1 with the V1 embedding (engine vs embedding control)
+    retriever: vector
+    embedder: "vertex:gemini-embedding-001"
+    requires_spend: true
