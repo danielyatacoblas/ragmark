@@ -55,3 +55,13 @@ uses [Semantic Versioning](https://semver.org/).
 - `scripts/record-demo.py`: demo video and screenshots with Playwright.
 - README in English with screenshots.
 - CI on GitHub Actions: ruff, pyright and pytest on Ubuntu and Windows, plus a job with pgvector.
+
+### Fixed
+
+- CI now also runs on pushes to `develop` and `staging`, and uses Node 24 action majors
+  (`actions/checkout@v7`, `astral-sh/setup-uv@v10.4.2`, pinned exactly because setup-uv
+  publishes no floating major tag).
+
+### Verified
+
+- Postgres + pgvector backend: 17 tests pass in CI against `pgvector/pgvector:pg17`.
