@@ -1,0 +1,5 @@
+# Chunking parameters. Sizes are in characters (~4 characters per token).
+chunker:
+  strategy: heading   # fixed | recursive | heading
+  size: 1200
+  overlap: 100
