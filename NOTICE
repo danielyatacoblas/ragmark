@@ -1,0 +1,10 @@
+ragmark
+Copyright 2026 danielyatacoblas
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The demo corpus in corpora/ragmark-demo-es/ is licensed under CC BY 4.0
+(see corpora/ragmark-demo-es/LICENSE.md).
+
+Benchmark datasets (MIRACL, SQAC, SQuAD 2.0) are not redistributed; they are
+downloaded by scripts/download_datasets.py under their own licenses.

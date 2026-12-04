@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+*.db
+*.db-*
+.env
+data/
+*.context-cache.json
+.env.*
+!.env.example

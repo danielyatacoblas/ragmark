@@ -1,0 +1,73 @@
+[project]
+name = "ragmark"
+version = "0.1.0"
+description = "Small, measurable RAG: hybrid retrieval plus a reproducible evaluation harness."
+license = "Apache-2.0"
+authors = [
+    { name = "danielyatacoblas" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "fastapi>=0.165.1",
+    "httpx>=0.29.0",
+    "pypdf>=7.2.0",
+    "python-docx>=1.2.0",
+    "pyyaml>=6.0.4",
+    "sqlite-vec>=0.1.9,<0.2",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+# Local embeddings (bge-m3). Heavy: pulls torch and downloads ~2 GB of weights on first use.
+local = ["sentence-transformers>=3.0"]
+pg = [
+    "psycopg[binary]>=3.2",
+]
+gcp = [
+    "google-auth>=2.63.3",
+]
+
+[project.scripts]
+ragmark = "ragmark.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "google-auth>=2.63.3",
+    "playwright>=1.65.3",
+    "psycopg[binary]>=3.2",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "types-pyyaml>=6.0.12.20261122",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Embedded CSS/JS of the video player page.
+"scripts/record-demo.py" = ["E501"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not local_model'"
+markers = ["local_model: needs sentence-transformers and model weights (skipped by default)"]
+filterwarnings = [
+    # starlette's TestClient prefers httpx2; httpx still works. Revisit when httpx2 is stable.
+    "ignore:Using `httpx` with `starlette.testclient`",
+]
