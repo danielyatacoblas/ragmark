@@ -1,0 +1,3425 @@
+{
+  "k": 5,
+  "retrieval": "hybrid: bm25 top-20 + vector top-20, RRF k=60",
+  "embedder": "fake:256",
+  "queries": [
+    {
+      "id": "q01",
+      "question": "¿Qué valor suele tener el parámetro k1 en BM25?",
+      "lang": "es",
+      "relevant_files": [
+        "bm25.md"
+      ],
+      "gold_answers": [
+        "1,2"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "56611a99fdaee75c",
+          "file": "bm25.md",
+          "headings": [
+            "BM25",
+            "Cómo puntúa"
+          ],
+          "score": 0.032266,
+          "scores": {
+            "bm25": 9.717513,
+            "bm25_rank": 1.0,
+            "vector": 0.250134,
+            "vector_rank": 3.0,
+            "rrf": 0.032266
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "02bc19fdf19b0097",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers",
+            "Cuándo vale la pena"
+          ],
+          "score": 0.032002,
+          "scores": {
+            "bm25": 4.038723,
+            "bm25_rank": 3.0,
+            "vector": 0.252504,
+            "vector_rank": 2.0,
+            "rrf": 0.032002
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "30bf17d3cbb591e4",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "La fórmula"
+          ],
+          "score": 0.031514,
+          "scores": {
+            "bm25": 5.886514,
+            "bm25_rank": 2.0,
+            "vector": 0.227198,
+            "vector_rank": 5.0,
+            "rrf": 0.031514
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "d709d0872875a2f6",
+          "file": "bm25.md",
+          "headings": [
+            "BM25"
+          ],
+          "score": 0.03125,
+          "scores": {
+            "bm25": 4.023782,
+            "bm25_rank": 4.0,
+            "vector": 0.23309,
+            "vector_rank": 4.0,
+            "rrf": 0.03125
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8d737b5d9e51a635",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Costo de indexado"
+          ],
+          "score": 0.030478,
+          "scores": {
+            "bm25": 2.570162,
+            "bm25_rank": 11.0,
+            "vector": 0.256905,
+            "vector_rank": 1.0,
+            "rrf": 0.030478
+          }
+        }
+      ],
+      "answer": {
+        "text": "El parámetro k1 suele valer 1,2 [1].",
+        "source": "ollama:deepseek-r1:8b",
+        "generator": "deepseek-r1:8b",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "supported": true,
+            "support_score": 0.5
+          }
+        ]
+      },
+      "trace": "traces/q01.json"
+    },
+    {
+      "id": "q02",
+      "question": "¿Para qué sirve el parámetro b de BM25?",
+      "lang": "es",
+      "relevant_files": [
+        "bm25.md"
+      ],
+      "gold_answers": [
+        "corrige la puntuación según la longitud del documento"
+      ],
+      "hit_at_k": false,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "fc0e9a7ab29db55c",
+          "file": "sqlite-fts5.md",
+          "headings": [
+            "SQLite como motor de búsqueda",
+            "FTS5"
+          ],
+          "score": 0.032266,
+          "scores": {
+            "bm25": 4.39403,
+            "bm25_rank": 3.0,
+            "vector": 0.357638,
+            "vector_rank": 1.0,
+            "rrf": 0.032266
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "57e0b76c4f744d1a",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "La técnica"
+          ],
+          "score": 0.032258,
+          "scores": {
+            "bm25": 5.331348,
+            "bm25_rank": 2.0,
+            "vector": 0.346869,
+            "vector_rank": 2.0,
+            "rrf": 0.032258
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "cfb1e30cb9203431",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Por encabezados"
+          ],
+          "score": 0.029469,
+          "scores": {
+            "bm25": 2.945606,
+            "bm25_rank": 11.0,
+            "vector": 0.30544,
+            "vector_rank": 5.0,
+            "rrf": 0.029469
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "15f9dbc65facb3d2",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Indexado"
+          ],
+          "score": 0.029211,
+          "scores": {
+            "bm25": 3.061335,
+            "bm25_rank": 10.0,
+            "vector": 0.281326,
+            "vector_rank": 7.0,
+            "rrf": 0.029211
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "55da45f9f28de242",
+          "file": "contexto-completo.md",
+          "headings": [
+            "Contexto completo frente a RAG",
+            "Ventajas"
+          ],
+          "score": 0.028986,
+          "scores": {
+            "bm25": 3.325211,
+            "bm25_rank": 9.0,
+            "vector": 0.24908,
+            "vector_rank": 9.0,
+            "rrf": 0.028986
+          }
+        }
+      ],
+      "answer": {
+        "text": "The context passages do not contain information about the parameter \"b\" in BM25.",
+        "source": "ollama:deepseek-r1:8b",
+        "generator": "deepseek-r1:8b",
+        "citations": []
+      },
+      "trace": "traces/q02.json"
+    },
+    {
+      "id": "q03",
+      "question": "¿Por qué la búsqueda por palabras falla con sinónimos?",
+      "lang": "es",
+      "relevant_files": [
+        "bm25.md",
+        "embeddings.md"
+      ],
+      "gold_answers": [
+        "porque la consulta no comparte palabras con el texto"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "1e75478ca0fe2e59",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Recursiva"
+          ],
+          "score": 0.032266,
+          "scores": {
+            "bm25": 5.122455,
+            "bm25_rank": 3.0,
+            "vector": 0.498463,
+            "vector_rank": 1.0,
+            "rrf": 0.032266
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "88ffc681cdeec2ff",
+          "file": "bm25.md",
+          "headings": [
+            "BM25",
+            "Cuándo funciona mejor"
+          ],
+          "score": 0.032018,
+          "scores": {
+            "bm25": 11.564134,
+            "bm25_rank": 1.0,
+            "vector": 0.372114,
+            "vector_rank": 4.0,
+            "rrf": 0.032018
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2d65ae5a6bb8d8ff",
+          "file": "bm25.md",
+          "headings": [
+            "BM25",
+            "Normalización por longitud"
+          ],
+          "score": 0.031498,
+          "scores": {
+            "bm25": 4.598207,
+            "bm25_rank": 4.0,
+            "vector": 0.375163,
+            "vector_rank": 3.0,
+            "rrf": 0.031498
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "42e859e0ef20a6b3",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial",
+            "Ventajas y límites"
+          ],
+          "score": 0.030835,
+          "scores": {
+            "bm25": 6.85676,
+            "bm25_rank": 2.0,
+            "vector": 0.310893,
+            "vector_rank": 8.0,
+            "rrf": 0.030835
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8d737b5d9e51a635",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Costo de indexado"
+          ],
+          "score": 0.03009,
+          "scores": {
+            "bm25": 3.191381,
+            "bm25_rank": 8.0,
+            "vector": 0.340157,
+            "vector_rank": 5.0,
+            "rrf": 0.03009
+          }
+        }
+      ],
+      "answer": {
+        "text": "La búsqueda por palabras falla con sinónimos porque BM25 requiere coincidencias exactas de palabras y no maneja bien las expresiones equivalentes que no comparten términos idénticos [2].",
+        "source": "ollama:deepseek-r1:8b",
+        "generator": "deepseek-r1:8b",
+        "citations": [
+          {
+            "marker": 2,
+            "chunk_id": "88ffc681cdeec2ff",
+            "file": "bm25.md",
+            "supported": false,
+            "support_score": 0.3529
+          }
+        ]
+      },
+      "trace": "traces/q03.json"
+    },
+    {
+      "id": "q04",
+      "question": "¿Cómo se mide qué tan parecidos son dos vectores?",
+      "lang": "es",
+      "relevant_files": [
+        "embeddings.md"
+      ],
+      "gold_answers": [
+        "con la similitud coseno"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "be7755ff649dfb87",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial",
+            "Similitud coseno"
+          ],
+          "score": 0.031778,
+          "scores": {
+            "bm25": 7.550645,
+            "bm25_rank": 1.0,
+            "vector": 0.247257,
+            "vector_rank": 5.0,
+            "rrf": 0.031778
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "42e859e0ef20a6b3",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial",
+            "Ventajas y límites"
+          ],
+          "score": 0.031746,
+          "scores": {
+            "bm25": 4.98799,
+            "bm25_rank": 3.0,
+            "vector": 0.275453,
+            "vector_rank": 3.0,
+            "rrf": 0.031746
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6474364e1fe64a1f",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta"
+          ],
+          "score": 0.031545,
+          "scores": {
+            "bm25": 4.365891,
+            "bm25_rank": 6.0,
+            "vector": 0.286746,
+            "vector_rank": 1.0,
+            "rrf": 0.031545
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6d4b2794337f4ab3",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Juez LLM"
+          ],
+          "score": 0.031054,
+          "scores": {
+            "bm25": 4.339858,
+            "bm25_rank": 7.0,
+            "vector": 0.276568,
+            "vector_rank": 2.0,
+            "rrf": 0.031054
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8a429325a5eecc83",
+          "file": "sqlite-fts5.md",
+          "headings": [
+            "SQLite como motor de búsqueda",
+            "Vectores con sqlite-vec"
+          ],
+          "score": 0.030331,
+          "scores": {
+            "bm25": 3.72206,
+            "bm25_rank": 8.0,
+            "vector": 0.26583,
+            "vector_rank": 4.0,
+            "rrf": 0.030331
+          }
+        }
+      ],
+      "answer": {
+        "text": "La cercanía se mide casi siempre con la similitud coseno: el coseno del ángulo entre dos vectores. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q04.json"
+    },
+    {
+      "id": "q05",
+      "question": "¿Qué modelo de embeddings conviene para datos privados?",
+      "lang": "es",
+      "relevant_files": [
+        "embeddings.md"
+      ],
+      "gold_answers": [
+        "un modelo multilingüe local como bge-m3"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "c1a3c42e36472108",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial",
+            "Modelos locales"
+          ],
+          "score": 0.032522,
+          "scores": {
+            "bm25": 12.571341,
+            "bm25_rank": 1.0,
+            "vector": 0.399326,
+            "vector_rank": 2.0,
+            "rrf": 0.032522
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "90411aad6ddbe4e7",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial"
+          ],
+          "score": 0.032018,
+          "scores": {
+            "bm25": 5.87885,
+            "bm25_rank": 4.0,
+            "vector": 0.420133,
+            "vector_rank": 1.0,
+            "rrf": 0.032018
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "57e0b76c4f744d1a",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "La técnica"
+          ],
+          "score": 0.032002,
+          "scores": {
+            "bm25": 6.03152,
+            "bm25_rank": 2.0,
+            "vector": 0.364833,
+            "vector_rank": 3.0,
+            "rrf": 0.032002
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "868ae508728479a4",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Qué entra en la cuenta"
+          ],
+          "score": 0.030769,
+          "scores": {
+            "bm25": 5.11854,
+            "bm25_rank": 5.0,
+            "vector": 0.349595,
+            "vector_rank": 5.0,
+            "rrf": 0.030769
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "0092af50be333cf1",
+          "file": "pgvector.md",
+          "headings": [
+            "Postgres con pgvector"
+          ],
+          "score": 0.030579,
+          "scores": {
+            "bm25": 5.967936,
+            "bm25_rank": 3.0,
+            "vector": 0.320243,
+            "vector_rank": 8.0,
+            "rrf": 0.030579
+          }
+        }
+      ],
+      "answer": {
+        "text": "Un modelo multilingüe local, como bge-m3, genera embeddings sin enviar texto a un tercero. [1] Es la opción recomendada para datos privados. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "c1a3c42e36472108",
+            "file": "embeddings.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q05.json"
+    },
+    {
+      "id": "q06",
+      "question": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+      "lang": "es",
+      "relevant_files": [
+        "rrf.md"
+      ],
+      "gold_answers": [
+        "1 / (k + posición)"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "d06a1d422114dddd",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 15.145945,
+            "bm25_rank": 1.0,
+            "vector": 0.622687,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "9dc2376c51b241f2",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas"
+          ],
+          "score": 0.031281,
+          "scores": {
+            "bm25": 1.821628,
+            "bm25_rank": 6.0,
+            "vector": 0.343032,
+            "vector_rank": 2.0,
+            "rrf": 0.031281
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "5f84821c6ff414f8",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "Uso típico"
+          ],
+          "score": 0.030777,
+          "scores": {
+            "bm25": 3.746838,
+            "bm25_rank": 4.0,
+            "vector": 0.293343,
+            "vector_rank": 6.0,
+            "rrf": 0.030777
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "d709d0872875a2f6",
+          "file": "bm25.md",
+          "headings": [
+            "BM25"
+          ],
+          "score": 0.030769,
+          "scores": {
+            "bm25": 1.825164,
+            "bm25_rank": 5.0,
+            "vector": 0.298322,
+            "vector_rank": 5.0,
+            "rrf": 0.030769
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "30bf17d3cbb591e4",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "La fórmula"
+          ],
+          "score": 0.029387,
+          "scores": {
+            "bm25": 3.770541,
+            "bm25_rank": 3.0,
+            "vector": 0.261157,
+            "vector_rank": 14.0,
+            "rrf": 0.029387
+          }
+        }
+      ],
+      "answer": {
+        "text": "Reciprocal Rank Fusion, o RRF, combina varias listas de resultados en una sola. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "d06a1d422114dddd",
+            "file": "rrf.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q06.json"
+    },
+    {
+      "id": "q07",
+      "question": "¿Qué valor se usa normalmente para la constante k de RRF?",
+      "lang": "es",
+      "relevant_files": [
+        "rrf.md"
+      ],
+      "gold_answers": [
+        "60"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "15f9dbc65facb3d2",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Indexado"
+          ],
+          "score": 0.032002,
+          "scores": {
+            "bm25": 6.445854,
+            "bm25_rank": 3.0,
+            "vector": 0.325666,
+            "vector_rank": 2.0,
+            "rrf": 0.032002
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "5277568c29f7f5d8",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "Por qué es robusta"
+          ],
+          "score": 0.032002,
+          "scores": {
+            "bm25": 6.823364,
+            "bm25_rank": 2.0,
+            "vector": 0.314331,
+            "vector_rank": 3.0,
+            "rrf": 0.032002
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "57e0b76c4f744d1a",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "La técnica"
+          ],
+          "score": 0.031778,
+          "scores": {
+            "bm25": 5.962299,
+            "bm25_rank": 5.0,
+            "vector": 0.378752,
+            "vector_rank": 1.0,
+            "rrf": 0.031778
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "30bf17d3cbb591e4",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "La fórmula"
+          ],
+          "score": 0.031099,
+          "scores": {
+            "bm25": 8.133167,
+            "bm25_rank": 1.0,
+            "vector": 0.274781,
+            "vector_rank": 8.0,
+            "rrf": 0.031099
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "5f84821c6ff414f8",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "Uso típico"
+          ],
+          "score": 0.030777,
+          "scores": {
+            "bm25": 5.664659,
+            "bm25_rank": 6.0,
+            "vector": 0.290777,
+            "vector_rank": 4.0,
+            "rrf": 0.030777
+          }
+        }
+      ],
+      "answer": {
+        "text": "RRF solo usa posiciones, no puntajes. [2]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 2,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q07.json"
+    },
+    {
+      "id": "q08",
+      "question": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+      "lang": "es",
+      "relevant_files": [
+        "rrf.md"
+      ],
+      "gold_answers": [
+        "porque RRF solo usa posiciones"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "5277568c29f7f5d8",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "Por qué es robusta"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 17.91846,
+            "bm25_rank": 1.0,
+            "vector": 0.529282,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "4fa42ea3d57b513b",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Servicios gestionados"
+          ],
+          "score": 0.031054,
+          "scores": {
+            "bm25": 5.130745,
+            "bm25_rank": 7.0,
+            "vector": 0.495455,
+            "vector_rank": 2.0,
+            "rrf": 0.031054
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6ca0bd0b32c91a36",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "Recall@k"
+          ],
+          "score": 0.03101,
+          "scores": {
+            "bm25": 6.177691,
+            "bm25_rank": 5.0,
+            "vector": 0.340557,
+            "vector_rank": 4.0,
+            "rrf": 0.03101
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "d06a1d422114dddd",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion"
+          ],
+          "score": 0.028694,
+          "scores": {
+            "bm25": 7.258181,
+            "bm25_rank": 3.0,
+            "vector": 0.215717,
+            "vector_rank": 18.0,
+            "rrf": 0.028694
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c61ce3c98359e4cb",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Faithfulness"
+          ],
+          "score": 0.028595,
+          "scores": {
+            "bm25": 3.607527,
+            "bm25_rank": 12.0,
+            "vector": 0.284753,
+            "vector_rank": 8.0,
+            "rrf": 0.028595
+          }
+        }
+      ],
+      "answer": {
+        "text": "No hace falta calibrar la escala de BM25 contra la escala del coseno, que son muy distintas. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q08.json"
+    },
+    {
+      "id": "q09",
+      "question": "¿Qué es el solapamiento entre fragmentos?",
+      "lang": "es",
+      "relevant_files": [
+        "chunking.md"
+      ],
+      "gold_answers": [
+        "texto compartido entre fragmentos vecinos para no partir una idea"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "f843d03d0feeb84d",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Ventana fija"
+          ],
+          "score": 0.031778,
+          "scores": {
+            "bm25": 8.561299,
+            "bm25_rank": 1.0,
+            "vector": 0.342374,
+            "vector_rank": 5.0,
+            "rrf": 0.031778
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "7a976af33f587475",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking"
+          ],
+          "score": 0.031754,
+          "scores": {
+            "bm25": 4.80132,
+            "bm25_rank": 2.0,
+            "vector": 0.369553,
+            "vector_rank": 4.0,
+            "rrf": 0.031754
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "be7755ff649dfb87",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial",
+            "Similitud coseno"
+          ],
+          "score": 0.030536,
+          "scores": {
+            "bm25": 4.080311,
+            "bm25_rank": 5.0,
+            "vector": 0.337321,
+            "vector_rank": 6.0,
+            "rrf": 0.030536
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6f91071ed4bb82ee",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers"
+          ],
+          "score": 0.030214,
+          "scores": {
+            "bm25": 2.828234,
+            "bm25_rank": 11.0,
+            "vector": 0.423187,
+            "vector_rank": 2.0,
+            "rrf": 0.030214
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "55da45f9f28de242",
+          "file": "contexto-completo.md",
+          "headings": [
+            "Contexto completo frente a RAG",
+            "Ventajas"
+          ],
+          "score": 0.029631,
+          "scores": {
+            "bm25": 3.298628,
+            "bm25_rank": 7.0,
+            "vector": 0.301425,
+            "vector_rank": 8.0,
+            "rrf": 0.029631
+          }
+        }
+      ],
+      "answer": {
+        "text": "La estrategia más simple corta cada cierto número de caracteres o tokens, con un solapamiento entre fragmentos vecinos para no partir una idea en dos. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "f843d03d0feeb84d",
+            "file": "chunking.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q09.json"
+    },
+    {
+      "id": "q10",
+      "question": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+      "lang": "es",
+      "relevant_files": [
+        "chunking.md"
+      ],
+      "gold_answers": [
+        "la partición recursiva"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "868ae508728479a4",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Qué entra en la cuenta"
+          ],
+          "score": 0.031754,
+          "scores": {
+            "bm25": 2.275553,
+            "bm25_rank": 4.0,
+            "vector": 0.281994,
+            "vector_rank": 2.0,
+            "rrf": 0.031754
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "1e75478ca0fe2e59",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Recursiva"
+          ],
+          "score": 0.031319,
+          "scores": {
+            "bm25": 15.44764,
+            "bm25_rank": 1.0,
+            "vector": 0.262204,
+            "vector_rank": 7.0,
+            "rrf": 0.031319
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "42e859e0ef20a6b3",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial",
+            "Ventajas y límites"
+          ],
+          "score": 0.03101,
+          "scores": {
+            "bm25": 2.045066,
+            "bm25_rank": 5.0,
+            "vector": 0.274259,
+            "vector_rank": 4.0,
+            "rrf": 0.03101
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "0092af50be333cf1",
+          "file": "pgvector.md",
+          "headings": [
+            "Postgres con pgvector"
+          ],
+          "score": 0.030679,
+          "scores": {
+            "bm25": 1.864493,
+            "bm25_rank": 10.0,
+            "vector": 0.300073,
+            "vector_rank": 1.0,
+            "rrf": 0.030679
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "ecd41f3116ff68b3",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers",
+            "Opciones"
+          ],
+          "score": 0.03031,
+          "scores": {
+            "bm25": 1.978615,
+            "bm25_rank": 7.0,
+            "vector": 0.267561,
+            "vector_rank": 5.0,
+            "rrf": 0.03031
+          }
+        }
+      ],
+      "answer": {
+        "text": "La partición recursiva intenta cortar primero por párrafos, luego por líneas, luego por oraciones y al final por palabras. [2]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 2,
+            "chunk_id": "1e75478ca0fe2e59",
+            "file": "chunking.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q10.json"
+    },
+    {
+      "id": "q11",
+      "question": "¿Qué pasa si los fragmentos son demasiado grandes?",
+      "lang": "es",
+      "relevant_files": [
+        "chunking.md"
+      ],
+      "gold_answers": [
+        "diluyen la información relevante y gastan más tokens"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "15f9dbc65facb3d2",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Indexado"
+          ],
+          "score": 0.032522,
+          "scores": {
+            "bm25": 5.280025,
+            "bm25_rank": 2.0,
+            "vector": 0.287196,
+            "vector_rank": 1.0,
+            "rrf": 0.032522
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "5277568c29f7f5d8",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "Por qué es robusta"
+          ],
+          "score": 0.031754,
+          "scores": {
+            "bm25": 4.805208,
+            "bm25_rank": 4.0,
+            "vector": 0.282099,
+            "vector_rank": 2.0,
+            "rrf": 0.031754
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6ca0bd0b32c91a36",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "Recall@k"
+          ],
+          "score": 0.030579,
+          "scores": {
+            "bm25": 3.929285,
+            "bm25_rank": 8.0,
+            "vector": 0.26578,
+            "vector_rank": 3.0,
+            "rrf": 0.030579
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "868ae508728479a4",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Qué entra en la cuenta"
+          ],
+          "score": 0.03055,
+          "scores": {
+            "bm25": 4.015986,
+            "bm25_rank": 7.0,
+            "vector": 0.265664,
+            "vector_rank": 4.0,
+            "rrf": 0.03055
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c3a2c340121cec2e",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Tamaño"
+          ],
+          "score": 0.030282,
+          "scores": {
+            "bm25": 7.320603,
+            "bm25_rank": 1.0,
+            "vector": 0.207984,
+            "vector_rank": 12.0,
+            "rrf": 0.030282
+          }
+        }
+      ],
+      "answer": {
+        "text": "El indexado se paga una vez: embeddings de todos los fragmentos y, si se usa, el contexto generado para cada fragmento. [1] Fragmentos muy grandes diluyen la información relevante y gastan más tokens en la respuesta. [5]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "supported": false,
+            "support_score": 0.1
+          },
+          {
+            "marker": 5,
+            "chunk_id": "c3a2c340121cec2e",
+            "file": "chunking.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q11.json"
+    },
+    {
+      "id": "q12",
+      "question": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+      "lang": "es",
+      "relevant_files": [
+        "reranking.md"
+      ],
+      "gold_answers": [
+        "el cross-encoder procesa consulta y documento juntos"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "5deffaac37189ce0",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers",
+            "Cross-encoder frente a bi-encoder"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 16.546637,
+            "bm25_rank": 1.0,
+            "vector": 0.61632,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c5271a781b08efc8",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt"
+          ],
+          "score": 0.031258,
+          "scores": {
+            "bm25": 3.872984,
+            "bm25_rank": 5.0,
+            "vector": 0.36307,
+            "vector_rank": 3.0,
+            "rrf": 0.031258
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "3acca6884c0ae97d",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "Intervalos de confianza"
+          ],
+          "score": 0.030622,
+          "scores": {
+            "bm25": 5.06671,
+            "bm25_rank": 2.0,
+            "vector": 0.260662,
+            "vector_rank": 9.0,
+            "rrf": 0.030622
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "90411aad6ddbe4e7",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial"
+          ],
+          "score": 0.030622,
+          "scores": {
+            "bm25": 3.234854,
+            "bm25_rank": 9.0,
+            "vector": 0.434494,
+            "vector_rank": 2.0,
+            "rrf": 0.030622
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "6474364e1fe64a1f",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta"
+          ],
+          "score": 0.030159,
+          "scores": {
+            "bm25": 3.951289,
+            "bm25_rank": 3.0,
+            "vector": 0.251792,
+            "vector_rank": 10.0,
+            "rrf": 0.030159
+          }
+        }
+      ],
+      "answer": {
+        "text": "Los embeddings usan un bi-encoder: codifican consulta y documento por separado. [1] Un cross-encoder los procesa juntos, por eso es más preciso y también mucho más lento. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "5deffaac37189ce0",
+            "file": "reranking.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q12.json"
+    },
+    {
+      "id": "q13",
+      "question": "¿Vale la pena un reranker en una base chica?",
+      "lang": "es",
+      "relevant_files": [
+        "reranking.md"
+      ],
+      "gold_answers": [
+        "la mejora suele ser pequeña frente a su costo"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "02bc19fdf19b0097",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers",
+            "Cuándo vale la pena"
+          ],
+          "score": 0.032522,
+          "scores": {
+            "bm25": 9.560204,
+            "bm25_rank": 1.0,
+            "vector": 0.334668,
+            "vector_rank": 2.0,
+            "rrf": 0.032522
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "56611a99fdaee75c",
+          "file": "bm25.md",
+          "headings": [
+            "BM25",
+            "Cómo puntúa"
+          ],
+          "score": 0.03101,
+          "scores": {
+            "bm25": 4.744345,
+            "bm25_rank": 4.0,
+            "vector": 0.266345,
+            "vector_rank": 5.0,
+            "rrf": 0.03101
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "0d00f2c42803c7e6",
+          "file": "citas.md",
+          "headings": [
+            "Respuestas con citas",
+            "Verificación"
+          ],
+          "score": 0.03055,
+          "scores": {
+            "bm25": 3.495376,
+            "bm25_rank": 7.0,
+            "vector": 0.291832,
+            "vector_rank": 4.0,
+            "rrf": 0.03055
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "868ae508728479a4",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Qué entra en la cuenta"
+          ],
+          "score": 0.029857,
+          "scores": {
+            "bm25": 3.747755,
+            "bm25_rank": 6.0,
+            "vector": 0.252058,
+            "vector_rank": 8.0,
+            "rrf": 0.029857
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "81f868a879009afe",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt",
+            "Duración"
+          ],
+          "score": 0.029572,
+          "scores": {
+            "bm25": 2.919948,
+            "bm25_rank": 13.0,
+            "vector": 0.309186,
+            "vector_rank": 3.0,
+            "rrf": 0.029572
+          }
+        }
+      ],
+      "answer": {
+        "text": "El reranker solo se aplica a unos pocos candidatos, por ejemplo 20 o 30. [1] La frecuencia se satura: repetir una palabra diez veces no vale diez veces más. [2]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "02bc19fdf19b0097",
+            "file": "reranking.md",
+            "supported": false,
+            "support_score": 0.1111
+          },
+          {
+            "marker": 2,
+            "chunk_id": "56611a99fdaee75c",
+            "file": "bm25.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q13.json"
+    },
+    {
+      "id": "q14",
+      "question": "¿Qué agrega contextual retrieval a cada fragmento?",
+      "lang": "es",
+      "relevant_files": [
+        "contextual-retrieval.md"
+      ],
+      "gold_answers": [
+        "una o dos oraciones que lo sitúan en el documento"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "57e0b76c4f744d1a",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "La técnica"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 11.253668,
+            "bm25_rank": 1.0,
+            "vector": 0.467083,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "381b7444c0ef53f8",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval"
+          ],
+          "score": 0.032002,
+          "scores": {
+            "bm25": 9.240559,
+            "bm25_rank": 3.0,
+            "vector": 0.425622,
+            "vector_rank": 2.0,
+            "rrf": 0.032002
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "88c5a3ae24a311e1",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt",
+            "En RAG"
+          ],
+          "score": 0.031754,
+          "scores": {
+            "bm25": 9.639491,
+            "bm25_rank": 2.0,
+            "vector": 0.366572,
+            "vector_rank": 4.0,
+            "rrf": 0.031754
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6f91071ed4bb82ee",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers"
+          ],
+          "score": 0.031498,
+          "scores": {
+            "bm25": 5.075103,
+            "bm25_rank": 4.0,
+            "vector": 0.401841,
+            "vector_rank": 3.0,
+            "rrf": 0.031498
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8d737b5d9e51a635",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Costo de indexado"
+          ],
+          "score": 0.029877,
+          "scores": {
+            "bm25": 3.836529,
+            "bm25_rank": 9.0,
+            "vector": 0.322569,
+            "vector_rank": 5.0,
+            "rrf": 0.029877
+          }
+        }
+      ],
+      "answer": {
+        "text": "Contextual retrieval agrega a cada fragmento una o dos oraciones que lo sitúan dentro del documento completo. [1] En contextual retrieval, el documento completo se repite en cada llamada, una por fragmento. [3]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "supported": true,
+            "support_score": 0.75
+          },
+          {
+            "marker": 3,
+            "chunk_id": "88c5a3ae24a311e1",
+            "file": "cache-de-prompt.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q14.json"
+    },
+    {
+      "id": "q15",
+      "question": "¿Cómo se abarata el indexado con contexto generado por un modelo?",
+      "lang": "es",
+      "relevant_files": [
+        "contextual-retrieval.md",
+        "cache-de-prompt.md"
+      ],
+      "gold_answers": [
+        "con caché de prompt"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "dd1839aa8f82e9d0",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Qué medir"
+          ],
+          "score": 0.032258,
+          "scores": {
+            "bm25": 8.709891,
+            "bm25_rank": 2.0,
+            "vector": 0.428205,
+            "vector_rank": 2.0,
+            "rrf": 0.032258
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "15f9dbc65facb3d2",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Indexado"
+          ],
+          "score": 0.032018,
+          "scores": {
+            "bm25": 12.920083,
+            "bm25_rank": 1.0,
+            "vector": 0.360604,
+            "vector_rank": 4.0,
+            "rrf": 0.032018
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "cfb1e30cb9203431",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Por encabezados"
+          ],
+          "score": 0.031778,
+          "scores": {
+            "bm25": 7.064569,
+            "bm25_rank": 5.0,
+            "vector": 0.448518,
+            "vector_rank": 1.0,
+            "rrf": 0.031778
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "57e0b76c4f744d1a",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "La técnica"
+          ],
+          "score": 0.031498,
+          "scores": {
+            "bm25": 8.038501,
+            "bm25_rank": 4.0,
+            "vector": 0.377039,
+            "vector_rank": 3.0,
+            "rrf": 0.031498
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8d737b5d9e51a635",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Costo de indexado"
+          ],
+          "score": 0.030579,
+          "scores": {
+            "bm25": 8.057429,
+            "bm25_rank": 3.0,
+            "vector": 0.329491,
+            "vector_rank": 8.0,
+            "rrf": 0.030579
+          }
+        }
+      ],
+      "answer": {
+        "text": "El indexado se paga una vez: embeddings de todos los fragmentos y, si se usa, el contexto generado para cada fragmento. [2]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 2,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q15.json"
+    },
+    {
+      "id": "q16",
+      "question": "¿Qué significa recall@5?",
+      "lang": "es",
+      "relevant_files": [
+        "evaluacion-recuperacion.md"
+      ],
+      "gold_answers": [
+        "la fracción de documentos relevantes entre los 5 primeros resultados"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "dd1839aa8f82e9d0",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Qué medir"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 7.068791,
+            "bm25_rank": 1.0,
+            "vector": 0.297324,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6ca0bd0b32c91a36",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "Recall@k"
+          ],
+          "score": 0.032258,
+          "scores": {
+            "bm25": 4.226691,
+            "bm25_rank": 2.0,
+            "vector": 0.287986,
+            "vector_rank": 2.0,
+            "rrf": 0.032258
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ecd41f3116ff68b3",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers",
+            "Opciones"
+          ],
+          "score": 0.031498,
+          "scores": {
+            "bm25": 3.26001,
+            "bm25_rank": 3.0,
+            "vector": 0.201288,
+            "vector_rank": 4.0,
+            "rrf": 0.031498
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6d4b2794337f4ab3",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Juez LLM"
+          ],
+          "score": 0.031025,
+          "scores": {
+            "bm25": 1.13117,
+            "bm25_rank": 6.0,
+            "vector": 0.255631,
+            "vector_rank": 3.0,
+            "rrf": 0.031025
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "6d4c87eede559dca",
+          "file": "pgvector.md",
+          "headings": [
+            "Postgres con pgvector",
+            "Índices"
+          ],
+          "score": 0.030769,
+          "scores": {
+            "bm25": 2.651868,
+            "bm25_rank": 5.0,
+            "vector": 0.177793,
+            "vector_rank": 5.0,
+            "rrf": 0.030769
+          }
+        }
+      ],
+      "answer": {
+        "text": "Se compara el recall@5 con y sin contexto sobre las mismas preguntas, y se reporta el costo total de indexado. [1] Recall@k es la fracción de documentos relevantes que aparecen entre los k primeros resultados. [2]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "supported": false,
+            "support_score": 0.125
+          },
+          {
+            "marker": 2,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q16.json"
+    },
+    {
+      "id": "q17",
+      "question": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+      "lang": "es",
+      "relevant_files": [
+        "evaluacion-recuperacion.md"
+      ],
+      "gold_answers": [
+        "0,5"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "11971cd60c450a94",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "MRR"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 27.502721,
+            "bm25_rank": 1.0,
+            "vector": 0.652589,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "9dc2376c51b241f2",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas"
+          ],
+          "score": 0.031281,
+          "scores": {
+            "bm25": 4.912695,
+            "bm25_rank": 6.0,
+            "vector": 0.397141,
+            "vector_rank": 2.0,
+            "rrf": 0.031281
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "30bf17d3cbb591e4",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "La fórmula"
+          ],
+          "score": 0.031258,
+          "scores": {
+            "bm25": 5.164849,
+            "bm25_rank": 5.0,
+            "vector": 0.337982,
+            "vector_rank": 3.0,
+            "rrf": 0.031258
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6ca0bd0b32c91a36",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "Recall@k"
+          ],
+          "score": 0.03031,
+          "scores": {
+            "bm25": 4.852912,
+            "bm25_rank": 7.0,
+            "vector": 0.317253,
+            "vector_rank": 5.0,
+            "rrf": 0.03031
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "cfb1e30cb9203431",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Por encabezados"
+          ],
+          "score": 0.029911,
+          "scores": {
+            "bm25": 4.085531,
+            "bm25_rank": 10.0,
+            "vector": 0.325445,
+            "vector_rank": 4.0,
+            "rrf": 0.029911
+          }
+        }
+      ],
+      "answer": {
+        "text": "El Mean Reciprocal Rank promedia 1 dividido por la posición del primer resultado relevante. [1] Si el primero relevante sale en la posición 2, esa pregunta aporta 0,5. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "11971cd60c450a94",
+            "file": "evaluacion-recuperacion.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q17.json"
+    },
+    {
+      "id": "q18",
+      "question": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+      "lang": "es",
+      "relevant_files": [
+        "evaluacion-recuperacion.md"
+      ],
+      "gold_answers": [
+        "con un intervalo de confianza por bootstrap"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "be7755ff649dfb87",
+          "file": "embeddings.md",
+          "headings": [
+            "Embeddings y búsqueda vectorial",
+            "Similitud coseno"
+          ],
+          "score": 0.032522,
+          "scores": {
+            "bm25": 8.426348,
+            "bm25_rank": 2.0,
+            "vector": 0.478184,
+            "vector_rank": 1.0,
+            "rrf": 0.032522
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "3acca6884c0ae97d",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "Intervalos de confianza"
+          ],
+          "score": 0.032018,
+          "scores": {
+            "bm25": 19.218659,
+            "bm25_rank": 1.0,
+            "vector": 0.37576,
+            "vector_rank": 4.0,
+            "rrf": 0.032018
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6ca0bd0b32c91a36",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "Recall@k"
+          ],
+          "score": 0.031025,
+          "scores": {
+            "bm25": 7.455047,
+            "bm25_rank": 3.0,
+            "vector": 0.368617,
+            "vector_rank": 6.0,
+            "rrf": 0.031025
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "9dc2376c51b241f2",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas"
+          ],
+          "score": 0.030835,
+          "scores": {
+            "bm25": 5.538695,
+            "bm25_rank": 8.0,
+            "vector": 0.415434,
+            "vector_rank": 2.0,
+            "rrf": 0.030835
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "60e998ada6404dbe",
+          "file": "citas.md",
+          "headings": [
+            "Respuestas con citas",
+            "Cuando no hay respuesta"
+          ],
+          "score": 0.030366,
+          "scores": {
+            "bm25": 5.341497,
+            "bm25_rank": 9.0,
+            "vector": 0.3805,
+            "vector_rank": 3.0,
+            "rrf": 0.030366
+          }
+        }
+      ],
+      "answer": {
+        "text": "Un intervalo de confianza por bootstrap muestra si la diferencia entre dos configuraciones es real. [2]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 2,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q18.json"
+    },
+    {
+      "id": "q19",
+      "question": "¿Qué mide faithfulness?",
+      "lang": "es",
+      "relevant_files": [
+        "evaluacion-respuestas.md"
+      ],
+      "gold_answers": [
+        "qué parte de las afirmaciones está respaldada por los fragmentos"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "c61ce3c98359e4cb",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Faithfulness"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 8.797249,
+            "bm25_rank": 1.0,
+            "vector": 0.537414,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6d4b2794337f4ab3",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Juez LLM"
+          ],
+          "score": 0.031054,
+          "scores": {
+            "bm25": 1.13117,
+            "bm25_rank": 7.0,
+            "vector": 0.269478,
+            "vector_rank": 2.0,
+            "rrf": 0.031054
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ecd41f3116ff68b3",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers",
+            "Opciones"
+          ],
+          "score": 0.030835,
+          "scores": {
+            "bm25": 2.896861,
+            "bm25_rank": 2.0,
+            "vector": 0.187398,
+            "vector_rank": 8.0,
+            "rrf": 0.030835
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "4fa42ea3d57b513b",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Servicios gestionados"
+          ],
+          "score": 0.029762,
+          "scores": {
+            "bm25": 0.955292,
+            "bm25_rank": 12.0,
+            "vector": 0.246664,
+            "vector_rank": 3.0,
+            "rrf": 0.029762
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8f8338332473cc39",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Relevancia y corrección"
+          ],
+          "score": 0.02971,
+          "scores": {
+            "bm25": 2.340749,
+            "bm25_rank": 4.0,
+            "vector": 0.178883,
+            "vector_rank": 11.0,
+            "rrf": 0.02971
+          }
+        }
+      ],
+      "answer": {
+        "text": "Faithfulness mide qué parte de las afirmaciones de la respuesta está respaldada por los fragmentos recuperados. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q19.json"
+    },
+    {
+      "id": "q20",
+      "question": "¿Con qué estadístico se valida un juez LLM contra personas?",
+      "lang": "es",
+      "relevant_files": [
+        "evaluacion-respuestas.md"
+      ],
+      "gold_answers": [
+        "el kappa de Cohen"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "6d4b2794337f4ab3",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Juez LLM"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 16.818678,
+            "bm25_rank": 1.0,
+            "vector": 0.497729,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "dd1839aa8f82e9d0",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Qué medir"
+          ],
+          "score": 0.031514,
+          "scores": {
+            "bm25": 3.756002,
+            "bm25_rank": 5.0,
+            "vector": 0.275892,
+            "vector_rank": 2.0,
+            "rrf": 0.031514
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "5f84821c6ff414f8",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "Uso típico"
+          ],
+          "score": 0.03125,
+          "scores": {
+            "bm25": 4.156572,
+            "bm25_rank": 4.0,
+            "vector": 0.262694,
+            "vector_rank": 4.0,
+            "rrf": 0.03125
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a0a1bb4642f7ad01",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "nDCG"
+          ],
+          "score": 0.031025,
+          "scores": {
+            "bm25": 5.367623,
+            "bm25_rank": 3.0,
+            "vector": 0.241159,
+            "vector_rank": 6.0,
+            "rrf": 0.031025
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "0d00f2c42803c7e6",
+          "file": "citas.md",
+          "headings": [
+            "Respuestas con citas",
+            "Verificación"
+          ],
+          "score": 0.030622,
+          "scores": {
+            "bm25": 9.118075,
+            "bm25_rank": 2.0,
+            "vector": 0.227326,
+            "vector_rank": 9.0,
+            "rrf": 0.030622
+          }
+        }
+      ],
+      "answer": {
+        "text": "El juez también se equivoca, así que se valida contra etiquetas humanas con el kappa de Cohen. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q20.json"
+    },
+    {
+      "id": "q21",
+      "question": "¿Cuánto dura la caché de prompt?",
+      "lang": "es",
+      "relevant_files": [
+        "cache-de-prompt.md"
+      ],
+      "gold_answers": [
+        "unos minutos desde el último uso"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "81f868a879009afe",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt",
+            "Duración"
+          ],
+          "score": 0.032522,
+          "scores": {
+            "bm25": 7.880024,
+            "bm25_rank": 1.0,
+            "vector": 0.396806,
+            "vector_rank": 2.0,
+            "rrf": 0.032522
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c5271a781b08efc8",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt"
+          ],
+          "score": 0.032522,
+          "scores": {
+            "bm25": 7.538671,
+            "bm25_rank": 2.0,
+            "vector": 0.539746,
+            "vector_rank": 1.0,
+            "rrf": 0.032522
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "8d737b5d9e51a635",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Costo de indexado"
+          ],
+          "score": 0.031746,
+          "scores": {
+            "bm25": 5.975418,
+            "bm25_rank": 3.0,
+            "vector": 0.342207,
+            "vector_rank": 3.0,
+            "rrf": 0.031746
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "35dff3a3178137a3",
+          "file": "contexto-completo.md",
+          "headings": [
+            "Contexto completo frente a RAG",
+            "Desventajas"
+          ],
+          "score": 0.03101,
+          "scores": {
+            "bm25": 5.707602,
+            "bm25_rank": 4.0,
+            "vector": 0.292766,
+            "vector_rank": 5.0,
+            "rrf": 0.03101
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "868ae508728479a4",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Qué entra en la cuenta"
+          ],
+          "score": 0.030331,
+          "scores": {
+            "bm25": 0.97365,
+            "bm25_rank": 8.0,
+            "vector": 0.30716,
+            "vector_rank": 4.0,
+            "rrf": 0.030331
+          }
+        }
+      ],
+      "answer": {
+        "text": "La caché dura unos minutos desde el último uso. [1] Muchos proveedores de modelos permiten guardar en caché el inicio de un prompt que se repite. [2]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "81f868a879009afe",
+            "file": "cache-de-prompt.md",
+            "supported": false,
+            "support_score": 0.1111
+          },
+          {
+            "marker": 2,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q21.json"
+    },
+    {
+      "id": "q22",
+      "question": "¿Dónde debe ir el bloque que se quiere cachear?",
+      "lang": "es",
+      "relevant_files": [
+        "cache-de-prompt.md"
+      ],
+      "gold_answers": [
+        "al principio del prompt"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "dd32d1e75a3fcebe",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt",
+            "Cuándo se aprovecha"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 13.294336,
+            "bm25_rank": 1.0,
+            "vector": 0.386332,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "dd1839aa8f82e9d0",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Qué medir"
+          ],
+          "score": 0.031754,
+          "scores": {
+            "bm25": 3.620379,
+            "bm25_rank": 4.0,
+            "vector": 0.287537,
+            "vector_rank": 2.0,
+            "rrf": 0.031754
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "60e998ada6404dbe",
+          "file": "citas.md",
+          "headings": [
+            "Respuestas con citas",
+            "Cuando no hay respuesta"
+          ],
+          "score": 0.031746,
+          "scores": {
+            "bm25": 4.497563,
+            "bm25_rank": 3.0,
+            "vector": 0.269504,
+            "vector_rank": 3.0,
+            "rrf": 0.031746
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c5271a781b08efc8",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt"
+          ],
+          "score": 0.031514,
+          "scores": {
+            "bm25": 5.44697,
+            "bm25_rank": 2.0,
+            "vector": 0.26157,
+            "vector_rank": 5.0,
+            "rrf": 0.031514
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "6d4b2794337f4ab3",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Juez LLM"
+          ],
+          "score": 0.030777,
+          "scores": {
+            "bm25": 3.582259,
+            "bm25_rank": 6.0,
+            "vector": 0.268543,
+            "vector_rank": 4.0,
+            "rrf": 0.030777
+          }
+        }
+      ],
+      "answer": {
+        "text": "El bloque cacheado debe ir al principio del prompt. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "dd32d1e75a3fcebe",
+            "file": "cache-de-prompt.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q22.json"
+    },
+    {
+      "id": "q23",
+      "question": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+      "lang": "es",
+      "relevant_files": [
+        "sqlite-fts5.md"
+      ],
+      "gold_answers": [
+        "FTS5"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "fc0e9a7ab29db55c",
+          "file": "sqlite-fts5.md",
+          "headings": [
+            "SQLite como motor de búsqueda",
+            "FTS5"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 12.38041,
+            "bm25_rank": 1.0,
+            "vector": 0.54795,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "8a429325a5eecc83",
+          "file": "sqlite-fts5.md",
+          "headings": [
+            "SQLite como motor de búsqueda",
+            "Vectores con sqlite-vec"
+          ],
+          "score": 0.031754,
+          "scores": {
+            "bm25": 8.621173,
+            "bm25_rank": 2.0,
+            "vector": 0.349994,
+            "vector_rank": 4.0,
+            "rrf": 0.031754
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e79e3e0febcf6200",
+          "file": "sqlite-fts5.md",
+          "headings": [
+            "SQLite como motor de búsqueda"
+          ],
+          "score": 0.031746,
+          "scores": {
+            "bm25": 6.725292,
+            "bm25_rank": 3.0,
+            "vector": 0.368736,
+            "vector_rank": 3.0,
+            "rrf": 0.031746
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "9c1558df116154fa",
+          "file": "pgvector.md",
+          "headings": [
+            "Postgres con pgvector",
+            "Búsqueda léxica en Postgres"
+          ],
+          "score": 0.031514,
+          "scores": {
+            "bm25": 5.293049,
+            "bm25_rank": 5.0,
+            "vector": 0.393174,
+            "vector_rank": 2.0,
+            "rrf": 0.031514
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8d737b5d9e51a635",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Costo de indexado"
+          ],
+          "score": 0.03055,
+          "scores": {
+            "bm25": 5.747745,
+            "bm25_rank": 4.0,
+            "vector": 0.31609,
+            "vector_rank": 7.0,
+            "rrf": 0.03055
+          }
+        }
+      ],
+      "answer": {
+        "text": "FTS5 es la extensión de búsqueda de texto completo de SQLite. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q23.json"
+    },
+    {
+      "id": "q24",
+      "question": "¿Por qué conviene fijar la versión de sqlite-vec?",
+      "lang": "es",
+      "relevant_files": [
+        "sqlite-fts5.md"
+      ],
+      "gold_answers": [
+        "porque es anterior a la versión 1"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "8a429325a5eecc83",
+          "file": "sqlite-fts5.md",
+          "headings": [
+            "SQLite como motor de búsqueda",
+            "Vectores con sqlite-vec"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 18.808511,
+            "bm25_rank": 1.0,
+            "vector": 0.54064,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "cfb1e30cb9203431",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Por encabezados"
+          ],
+          "score": 0.031025,
+          "scores": {
+            "bm25": 5.246632,
+            "bm25_rank": 3.0,
+            "vector": 0.307259,
+            "vector_rank": 6.0,
+            "rrf": 0.031025
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fc0e9a7ab29db55c",
+          "file": "sqlite-fts5.md",
+          "headings": [
+            "SQLite como motor de búsqueda",
+            "FTS5"
+          ],
+          "score": 0.03031,
+          "scores": {
+            "bm25": 3.537058,
+            "bm25_rank": 7.0,
+            "vector": 0.309912,
+            "vector_rank": 5.0,
+            "rrf": 0.03031
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "5277568c29f7f5d8",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "Por qué es robusta"
+          ],
+          "score": 0.030118,
+          "scores": {
+            "bm25": 2.982148,
+            "bm25_rank": 9.0,
+            "vector": 0.3251,
+            "vector_rank": 4.0,
+            "rrf": 0.030118
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8f8338332473cc39",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Relevancia y corrección"
+          ],
+          "score": 0.029031,
+          "scores": {
+            "bm25": 2.1309,
+            "bm25_rank": 16.0,
+            "vector": 0.341272,
+            "vector_rank": 3.0,
+            "rrf": 0.029031
+          }
+        }
+      ],
+      "answer": {
+        "text": "Es software joven, anterior a la versión 1, así que conviene fijar la versión. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q24.json"
+    },
+    {
+      "id": "q25",
+      "question": "¿ts_rank_cd de Postgres es BM25?",
+      "lang": "es",
+      "relevant_files": [
+        "pgvector.md"
+      ],
+      "gold_answers": [
+        "no"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "0092af50be333cf1",
+          "file": "pgvector.md",
+          "headings": [
+            "Postgres con pgvector"
+          ],
+          "score": 0.032522,
+          "scores": {
+            "bm25": 5.338343,
+            "bm25_rank": 2.0,
+            "vector": 0.554488,
+            "vector_rank": 1.0,
+            "rrf": 0.032522
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "9c1558df116154fa",
+          "file": "pgvector.md",
+          "headings": [
+            "Postgres con pgvector",
+            "Búsqueda léxica en Postgres"
+          ],
+          "score": 0.032522,
+          "scores": {
+            "bm25": 9.980573,
+            "bm25_rank": 1.0,
+            "vector": 0.460116,
+            "vector_rank": 2.0,
+            "rrf": 0.032522
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d709d0872875a2f6",
+          "file": "bm25.md",
+          "headings": [
+            "BM25"
+          ],
+          "score": 0.031746,
+          "scores": {
+            "bm25": 4.558299,
+            "bm25_rank": 3.0,
+            "vector": 0.453963,
+            "vector_rank": 3.0,
+            "rrf": 0.031746
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "fc0e9a7ab29db55c",
+          "file": "sqlite-fts5.md",
+          "headings": [
+            "SQLite como motor de búsqueda",
+            "FTS5"
+          ],
+          "score": 0.03125,
+          "scores": {
+            "bm25": 3.603205,
+            "bm25_rank": 4.0,
+            "vector": 0.315119,
+            "vector_rank": 4.0,
+            "rrf": 0.03125
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "7a976af33f587475",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking"
+          ],
+          "score": 0.02967,
+          "scores": {
+            "bm25": 1.502382,
+            "bm25_rank": 10.0,
+            "vector": 0.252877,
+            "vector_rank": 5.0,
+            "rrf": 0.02967
+          }
+        }
+      ],
+      "answer": {
+        "text": "Postgres tiene búsqueda de texto con tsvector y la función ts_rank_cd. [2]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 2,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q25.json"
+    },
+    {
+      "id": "q26",
+      "question": "¿Qué índice de pgvector da mejor recall?",
+      "lang": "es",
+      "relevant_files": [
+        "pgvector.md"
+      ],
+      "gold_answers": [
+        "HNSW"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "6d4c87eede559dca",
+          "file": "pgvector.md",
+          "headings": [
+            "Postgres con pgvector",
+            "Índices"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 9.021703,
+            "bm25_rank": 1.0,
+            "vector": 0.40809,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "0092af50be333cf1",
+          "file": "pgvector.md",
+          "headings": [
+            "Postgres con pgvector"
+          ],
+          "score": 0.032258,
+          "scores": {
+            "bm25": 5.652366,
+            "bm25_rank": 2.0,
+            "vector": 0.316196,
+            "vector_rank": 2.0,
+            "rrf": 0.032258
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ecd41f3116ff68b3",
+          "file": "reranking.md",
+          "headings": [
+            "Rerankers",
+            "Opciones"
+          ],
+          "score": 0.031025,
+          "scores": {
+            "bm25": 3.707181,
+            "bm25_rank": 6.0,
+            "vector": 0.286913,
+            "vector_rank": 3.0,
+            "rrf": 0.031025
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6ca0bd0b32c91a36",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "Recall@k"
+          ],
+          "score": 0.030798,
+          "scores": {
+            "bm25": 4.550641,
+            "bm25_rank": 3.0,
+            "vector": 0.250249,
+            "vector_rank": 7.0,
+            "rrf": 0.030798
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "dd1839aa8f82e9d0",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Qué medir"
+          ],
+          "score": 0.030536,
+          "scores": {
+            "bm25": 3.969698,
+            "bm25_rank": 5.0,
+            "vector": 0.261285,
+            "vector_rank": 6.0,
+            "rrf": 0.030536
+          }
+        }
+      ],
+      "answer": {
+        "text": "HNSW suele dar mejor recall con buena velocidad, a cambio de más memoria y un tiempo de construcción mayor. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "6d4c87eede559dca",
+            "file": "pgvector.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q26.json"
+    },
+    {
+      "id": "q27",
+      "question": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+      "lang": "es",
+      "relevant_files": [
+        "contexto-completo.md"
+      ],
+      "gold_answers": [
+        "cuando el corpus cabe, hasta unos 90 000 tokens"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "f4ea9b3ff37c4d09",
+          "file": "contexto-completo.md",
+          "headings": [
+            "Contexto completo frente a RAG"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 10.791403,
+            "bm25_rank": 1.0,
+            "vector": 0.467209,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "8d737b5d9e51a635",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Costo de indexado"
+          ],
+          "score": 0.032002,
+          "scores": {
+            "bm25": 7.633493,
+            "bm25_rank": 3.0,
+            "vector": 0.427367,
+            "vector_rank": 2.0,
+            "rrf": 0.032002
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "35dff3a3178137a3",
+          "file": "contexto-completo.md",
+          "headings": [
+            "Contexto completo frente a RAG",
+            "Desventajas"
+          ],
+          "score": 0.03125,
+          "scores": {
+            "bm25": 6.450889,
+            "bm25_rank": 4.0,
+            "vector": 0.360602,
+            "vector_rank": 4.0,
+            "rrf": 0.03125
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "cfb1e30cb9203431",
+          "file": "chunking.md",
+          "headings": [
+            "Estrategias de chunking",
+            "Por encabezados"
+          ],
+          "score": 0.031025,
+          "scores": {
+            "bm25": 5.006007,
+            "bm25_rank": 6.0,
+            "vector": 0.36996,
+            "vector_rank": 3.0,
+            "rrf": 0.031025
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c5271a781b08efc8",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt"
+          ],
+          "score": 0.030077,
+          "scores": {
+            "bm25": 4.997341,
+            "bm25_rank": 7.0,
+            "vector": 0.340511,
+            "vector_rank": 6.0,
+            "rrf": 0.030077
+          }
+        }
+      ],
+      "answer": {
+        "text": "Si todo el corpus cabe en la ventana de contexto del modelo, se puede saltar la recuperación y enviar todos los documentos en el prompt. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q27.json"
+    },
+    {
+      "id": "q28",
+      "question": "¿En qué unidad se compara el costo de un sistema RAG?",
+      "lang": "es",
+      "relevant_files": [
+        "costos.md"
+      ],
+      "gold_answers": [
+        "dólares por cada mil consultas"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "6474364e1fe64a1f",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 13.879903,
+            "bm25_rank": 1.0,
+            "vector": 0.533588,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "dd1839aa8f82e9d0",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Qué medir"
+          ],
+          "score": 0.032258,
+          "scores": {
+            "bm25": 9.849837,
+            "bm25_rank": 2.0,
+            "vector": 0.45839,
+            "vector_rank": 2.0,
+            "rrf": 0.032258
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6d4b2794337f4ab3",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Juez LLM"
+          ],
+          "score": 0.030366,
+          "scores": {
+            "bm25": 4.769616,
+            "bm25_rank": 9.0,
+            "vector": 0.404169,
+            "vector_rank": 3.0,
+            "rrf": 0.030366
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "8d737b5d9e51a635",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval",
+            "Costo de indexado"
+          ],
+          "score": 0.029911,
+          "scores": {
+            "bm25": 6.177744,
+            "bm25_rank": 4.0,
+            "vector": 0.321771,
+            "vector_rank": 10.0,
+            "rrf": 0.029911
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "88c5a3ae24a311e1",
+          "file": "cache-de-prompt.md",
+          "headings": [
+            "Caché de prompt",
+            "En RAG"
+          ],
+          "score": 0.029762,
+          "scores": {
+            "bm25": 6.309133,
+            "bm25_rank": 3.0,
+            "vector": 0.311555,
+            "vector_rank": 12.0,
+            "rrf": 0.029762
+          }
+        }
+      ],
+      "answer": {
+        "text": "El costo de un sistema RAG se mide en dólares por cada mil consultas. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q28.json"
+    },
+    {
+      "id": "q29",
+      "question": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+      "lang": "es",
+      "relevant_files": [
+        "costos.md"
+      ],
+      "gold_answers": [
+        "la base de datos queda encendida"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "4fa42ea3d57b513b",
+          "file": "costos.md",
+          "headings": [
+            "Costo por consulta",
+            "Servicios gestionados"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 12.486584,
+            "bm25_rank": 1.0,
+            "vector": 0.452142,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "55da45f9f28de242",
+          "file": "contexto-completo.md",
+          "headings": [
+            "Contexto completo frente a RAG",
+            "Ventajas"
+          ],
+          "score": 0.030214,
+          "scores": {
+            "bm25": 5.235938,
+            "bm25_rank": 2.0,
+            "vector": 0.18485,
+            "vector_rank": 11.0,
+            "rrf": 0.030214
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a0a1bb4642f7ad01",
+          "file": "evaluacion-recuperacion.md",
+          "headings": [
+            "Métricas de recuperación",
+            "nDCG"
+          ],
+          "score": 0.030077,
+          "scores": {
+            "bm25": 2.920986,
+            "bm25_rank": 6.0,
+            "vector": 0.199002,
+            "vector_rank": 7.0,
+            "rrf": 0.030077
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "5277568c29f7f5d8",
+          "file": "rrf.md",
+          "headings": [
+            "Reciprocal Rank Fusion",
+            "Por qué es robusta"
+          ],
+          "score": 0.029572,
+          "scores": {
+            "bm25": 2.216358,
+            "bm25_rank": 13.0,
+            "vector": 0.232971,
+            "vector_rank": 3.0,
+            "rrf": 0.029572
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "381b7444c0ef53f8",
+          "file": "contextual-retrieval.md",
+          "headings": [
+            "Contextual retrieval"
+          ],
+          "score": 0.029462,
+          "scores": {
+            "bm25": 2.027312,
+            "bm25_rank": 15.0,
+            "vector": 0.334251,
+            "vector_rank": 2.0,
+            "rrf": 0.029462
+          }
+        }
+      ],
+      "answer": {
+        "text": "Un servicio gestionado de RAG no siempre cobra una tarifa propia, pero sí cobra los recursos que usa por debajo, como la base de datos que queda encendida aunque no haya consultas. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q29.json"
+    },
+    {
+      "id": "q30",
+      "question": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+      "lang": "es",
+      "relevant_files": [
+        "citas.md"
+      ],
+      "gold_answers": [
+        "decirlo y no citar nada"
+      ],
+      "hit_at_k": true,
+      "chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "60e998ada6404dbe",
+          "file": "citas.md",
+          "headings": [
+            "Respuestas con citas",
+            "Cuando no hay respuesta"
+          ],
+          "score": 0.032787,
+          "scores": {
+            "bm25": 14.878535,
+            "bm25_rank": 1.0,
+            "vector": 0.673789,
+            "vector_rank": 1.0,
+            "rrf": 0.032787
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_id": "9dc2376c51b241f2",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas"
+          ],
+          "score": 0.032002,
+          "scores": {
+            "bm25": 8.126471,
+            "bm25_rank": 2.0,
+            "vector": 0.428526,
+            "vector_rank": 3.0,
+            "rrf": 0.032002
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_id": "f4ea9b3ff37c4d09",
+          "file": "contexto-completo.md",
+          "headings": [
+            "Contexto completo frente a RAG"
+          ],
+          "score": 0.031514,
+          "scores": {
+            "bm25": 6.61858,
+            "bm25_rank": 5.0,
+            "vector": 0.479743,
+            "vector_rank": 2.0,
+            "rrf": 0.031514
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c61ce3c98359e4cb",
+          "file": "evaluacion-respuestas.md",
+          "headings": [
+            "Evaluación de respuestas",
+            "Faithfulness"
+          ],
+          "score": 0.03055,
+          "scores": {
+            "bm25": 7.325303,
+            "bm25_rank": 4.0,
+            "vector": 0.38739,
+            "vector_rank": 7.0,
+            "rrf": 0.03055
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_id": "dafa94c864671f25",
+          "file": "contexto-completo.md",
+          "headings": [
+            "Contexto completo frente a RAG",
+            "Un umbral práctico"
+          ],
+          "score": 0.030303,
+          "scores": {
+            "bm25": 5.281789,
+            "bm25_rank": 6.0,
+            "vector": 0.415225,
+            "vector_rank": 6.0,
+            "rrf": 0.030303
+          }
+        }
+      ],
+      "answer": {
+        "text": "Si el contexto no contiene la respuesta, el modelo debe decirlo y no citar nada. [1]",
+        "source": "synthetic",
+        "generator": "extractive baseline (no LLM)",
+        "citations": [
+          {
+            "marker": 1,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "supported": true,
+            "support_score": 1.0
+          }
+        ]
+      },
+      "trace": "traces/q30.json"
+    }
+  ]
+}

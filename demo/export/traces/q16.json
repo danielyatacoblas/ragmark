@@ -1,0 +1,386 @@
+{
+  "id": "q16",
+  "title": "¿Qué significa recall@5?",
+  "source": "synthetic",
+  "input": "¿Qué significa recall@5?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.381,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 7.068791,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 4.226691,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 3.26001,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "11971cd60c450a94",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "MRR"
+            ],
+            "score": 3.16585,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "6d4c87eede559dca",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Índices"
+            ],
+            "score": 2.651868,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 1.13117,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 1.063206,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "6f91071ed4bb82ee",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers"
+            ],
+            "score": 1.041809,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 1.021255,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.973253,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.381,
+      "duration_ms": 1.276,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.297324,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.287986,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.255631,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.201288,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "6d4c87eede559dca",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Índices"
+            ],
+            "score": 0.177793,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.161616,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.156112,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.151595,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.150701,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.14836,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.657,
+      "duration_ms": 0.085,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 7.068791,
+              "bm25_rank": 1.0,
+              "vector": 0.297324,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.032258,
+            "scores": {
+              "bm25": 4.226691,
+              "bm25_rank": 2.0,
+              "vector": 0.287986,
+              "vector_rank": 2.0,
+              "rrf": 0.032258
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.031498,
+            "scores": {
+              "bm25": 3.26001,
+              "bm25_rank": 3.0,
+              "vector": 0.201288,
+              "vector_rank": 4.0,
+              "rrf": 0.031498
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.031025,
+            "scores": {
+              "bm25": 1.13117,
+              "bm25_rank": 6.0,
+              "vector": 0.255631,
+              "vector_rank": 3.0,
+              "rrf": 0.031025
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "6d4c87eede559dca",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Índices"
+            ],
+            "score": 0.030769,
+            "scores": {
+              "bm25": 2.651868,
+              "bm25_rank": 5.0,
+              "vector": 0.177793,
+              "vector_rank": 5.0,
+              "rrf": 0.030769
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.742,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Se compara el recall@5 con y sin contexto sobre las mismas preguntas, y se reporta el costo total de indexado. [1] Recall@k es la fracción de documentos relevantes que aparecen entre los k primeros resultados. [2]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 306,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 5.71e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Se compara el recall@5 con y sin contexto sobre las mismas preguntas, y se reporta el costo total de indexado. [1] Recall@k es la fracción de documentos relevantes que aparecen entre los k primeros resultados. [2]",
+  "metrics": {
+    "latency_ms": 1.742,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 5.71e-05
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "id": "q19",
+  "title": "¿Qué mide faithfulness?",
+  "source": "synthetic",
+  "input": "¿Qué mide faithfulness?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.067,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 8.797249,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 2.896861,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 2.41273,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "8f8338332473cc39",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Relevancia y corrección"
+            ],
+            "score": 2.340749,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 2.172935,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "0d00f2c42803c7e6",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Verificación"
+            ],
+            "score": 2.091197,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 1.13117,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 1.063206,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "6f91071ed4bb82ee",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers"
+            ],
+            "score": 1.041809,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 1.021255,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.067,
+      "duration_ms": 0.797,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.537414,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.269478,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.246664,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.218956,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "81f868a879009afe",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "Duración"
+            ],
+            "score": 0.21786,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.198224,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.189528,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.187398,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "e79e3e0febcf6200",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda"
+            ],
+            "score": 0.186066,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.185697,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 0.8640000000000001,
+      "duration_ms": 0.078,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 8.797249,
+              "bm25_rank": 1.0,
+              "vector": 0.537414,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.031054,
+            "scores": {
+              "bm25": 1.13117,
+              "bm25_rank": 7.0,
+              "vector": 0.269478,
+              "vector_rank": 2.0,
+              "rrf": 0.031054
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 0.030835,
+            "scores": {
+              "bm25": 2.896861,
+              "bm25_rank": 2.0,
+              "vector": 0.187398,
+              "vector_rank": 8.0,
+              "rrf": 0.030835
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.029762,
+            "scores": {
+              "bm25": 0.955292,
+              "bm25_rank": 12.0,
+              "vector": 0.246664,
+              "vector_rank": 3.0,
+              "rrf": 0.029762
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "8f8338332473cc39",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Relevancia y corrección"
+            ],
+            "score": 0.02971,
+            "scores": {
+              "bm25": 2.340749,
+              "bm25_rank": 4.0,
+              "vector": 0.178883,
+              "vector_rank": 11.0,
+              "rrf": 0.02971
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 0.9420000000000001,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Faithfulness mide qué parte de las afirmaciones de la respuesta está respaldada por los fragmentos recuperados. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 341,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.81e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Faithfulness mide qué parte de las afirmaciones de la respuesta está respaldada por los fragmentos recuperados. [1]",
+  "metrics": {
+    "latency_ms": 0.942,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.81e-05
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "id": "q30",
+  "title": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+  "source": "synthetic",
+  "input": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.171,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 14.878535,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 8.126471,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 7.913879,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 7.325303,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 6.61858,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "dafa94c864671f25",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Un umbral práctico"
+            ],
+            "score": 5.281789,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "8f8338332473cc39",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Relevancia y corrección"
+            ],
+            "score": 5.275276,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 5.090934,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "La técnica"
+            ],
+            "score": 4.914459,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "c3a2c340121cec2e",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Tamaño"
+            ],
+            "score": 4.864031,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.171,
+      "duration_ms": 2.388,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.673789,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 0.479743,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.428526,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.421884,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.420284,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "dafa94c864671f25",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Un umbral práctico"
+            ],
+            "score": 0.415225,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.38739,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "875d35e5adeddee7",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas"
+            ],
+            "score": 0.384645,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "La técnica"
+            ],
+            "score": 0.384261,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "35dff3a3178137a3",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Desventajas"
+            ],
+            "score": 0.378298,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 2.5589999999999997,
+      "duration_ms": 0.085,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 14.878535,
+              "bm25_rank": 1.0,
+              "vector": 0.673789,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9dc2376c51b241f2",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas"
+            ],
+            "score": 0.032002,
+            "scores": {
+              "bm25": 8.126471,
+              "bm25_rank": 2.0,
+              "vector": 0.428526,
+              "vector_rank": 3.0,
+              "rrf": 0.032002
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 0.031514,
+            "scores": {
+              "bm25": 6.61858,
+              "bm25_rank": 5.0,
+              "vector": 0.479743,
+              "vector_rank": 2.0,
+              "rrf": 0.031514
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.03055,
+            "scores": {
+              "bm25": 7.325303,
+              "bm25_rank": 4.0,
+              "vector": 0.38739,
+              "vector_rank": 7.0,
+              "rrf": 0.03055
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "dafa94c864671f25",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Un umbral práctico"
+            ],
+            "score": 0.030303,
+            "scores": {
+              "bm25": 5.281789,
+              "bm25_rank": 6.0,
+              "vector": 0.415225,
+              "vector_rank": 6.0,
+              "rrf": 0.030303
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 2.6439999999999997,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Si el contexto no contiene la respuesta, el modelo debe decirlo y no citar nada. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 313,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.18e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Si el contexto no contiene la respuesta, el modelo debe decirlo y no citar nada. [1]",
+  "metrics": {
+    "latency_ms": 2.644,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.18e-05
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "project": "ragmark",
+  "version": "0.1.0",
+  "generated_at": "2026-12-04T05:54:59Z",
+  "repo_url": "https://github.com/danielyatacoblas/ragmark",
+  "repo_status": "not published yet",
+  "corpus": {
+    "name": "ragmark-demo-es",
+    "documents": 14,
+    "chunks": 58,
+    "license": "CC BY 4.0",
+    "license_file": "corpus/LICENSE.md"
+  },
+  "embedder": {
+    "spec": "fake:256",
+    "dim": 256,
+    "semantic": false,
+    "browser_reproducible": true
+  },
+  "chunker": {
+    "strategy": "heading",
+    "size": 1200,
+    "overlap": 100
+  },
+  "answers": {
+    "source": "mixed",
+    "by_source": {
+      "ollama:deepseek-r1:8b": 3,
+      "synthetic": 27
+    },
+    "note": "synthetic = extractive baseline (context sentences picked by word overlap, no LLM); ollama:<model> = generated locally by that model",
+    "claude_gemini": "pendiente de corrida real (requiere gasto)"
+  },
+  "files": {
+    "corpus": "corpus/",
+    "chunks": "index/chunks.json",
+    "bm25": "index/bm25.json",
+    "vectors": "index/vectors.json",
+    "queries": "queries.json",
+    "bench": "bench.json",
+    "search_js": "search.js"
+  },
+  "items": [
+    {
+      "id": "q01",
+      "title": "¿Qué valor suele tener el parámetro k1 en BM25?",
+      "kind": "trace",
+      "path": "traces/q01.json",
+      "source": "ollama:deepseek-r1:8b"
+    },
+    {
+      "id": "q02",
+      "title": "¿Para qué sirve el parámetro b de BM25?",
+      "kind": "trace",
+      "path": "traces/q02.json",
+      "source": "ollama:deepseek-r1:8b"
+    },
+    {
+      "id": "q03",
+      "title": "¿Por qué la búsqueda por palabras falla con sinónimos?",
+      "kind": "trace",
+      "path": "traces/q03.json",
+      "source": "ollama:deepseek-r1:8b"
+    },
+    {
+      "id": "q04",
+      "title": "¿Cómo se mide qué tan parecidos son dos vectores?",
+      "kind": "trace",
+      "path": "traces/q04.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q05",
+      "title": "¿Qué modelo de embeddings conviene para datos privados?",
+      "kind": "trace",
+      "path": "traces/q05.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q06",
+      "title": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+      "kind": "trace",
+      "path": "traces/q06.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q07",
+      "title": "¿Qué valor se usa normalmente para la constante k de RRF?",
+      "kind": "trace",
+      "path": "traces/q07.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q08",
+      "title": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+      "kind": "trace",
+      "path": "traces/q08.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q09",
+      "title": "¿Qué es el solapamiento entre fragmentos?",
+      "kind": "trace",
+      "path": "traces/q09.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q10",
+      "title": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+      "kind": "trace",
+      "path": "traces/q10.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q11",
+      "title": "¿Qué pasa si los fragmentos son demasiado grandes?",
+      "kind": "trace",
+      "path": "traces/q11.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q12",
+      "title": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+      "kind": "trace",
+      "path": "traces/q12.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q13",
+      "title": "¿Vale la pena un reranker en una base chica?",
+      "kind": "trace",
+      "path": "traces/q13.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q14",
+      "title": "¿Qué agrega contextual retrieval a cada fragmento?",
+      "kind": "trace",
+      "path": "traces/q14.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q15",
+      "title": "¿Cómo se abarata el indexado con contexto generado por un modelo?",
+      "kind": "trace",
+      "path": "traces/q15.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q16",
+      "title": "¿Qué significa recall@5?",
+      "kind": "trace",
+      "path": "traces/q16.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q17",
+      "title": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+      "kind": "trace",
+      "path": "traces/q17.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q18",
+      "title": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+      "kind": "trace",
+      "path": "traces/q18.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q19",
+      "title": "¿Qué mide faithfulness?",
+      "kind": "trace",
+      "path": "traces/q19.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q20",
+      "title": "¿Con qué estadístico se valida un juez LLM contra personas?",
+      "kind": "trace",
+      "path": "traces/q20.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q21",
+      "title": "¿Cuánto dura la caché de prompt?",
+      "kind": "trace",
+      "path": "traces/q21.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q22",
+      "title": "¿Dónde debe ir el bloque que se quiere cachear?",
+      "kind": "trace",
+      "path": "traces/q22.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q23",
+      "title": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+      "kind": "trace",
+      "path": "traces/q23.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q24",
+      "title": "¿Por qué conviene fijar la versión de sqlite-vec?",
+      "kind": "trace",
+      "path": "traces/q24.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q25",
+      "title": "¿ts_rank_cd de Postgres es BM25?",
+      "kind": "trace",
+      "path": "traces/q25.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q26",
+      "title": "¿Qué índice de pgvector da mejor recall?",
+      "kind": "trace",
+      "path": "traces/q26.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q27",
+      "title": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+      "kind": "trace",
+      "path": "traces/q27.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q28",
+      "title": "¿En qué unidad se compara el costo de un sistema RAG?",
+      "kind": "trace",
+      "path": "traces/q28.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q29",
+      "title": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+      "kind": "trace",
+      "path": "traces/q29.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "q30",
+      "title": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+      "kind": "trace",
+      "path": "traces/q30.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "queries",
+      "title": "Labeled questions with answers",
+      "kind": "queries",
+      "path": "queries.json",
+      "source": "mixed"
+    },
+    {
+      "id": "bench",
+      "title": "Retrieval benchmark",
+      "kind": "bench",
+      "path": "bench.json",
+      "source": "local:fake:256"
+    }
+  ]
+}

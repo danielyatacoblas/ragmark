@@ -1,0 +1,379 @@
+{
+  "id": "q28",
+  "title": "¿En qué unidad se compara el costo de un sistema RAG?",
+  "source": "synthetic",
+  "input": "¿En qué unidad se compara el costo de un sistema RAG?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.198,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 13.879903,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 9.849837,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "88c5a3ae24a311e1",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "En RAG"
+            ],
+            "score": 6.309133,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 6.177744,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 5.943661,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "ecd41f3116ff68b3",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Opciones"
+            ],
+            "score": 5.412927,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "875d35e5adeddee7",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas"
+            ],
+            "score": 5.200595,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 4.934568,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 4.769616,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "02bc19fdf19b0097",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers",
+              "Cuándo vale la pena"
+            ],
+            "score": 4.719115,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.198,
+      "duration_ms": 1.226,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 0.533588,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.45839,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.404169,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.370778,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.356554,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.353045,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 0.352019,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 0.326363,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "875d35e5adeddee7",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas"
+            ],
+            "score": 0.323043,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.321771,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.424,
+      "duration_ms": 0.167,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "6474364e1fe64a1f",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 13.879903,
+              "bm25_rank": 1.0,
+              "vector": 0.533588,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "dd1839aa8f82e9d0",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Qué medir"
+            ],
+            "score": 0.032258,
+            "scores": {
+              "bm25": 9.849837,
+              "bm25_rank": 2.0,
+              "vector": 0.45839,
+              "vector_rank": 2.0,
+              "rrf": 0.032258
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6d4b2794337f4ab3",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Juez LLM"
+            ],
+            "score": 0.030366,
+            "scores": {
+              "bm25": 4.769616,
+              "bm25_rank": 9.0,
+              "vector": 0.404169,
+              "vector_rank": 3.0,
+              "rrf": 0.030366
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.029911,
+            "scores": {
+              "bm25": 6.177744,
+              "bm25_rank": 4.0,
+              "vector": 0.321771,
+              "vector_rank": 10.0,
+              "rrf": 0.029911
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "88c5a3ae24a311e1",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "En RAG"
+            ],
+            "score": 0.029762,
+            "scores": {
+              "bm25": 6.309133,
+              "bm25_rank": 3.0,
+              "vector": 0.311555,
+              "vector_rank": 12.0,
+              "rrf": 0.029762
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.591,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "El costo de un sistema RAG se mide en dólares por cada mil consultas. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 304,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 3.94e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "El costo de un sistema RAG se mide en dólares por cada mil consultas. [1]",
+  "metrics": {
+    "latency_ms": 1.591,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 3.94e-05
+  }
+}

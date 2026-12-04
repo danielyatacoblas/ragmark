@@ -1,0 +1,382 @@
+{
+  "id": "q27",
+  "title": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+  "source": "synthetic",
+  "input": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.265,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 10.791403,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ac19637e8d3413f2",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Cuándo elegirlo"
+            ],
+            "score": 10.613031,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 7.633493,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "35dff3a3178137a3",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Desventajas"
+            ],
+            "score": 6.450889,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "dd32d1e75a3fcebe",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "Cuándo se aprovecha"
+            ],
+            "score": 6.009331,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 5.006007,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 4.997341,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Indexado"
+            ],
+            "score": 4.382874,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 3.969994,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "88ffc681cdeec2ff",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cuándo funciona mejor"
+            ],
+            "score": 3.919661,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.265,
+      "duration_ms": 2.764,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 0.467209,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.427367,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 0.36996,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "35dff3a3178137a3",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Desventajas"
+            ],
+            "score": 0.360602,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "88c5a3ae24a311e1",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt",
+              "En RAG"
+            ],
+            "score": 0.353161,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.340511,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "a2e2dc381f53cca1",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Un solo archivo"
+            ],
+            "score": 0.324362,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "dafa94c864671f25",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Un umbral práctico"
+            ],
+            "score": 0.313208,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.305675,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 0.288512,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 3.029,
+      "duration_ms": 0.116,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "f4ea9b3ff37c4d09",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 10.791403,
+              "bm25_rank": 1.0,
+              "vector": 0.467209,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.032002,
+            "scores": {
+              "bm25": 7.633493,
+              "bm25_rank": 3.0,
+              "vector": 0.427367,
+              "vector_rank": 2.0,
+              "rrf": 0.032002
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "35dff3a3178137a3",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Desventajas"
+            ],
+            "score": 0.03125,
+            "scores": {
+              "bm25": 6.450889,
+              "bm25_rank": 4.0,
+              "vector": 0.360602,
+              "vector_rank": 4.0,
+              "rrf": 0.03125
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 0.031025,
+            "scores": {
+              "bm25": 5.006007,
+              "bm25_rank": 6.0,
+              "vector": 0.36996,
+              "vector_rank": 3.0,
+              "rrf": 0.031025
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.030077,
+            "scores": {
+              "bm25": 4.997341,
+              "bm25_rank": 7.0,
+              "vector": 0.340511,
+              "vector_rank": 6.0,
+              "rrf": 0.030077
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 3.145,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Si todo el corpus cabe en la ventana de contexto del modelo, se puede saltar la recuperación y enviar todos los documentos en el prompt. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 323,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.98e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Si todo el corpus cabe en la ventana de contexto del modelo, se puede saltar la recuperación y enviar todos los documentos en el prompt. [1]",
+  "metrics": {
+    "latency_ms": 3.145,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.98e-05
+  }
+}
