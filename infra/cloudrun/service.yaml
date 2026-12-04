@@ -1,0 +1,31 @@
+# Cloud Run template for a read-only public demo. NOT APPLIED: deploying needs Daniel's OK
+# and a GCP project. Field values are a starting point (unverified 2026-12-04).
+#   gcloud run services replace infra/cloudrun/service.yaml --region us-central1
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: ragmark-demo
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"   # scale to zero: no idle cost
+        autoscaling.knative.dev/maxScale: "1"   # hard cap on concurrent instances
+    spec:
+      containerConcurrency: 20
+      timeoutSeconds: 30
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT/ragmark/ragmark:0.1.0
+          ports:
+            - containerPort: 8000
+          env:
+            - name: RAGMARK_DB
+              value: /app/demo.db             # index baked into the image, read-only
+            - name: RAGMARK_EMBEDDER
+              value: fake
+            - name: RAGMARK_ALLOW_SPEND
+              value: "0"                      # no paid provider can run
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi

@@ -1,0 +1,51 @@
+# Local stack. Run from the repo root:
+#   docker compose -f infra/docker-compose.yml up                    # API + Postgres/pgvector, mock LLM
+#   docker compose -f infra/docker-compose.yml --profile ollama up   # + Ollama (local LLM, $0)
+# Then: docker compose -f infra/docker-compose.yml exec ollama ollama pull deepseek-r1:8b
+# Needs POSTGRES_PASSWORD in the environment or in a local .env (never commit it).
+# Image tags are unverified (2026-12-04); pin digests before relying on them.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ragmark
+      POSTGRES_DB: ragmark
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ragmark -d ragmark"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      RAGMARK_PG_DSN: postgresql://ragmark:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/ragmark
+      RAGMARK_EMBEDDER: ${RAGMARK_EMBEDDER:-fake}
+      RAGMARK_LLM: ${RAGMARK_LLM:-mock}          # e.g. ollama:deepseek-r1:8b with the ollama profile
+      OLLAMA_HOST: http://ollama:11434
+      RAGMARK_INGEST_ROOT: /data/docs
+      RAGMARK_ALLOW_SPEND: "0"
+    volumes:
+      - ../corpora/ragmark-demo-es/docs:/data/docs:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  pgdata:
+  ollama:
