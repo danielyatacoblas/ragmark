@@ -1,0 +1,382 @@
+{
+  "id": "q09",
+  "title": "¿Qué es el solapamiento entre fragmentos?",
+  "source": "synthetic",
+  "input": "¿Qué es el solapamiento entre fragmentos?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 1.327,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "f843d03d0feeb84d",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Ventana fija"
+            ],
+            "score": 8.561299,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 4.80132,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "1c953c773ccd6936",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Formato"
+            ],
+            "score": 4.140792,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 4.127936,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 4.080311,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 3.663643,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 3.298628,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Indexado"
+            ],
+            "score": 3.171773,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "c3a2c340121cec2e",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Tamaño"
+            ],
+            "score": 3.109694,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 2.834228,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 1.327,
+      "duration_ms": 3.282,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.504311,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "6f91071ed4bb82ee",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers"
+            ],
+            "score": 0.423187,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.406511,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 0.369553,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "f843d03d0feeb84d",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Ventana fija"
+            ],
+            "score": 0.342374,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.337321,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "875d35e5adeddee7",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas"
+            ],
+            "score": 0.309048,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 0.301425,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "15f9dbc65facb3d2",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Indexado"
+            ],
+            "score": 0.301081,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.287421,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 4.609,
+      "duration_ms": 0.106,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "f843d03d0feeb84d",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Ventana fija"
+            ],
+            "score": 0.031778,
+            "scores": {
+              "bm25": 8.561299,
+              "bm25_rank": 1.0,
+              "vector": 0.342374,
+              "vector_rank": 5.0,
+              "rrf": 0.031778
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 0.031754,
+            "scores": {
+              "bm25": 4.80132,
+              "bm25_rank": 2.0,
+              "vector": 0.369553,
+              "vector_rank": 4.0,
+              "rrf": 0.031754
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.030536,
+            "scores": {
+              "bm25": 4.080311,
+              "bm25_rank": 5.0,
+              "vector": 0.337321,
+              "vector_rank": 6.0,
+              "rrf": 0.030536
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6f91071ed4bb82ee",
+            "file": "reranking.md",
+            "headings": [
+              "Rerankers"
+            ],
+            "score": 0.030214,
+            "scores": {
+              "bm25": 2.828234,
+              "bm25_rank": 11.0,
+              "vector": 0.423187,
+              "vector_rank": 2.0,
+              "rrf": 0.030214
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "55da45f9f28de242",
+            "file": "contexto-completo.md",
+            "headings": [
+              "Contexto completo frente a RAG",
+              "Ventajas"
+            ],
+            "score": 0.029631,
+            "scores": {
+              "bm25": 3.298628,
+              "bm25_rank": 7.0,
+              "vector": 0.301425,
+              "vector_rank": 8.0,
+              "rrf": 0.029631
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 4.715,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "La estrategia más simple corta cada cierto número de caracteres o tokens, con un solapamiento entre fragmentos vecinos para no partir una idea en dos. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 325,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 5.15e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "La estrategia más simple corta cada cierto número de caracteres o tokens, con un solapamiento entre fragmentos vecinos para no partir una idea en dos. [1]",
+  "metrics": {
+    "latency_ms": 4.715,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 5.15e-05
+  }
+}

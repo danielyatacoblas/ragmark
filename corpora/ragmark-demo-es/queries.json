@@ -1,0 +1,334 @@
+[
+  {
+    "id": "q01",
+    "question": "¿Qué valor suele tener el parámetro k1 en BM25?",
+    "relevant_doc_ids": [
+      "bm25.md"
+    ],
+    "answers": [
+      "1,2"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q02",
+    "question": "¿Para qué sirve el parámetro b de BM25?",
+    "relevant_doc_ids": [
+      "bm25.md"
+    ],
+    "answers": [
+      "corrige la puntuación según la longitud del documento"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q03",
+    "question": "¿Por qué la búsqueda por palabras falla con sinónimos?",
+    "relevant_doc_ids": [
+      "bm25.md",
+      "embeddings.md"
+    ],
+    "answers": [
+      "porque la consulta no comparte palabras con el texto"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q04",
+    "question": "¿Cómo se mide qué tan parecidos son dos vectores?",
+    "relevant_doc_ids": [
+      "embeddings.md"
+    ],
+    "answers": [
+      "con la similitud coseno"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q05",
+    "question": "¿Qué modelo de embeddings conviene para datos privados?",
+    "relevant_doc_ids": [
+      "embeddings.md"
+    ],
+    "answers": [
+      "un modelo multilingüe local como bge-m3"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q06",
+    "question": "¿Cuál es la fórmula de Reciprocal Rank Fusion?",
+    "relevant_doc_ids": [
+      "rrf.md"
+    ],
+    "answers": [
+      "1 / (k + posición)"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q07",
+    "question": "¿Qué valor se usa normalmente para la constante k de RRF?",
+    "relevant_doc_ids": [
+      "rrf.md"
+    ],
+    "answers": [
+      "60"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q08",
+    "question": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+    "relevant_doc_ids": [
+      "rrf.md"
+    ],
+    "answers": [
+      "porque RRF solo usa posiciones"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q09",
+    "question": "¿Qué es el solapamiento entre fragmentos?",
+    "relevant_doc_ids": [
+      "chunking.md"
+    ],
+    "answers": [
+      "texto compartido entre fragmentos vecinos para no partir una idea"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q10",
+    "question": "¿Qué estrategia de partición respeta párrafos y oraciones?",
+    "relevant_doc_ids": [
+      "chunking.md"
+    ],
+    "answers": [
+      "la partición recursiva"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q11",
+    "question": "¿Qué pasa si los fragmentos son demasiado grandes?",
+    "relevant_doc_ids": [
+      "chunking.md"
+    ],
+    "answers": [
+      "diluyen la información relevante y gastan más tokens"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q12",
+    "question": "¿En qué se diferencia un cross-encoder de un bi-encoder?",
+    "relevant_doc_ids": [
+      "reranking.md"
+    ],
+    "answers": [
+      "el cross-encoder procesa consulta y documento juntos"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q13",
+    "question": "¿Vale la pena un reranker en una base chica?",
+    "relevant_doc_ids": [
+      "reranking.md"
+    ],
+    "answers": [
+      "la mejora suele ser pequeña frente a su costo"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q14",
+    "question": "¿Qué agrega contextual retrieval a cada fragmento?",
+    "relevant_doc_ids": [
+      "contextual-retrieval.md"
+    ],
+    "answers": [
+      "una o dos oraciones que lo sitúan en el documento"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q15",
+    "question": "¿Cómo se abarata el indexado con contexto generado por un modelo?",
+    "relevant_doc_ids": [
+      "contextual-retrieval.md",
+      "cache-de-prompt.md"
+    ],
+    "answers": [
+      "con caché de prompt"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q16",
+    "question": "¿Qué significa recall@5?",
+    "relevant_doc_ids": [
+      "evaluacion-recuperacion.md"
+    ],
+    "answers": [
+      "la fracción de documentos relevantes entre los 5 primeros resultados"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q17",
+    "question": "Si el primer resultado relevante está en la posición 2, ¿cuánto aporta al MRR?",
+    "relevant_doc_ids": [
+      "evaluacion-recuperacion.md"
+    ],
+    "answers": [
+      "0,5"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q18",
+    "question": "¿Cómo sé si la diferencia entre dos configuraciones es real y no ruido?",
+    "relevant_doc_ids": [
+      "evaluacion-recuperacion.md"
+    ],
+    "answers": [
+      "con un intervalo de confianza por bootstrap"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q19",
+    "question": "¿Qué mide faithfulness?",
+    "relevant_doc_ids": [
+      "evaluacion-respuestas.md"
+    ],
+    "answers": [
+      "qué parte de las afirmaciones está respaldada por los fragmentos"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q20",
+    "question": "¿Con qué estadístico se valida un juez LLM contra personas?",
+    "relevant_doc_ids": [
+      "evaluacion-respuestas.md"
+    ],
+    "answers": [
+      "el kappa de Cohen"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q21",
+    "question": "¿Cuánto dura la caché de prompt?",
+    "relevant_doc_ids": [
+      "cache-de-prompt.md"
+    ],
+    "answers": [
+      "unos minutos desde el último uso"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q22",
+    "question": "¿Dónde debe ir el bloque que se quiere cachear?",
+    "relevant_doc_ids": [
+      "cache-de-prompt.md"
+    ],
+    "answers": [
+      "al principio del prompt"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q23",
+    "question": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+    "relevant_doc_ids": [
+      "sqlite-fts5.md"
+    ],
+    "answers": [
+      "FTS5"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q24",
+    "question": "¿Por qué conviene fijar la versión de sqlite-vec?",
+    "relevant_doc_ids": [
+      "sqlite-fts5.md"
+    ],
+    "answers": [
+      "porque es anterior a la versión 1"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q25",
+    "question": "¿ts_rank_cd de Postgres es BM25?",
+    "relevant_doc_ids": [
+      "pgvector.md"
+    ],
+    "answers": [
+      "no"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q26",
+    "question": "¿Qué índice de pgvector da mejor recall?",
+    "relevant_doc_ids": [
+      "pgvector.md"
+    ],
+    "answers": [
+      "HNSW"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q27",
+    "question": "¿Cuándo conviene mandar todo el corpus en el prompt en vez de buscar?",
+    "relevant_doc_ids": [
+      "contexto-completo.md"
+    ],
+    "answers": [
+      "cuando el corpus cabe, hasta unos 90 000 tokens"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q28",
+    "question": "¿En qué unidad se compara el costo de un sistema RAG?",
+    "relevant_doc_ids": [
+      "costos.md"
+    ],
+    "answers": [
+      "dólares por cada mil consultas"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q29",
+    "question": "¿Por qué un servicio gestionado puede costar aunque nadie consulte?",
+    "relevant_doc_ids": [
+      "costos.md"
+    ],
+    "answers": [
+      "la base de datos queda encendida"
+    ],
+    "lang": "es"
+  },
+  {
+    "id": "q30",
+    "question": "¿Qué debe hacer el modelo si el contexto no tiene la respuesta?",
+    "relevant_doc_ids": [
+      "citas.md"
+    ],
+    "answers": [
+      "decirlo y no citar nada"
+    ],
+    "lang": "es"
+  }
+]

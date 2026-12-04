@@ -1,0 +1,376 @@
+{
+  "id": "q25",
+  "title": "¿ts_rank_cd de Postgres es BM25?",
+  "source": "synthetic",
+  "input": "¿ts_rank_cd de Postgres es BM25?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.197,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 9.980573,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 5.338343,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "d709d0872875a2f6",
+            "file": "bm25.md",
+            "headings": [
+              "BM25"
+            ],
+            "score": 4.558299,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 3.603205,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ac19637e8d3413f2",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Cuándo elegirlo"
+            ],
+            "score": 3.403882,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 3.369148,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "88ffc681cdeec2ff",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cuándo funciona mejor"
+            ],
+            "score": 2.360915,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "La técnica"
+            ],
+            "score": 2.076901,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "30bf17d3cbb591e4",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "La fórmula"
+            ],
+            "score": 1.95404,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 1.502382,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.197,
+      "duration_ms": 1.027,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.554488,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 0.460116,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "d709d0872875a2f6",
+            "file": "bm25.md",
+            "headings": [
+              "BM25"
+            ],
+            "score": 0.453963,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 0.315119,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 0.252877,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "3acca6884c0ae97d",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Intervalos de confianza"
+            ],
+            "score": 0.250481,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.250159,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.209501,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "d06a1d422114dddd",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion"
+            ],
+            "score": 0.205345,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.197257,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.224,
+      "duration_ms": 0.148,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.032522,
+            "scores": {
+              "bm25": 5.338343,
+              "bm25_rank": 2.0,
+              "vector": 0.554488,
+              "vector_rank": 1.0,
+              "rrf": 0.032522
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 0.032522,
+            "scores": {
+              "bm25": 9.980573,
+              "bm25_rank": 1.0,
+              "vector": 0.460116,
+              "vector_rank": 2.0,
+              "rrf": 0.032522
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "d709d0872875a2f6",
+            "file": "bm25.md",
+            "headings": [
+              "BM25"
+            ],
+            "score": 0.031746,
+            "scores": {
+              "bm25": 4.558299,
+              "bm25_rank": 3.0,
+              "vector": 0.453963,
+              "vector_rank": 3.0,
+              "rrf": 0.031746
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 0.03125,
+            "scores": {
+              "bm25": 3.603205,
+              "bm25_rank": 4.0,
+              "vector": 0.315119,
+              "vector_rank": 4.0,
+              "rrf": 0.03125
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "7a976af33f587475",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking"
+            ],
+            "score": 0.02967,
+            "scores": {
+              "bm25": 1.502382,
+              "bm25_rank": 10.0,
+              "vector": 0.252877,
+              "vector_rank": 5.0,
+              "rrf": 0.02967
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.3719999999999999,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Postgres tiene búsqueda de texto con tsvector y la función ts_rank_cd. [2]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 288,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 3.78e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "Postgres tiene búsqueda de texto con tsvector y la función ts_rank_cd. [2]",
+  "metrics": {
+    "latency_ms": 1.372,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 3.78e-05
+  }
+}

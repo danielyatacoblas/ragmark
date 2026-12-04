@@ -1,0 +1,383 @@
+{
+  "id": "q08",
+  "title": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+  "source": "synthetic",
+  "input": "¿Por qué no hace falta calibrar los puntajes al fusionar listas de resultados?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.383,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 17.91846,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "deb4e9bfd6804e82",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación"
+            ],
+            "score": 7.358958,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "d06a1d422114dddd",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion"
+            ],
+            "score": 7.258181,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 6.791642,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 6.177691,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "cfb1e30cb9203431",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Por encabezados"
+            ],
+            "score": 5.340945,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 5.130745,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "1c953c773ccd6936",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Formato"
+            ],
+            "score": 4.520517,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "1e75478ca0fe2e59",
+            "file": "chunking.md",
+            "headings": [
+              "Estrategias de chunking",
+              "Recursiva"
+            ],
+            "score": 4.156305,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 4.069318,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.383,
+      "duration_ms": 1.224,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.529282,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.495455,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "88ffc681cdeec2ff",
+            "file": "bm25.md",
+            "headings": [
+              "BM25",
+              "Cuándo funciona mejor"
+            ],
+            "score": 0.349815,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.340557,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "60e998ada6404dbe",
+            "file": "citas.md",
+            "headings": [
+              "Respuestas con citas",
+              "Cuando no hay respuesta"
+            ],
+            "score": 0.329453,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "d709d0872875a2f6",
+            "file": "bm25.md",
+            "headings": [
+              "BM25"
+            ],
+            "score": 0.297886,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "868ae508728479a4",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Qué entra en la cuenta"
+            ],
+            "score": 0.287151,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.284753,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 0.283244,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "be7755ff649dfb87",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Similitud coseno"
+            ],
+            "score": 0.274348,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.607,
+      "duration_ms": 0.087,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 17.91846,
+              "bm25_rank": 1.0,
+              "vector": 0.529282,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "4fa42ea3d57b513b",
+            "file": "costos.md",
+            "headings": [
+              "Costo por consulta",
+              "Servicios gestionados"
+            ],
+            "score": 0.031054,
+            "scores": {
+              "bm25": 5.130745,
+              "bm25_rank": 7.0,
+              "vector": 0.495455,
+              "vector_rank": 2.0,
+              "rrf": 0.031054
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6ca0bd0b32c91a36",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación",
+              "Recall@k"
+            ],
+            "score": 0.03101,
+            "scores": {
+              "bm25": 6.177691,
+              "bm25_rank": 5.0,
+              "vector": 0.340557,
+              "vector_rank": 4.0,
+              "rrf": 0.03101
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "d06a1d422114dddd",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion"
+            ],
+            "score": 0.028694,
+            "scores": {
+              "bm25": 7.258181,
+              "bm25_rank": 3.0,
+              "vector": 0.215717,
+              "vector_rank": 18.0,
+              "rrf": 0.028694
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "c61ce3c98359e4cb",
+            "file": "evaluacion-respuestas.md",
+            "headings": [
+              "Evaluación de respuestas",
+              "Faithfulness"
+            ],
+            "score": 0.028595,
+            "scores": {
+              "bm25": 3.607527,
+              "bm25_rank": 12.0,
+              "vector": 0.284753,
+              "vector_rank": 8.0,
+              "rrf": 0.028595
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.694,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "No hace falta calibrar la escala de BM25 contra la escala del coseno, que son muy distintas. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 324,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.44e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "No hace falta calibrar la escala de BM25 contra la escala del coseno, que son muy distintas. [1]",
+  "metrics": {
+    "latency_ms": 1.694,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.44e-05
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "id": "q23",
+  "title": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+  "source": "synthetic",
+  "input": "¿Qué extensión de SQLite hace búsqueda de texto completo?",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "bm25(k1=1.2,b=0.75)",
+      "started_ms": 0.0,
+      "duration_ms": 0.156,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "bm25 top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 12.38041,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 8.621173,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "e79e3e0febcf6200",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda"
+            ],
+            "score": 6.725292,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 5.747745,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 5.293049,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 5.194793,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "a2e2dc381f53cca1",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Un solo archivo"
+            ],
+            "score": 4.582001,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "5277568c29f7f5d8",
+            "file": "rrf.md",
+            "headings": [
+              "Reciprocal Rank Fusion",
+              "Por qué es robusta"
+            ],
+            "score": 4.270122,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "57e0b76c4f744d1a",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "La técnica"
+            ],
+            "score": 4.255254,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "0092af50be333cf1",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector"
+            ],
+            "score": 4.128079,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "fake:256",
+      "started_ms": 0.156,
+      "duration_ms": 1.068,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "vector top-20",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 0.54795,
+            "scores": {}
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 0.393174,
+            "scores": {}
+          },
+          {
+            "rank": 3,
+            "chunk_id": "e79e3e0febcf6200",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda"
+            ],
+            "score": 0.368736,
+            "scores": {}
+          },
+          {
+            "rank": 4,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 0.349994,
+            "scores": {}
+          },
+          {
+            "rank": 5,
+            "chunk_id": "42e859e0ef20a6b3",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial",
+              "Ventajas y límites"
+            ],
+            "score": 0.316769,
+            "scores": {}
+          },
+          {
+            "rank": 6,
+            "chunk_id": "90411aad6ddbe4e7",
+            "file": "embeddings.md",
+            "headings": [
+              "Embeddings y búsqueda vectorial"
+            ],
+            "score": 0.3167,
+            "scores": {}
+          },
+          {
+            "rank": 7,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.31609,
+            "scores": {}
+          },
+          {
+            "rank": 8,
+            "chunk_id": "381b7444c0ef53f8",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval"
+            ],
+            "score": 0.296872,
+            "scores": {}
+          },
+          {
+            "rank": 9,
+            "chunk_id": "deb4e9bfd6804e82",
+            "file": "evaluacion-recuperacion.md",
+            "headings": [
+              "Métricas de recuperación"
+            ],
+            "score": 0.293847,
+            "scores": {}
+          },
+          {
+            "rank": 10,
+            "chunk_id": "c5271a781b08efc8",
+            "file": "cache-de-prompt.md",
+            "headings": [
+              "Caché de prompt"
+            ],
+            "score": 0.287566,
+            "scores": {}
+          }
+        ]
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": "local",
+      "model": "rrf(k=60)",
+      "started_ms": 1.224,
+      "duration_ms": 0.088,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "hybrid top-5",
+      "data": {
+        "hits": [
+          {
+            "rank": 1,
+            "chunk_id": "fc0e9a7ab29db55c",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "FTS5"
+            ],
+            "score": 0.032787,
+            "scores": {
+              "bm25": 12.38041,
+              "bm25_rank": 1.0,
+              "vector": 0.54795,
+              "vector_rank": 1.0,
+              "rrf": 0.032787
+            }
+          },
+          {
+            "rank": 2,
+            "chunk_id": "8a429325a5eecc83",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda",
+              "Vectores con sqlite-vec"
+            ],
+            "score": 0.031754,
+            "scores": {
+              "bm25": 8.621173,
+              "bm25_rank": 2.0,
+              "vector": 0.349994,
+              "vector_rank": 4.0,
+              "rrf": 0.031754
+            }
+          },
+          {
+            "rank": 3,
+            "chunk_id": "e79e3e0febcf6200",
+            "file": "sqlite-fts5.md",
+            "headings": [
+              "SQLite como motor de búsqueda"
+            ],
+            "score": 0.031746,
+            "scores": {
+              "bm25": 6.725292,
+              "bm25_rank": 3.0,
+              "vector": 0.368736,
+              "vector_rank": 3.0,
+              "rrf": 0.031746
+            }
+          },
+          {
+            "rank": 4,
+            "chunk_id": "9c1558df116154fa",
+            "file": "pgvector.md",
+            "headings": [
+              "Postgres con pgvector",
+              "Búsqueda léxica en Postgres"
+            ],
+            "score": 0.031514,
+            "scores": {
+              "bm25": 5.293049,
+              "bm25_rank": 5.0,
+              "vector": 0.393174,
+              "vector_rank": 2.0,
+              "rrf": 0.031514
+            }
+          },
+          {
+            "rank": 5,
+            "chunk_id": "8d737b5d9e51a635",
+            "file": "contextual-retrieval.md",
+            "headings": [
+              "Contextual retrieval",
+              "Costo de indexado"
+            ],
+            "score": 0.03055,
+            "scores": {
+              "bm25": 5.747745,
+              "bm25_rank": 4.0,
+              "vector": 0.31609,
+              "vector_rank": 7.0,
+              "rrf": 0.03055
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "provider": "local",
+      "model": "extractive-baseline",
+      "started_ms": 1.312,
+      "duration_ms": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "FTS5 es la extensión de búsqueda de texto completo de SQLite. [1]",
+      "data": {
+        "source": "synthetic",
+        "prompt_tokens_estimated": 353,
+        "equivalent_cost_usd_if_claude_haiku_5_5": 4.33e-05,
+        "equivalent_price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "equivalent_note": "estimate: same prompt and answer length at list price"
+      }
+    }
+  ],
+  "output": "FTS5 es la extensión de búsqueda de texto completo de SQLite. [1]",
+  "metrics": {
+    "latency_ms": 1.312,
+    "ttft_ms": null,
+    "tokens_total": 0,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost_usd_if_claude_haiku_5_5": 4.33e-05
+  }
+}
