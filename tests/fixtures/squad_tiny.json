@@ -1,0 +1,41 @@
+{
+  "version": "v2.0",
+  "data": [
+    {
+      "title": "Lima",
+      "paragraphs": [
+        {
+          "context": "Lima es la capital del Perú. Fue fundada en 1535.",
+          "qas": [
+            {"id": "q1", "question": "¿Cuál es la capital del Perú?", "is_impossible": false,
+             "answers": [{"text": "Lima", "answer_start": 0}, {"text": "Lima", "answer_start": 0}]},
+            {"id": "q2", "question": "¿Quién gobierna Marte?", "is_impossible": true,
+             "answers": [], "plausible_answers": [{"text": "Lima", "answer_start": 0}]}
+          ]
+        },
+        {
+          "context": "El río Rímac cruza la ciudad.",
+          "qas": [
+            {"id": "q3", "question": "¿Qué río cruza Lima?",
+             "answers": [{"text": "Rímac", "answer_start": 6}, {"text": "el río Rímac", "answer_start": 3}]}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cusco",
+      "paragraphs": [
+        {"context": "Cusco fue la capital del imperio inca.",
+         "qas": [{"id": "q4", "question": "¿Qué ciudad fue capital inca?",
+                  "answers": [{"text": "Cusco", "answer_start": 0}]}]}
+      ]
+    },
+    {
+      "title": "Lima",
+      "paragraphs": [
+        {"context": "El río Rímac cruza la ciudad.", "qas": []},
+        {"context": "Su clima es árido y templado.", "qas": []}
+      ]
+    }
+  ]
+}
