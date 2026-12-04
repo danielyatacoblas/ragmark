@@ -245,14 +245,14 @@ The public demo needs no server: the platform serves `demo/export/` and `search.
 |---|---|
 | `ruff format --check`, `ruff check` | Clean (2026-12-04) |
 | `pyright` strict | 0 errors (2026-12-04) |
-| `pytest` | 170 passed, 13 skipped (Postgres, need a database), 1 opt-in (bge-m3) |
+| `pytest` | 170 passed locally, 13 skipped there (Postgres, need a database), 1 opt-in (bge-m3) |
 | Browser parity | `search.js` matches Python on 30 / 30 queries |
-| CI | Format, lint, pyright and tests on Ubuntu and Windows; a Postgres + pgvector job |
+| CI | Format, lint, pyright and tests on Ubuntu and Windows; the Postgres + pgvector job passes 17 / 17 |
 
 - **Unit:** parsers per format, chunkers (size limits, overlap, code fences), BM25 and RRF computed by hand, metrics with hand-computed values, cost table, citation verifier.
 - **Providers:** every adapter tested with `httpx.MockTransport`, including the request shape and the spend guard; no test touches the network.
 - **Integration:** ingest → hybrid retrieval → generation → citations → API, with the real modules and a mock LLM.
-- **Backends:** SQLite tested live; Postgres + pgvector **tested with mocks** so far (the database tests run in the CI job).
+- **Backends:** SQLite tested live; Postgres + pgvector tested in CI against a real `pgvector/pgvector:pg17` service (17 tests).
 
 ### Results
 
@@ -332,7 +332,7 @@ answer (ollama:deepseek-r1:8b):
 | Backend | Status |
 |---|---|
 | SQLite + FTS5 + sqlite-vec 0.1.9 | Tested live (default) |
-| Postgres + pgvector | Tested with mocks; database tests run in CI |
+| Postgres + pgvector | Tested in CI against `pgvector/pgvector:pg17` (17 tests); not run on a local machine yet |
 
 ## 11. Roadmap
 
@@ -340,7 +340,7 @@ answer (ollama:deepseek-r1:8b):
 - [ ] Run C0, C4 and C5 locally and publish them
 - [ ] Download MIRACL-es, SQAC and SQuAD 2.0; publish the Spanish and English tables
 - [ ] Validate the LLM judge against 50 hand-labeled items (Cohen's kappa)
-- [ ] Run the Postgres + pgvector backend against a real database outside CI
+- [ ] Run the Postgres + pgvector backend on a local machine and in the benchmark
 
 **v0.3**
 - [ ] Approved-spend run against Vertex AI RAG Engine (V1, V2), Claude and Gemini
@@ -450,6 +450,30 @@ gitGraph
    commit id: "Changelog 0.1.0"
    checkout develop
    merge chore/release-0.1.0
+   checkout staging
+   merge develop
+   checkout main
+   merge staging
+   branch hotfix/ci-triggers
+   commit id: "CI on develop and staging"
+   checkout main
+   merge hotfix/ci-triggers
+   checkout staging
+   merge hotfix/ci-triggers
+   checkout develop
+   merge hotfix/ci-triggers
+   checkout hotfix/ci-triggers
+   commit id: "Pin setup-uv v10.4.2"
+   checkout main
+   merge hotfix/ci-triggers
+   checkout staging
+   merge hotfix/ci-triggers
+   checkout develop
+   merge hotfix/ci-triggers
+   branch docs/backend-status
+   commit id: "pgvector status, final graph"
+   checkout develop
+   merge docs/backend-status
    checkout staging
    merge develop
    checkout main
