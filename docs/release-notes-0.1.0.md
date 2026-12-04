@@ -22,4 +22,4 @@ First public release. Everything runs locally at $0; paid providers are implemen
 
 ## Known limitations
 
-Postgres + pgvector tested with mocks outside CI; the demo corpus saturates every method; the browser demo embedder is not semantic; no OCR for scanned PDFs.
+Postgres + pgvector verified in CI (17 tests) but not yet on a local machine; the demo corpus saturates every method; the browser demo embedder is not semantic; no OCR for scanned PDFs.
