@@ -1,50 +1,83 @@
-# Local stack. Run from the repo root:
-#   docker compose -f infra/docker-compose.yml up                    # API + Postgres/pgvector, mock LLM
-#   docker compose -f infra/docker-compose.yml --profile ollama up   # + Ollama (local LLM, $0)
-# Then: docker compose -f infra/docker-compose.yml exec ollama ollama pull deepseek-r1:8b
-# Needs POSTGRES_PASSWORD in the environment or in a local .env (never commit it).
-# Image tags are unverified (2026-12-04); pin digests before relying on them.
+# Local demo, $0. From the repo root:
+#   docker compose -f infra/docker-compose.yml up --build
+# Then open http://127.0.0.1:8880/web/ (browser search) and http://127.0.0.1:8800/docs (API).
+# Ports: RAGMARK_API_PORT (8800) and RAGMARK_WEB_PORT (8880).
+# Stop with Ctrl+C, then: docker compose -f infra/docker-compose.yml down   (add -v to drop data)
+#
+# LLM: by default the API uses Ollama on the host (http://host.docker.internal:11434) with
+# deepseek-r1:8b (`ollama pull deepseek-r1:8b` once). To run Ollama in a container instead:
+#   OLLAMA_HOST=http://ollama:11434 docker compose -f infra/docker-compose.yml --profile ollama up --build
+#   docker compose -f infra/docker-compose.yml exec ollama ollama pull deepseek-r1:8b
+#
+# The database is only reachable inside the compose network; the default password is for
+# this local demo only. Set POSTGRES_PASSWORD to override it. Paid APIs stay off.
+name: ragmark-demo
+
+x-ragmark-env: &ragmark-env
+  RAGMARK_PG_DSN: postgresql://ragmark:${POSTGRES_PASSWORD:-ragmark-local-demo}@db:5432/ragmark
+  RAGMARK_EMBEDDER: fake
+  RAGMARK_ALLOW_SPEND: "0"
+
 services:
   db:
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: ragmark
       POSTGRES_DB: ragmark
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ragmark-local-demo}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ragmark -d ragmark"]
-      interval: 5s
+      interval: 3s
       timeout: 5s
-      retries: 10
+      retries: 20
+
+  seed:
+    # One-shot: index the demo corpus into Postgres + pgvector, then exit.
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    image: ragmark:local
+    command: ["ragmark", "ingest", "/data/docs"]
+    environment: *ragmark-env
+    volumes:
+      - ../corpora/ragmark-demo-es/docs:/data/docs:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: ragmark:local
+    environment:
+      <<: *ragmark-env
+      RAGMARK_LLM: ${RAGMARK_LLM:-ollama:deepseek-r1:8b}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      RAGMARK_INGEST_ROOT: /data/docs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../corpora/ragmark-demo-es/docs:/data/docs:ro
+    ports:
+      - "127.0.0.1:${RAGMARK_API_PORT:-8800}:8000"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+
+  web:
+    # Static browser demo: demo/web/ over the exported index in demo/export/.
+    image: python:3.12-slim
+    command: ["python", "-m", "http.server", "8080", "--directory", "/srv"]
+    volumes:
+      - ../demo:/srv:ro
+    ports:
+      - "127.0.0.1:${RAGMARK_WEB_PORT:-8880}:8080"
 
   ollama:
     image: ollama/ollama:latest
     profiles: ["ollama"]
     volumes:
       - ollama:/root/.ollama
-    ports:
-      - "127.0.0.1:11434:11434"
-
-  api:
-    build:
-      context: ..
-      dockerfile: infra/Dockerfile
-    depends_on:
-      db:
-        condition: service_healthy
-    environment:
-      RAGMARK_PG_DSN: postgresql://ragmark:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/ragmark
-      RAGMARK_EMBEDDER: ${RAGMARK_EMBEDDER:-fake}
-      RAGMARK_LLM: ${RAGMARK_LLM:-mock}          # e.g. ollama:deepseek-r1:8b with the ollama profile
-      OLLAMA_HOST: http://ollama:11434
-      RAGMARK_INGEST_ROOT: /data/docs
-      RAGMARK_ALLOW_SPEND: "0"
-    volumes:
-      - ../corpora/ragmark-demo-es/docs:/data/docs:ro
-    ports:
-      - "127.0.0.1:8000:8000"
 
 volumes:
   pgdata:

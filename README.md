@@ -215,14 +215,16 @@ Resolved versions from `uv.lock` (2026-12-04).
 | File | What it is | Status |
 |---|---|---|
 | [`infra/Dockerfile`](infra/Dockerfile) | API image: Python 3.12 slim, uv, non-root, healthcheck | Not built in CI yet |
-| [`infra/docker-compose.yml`](infra/docker-compose.yml) | API + Postgres/pgvector; `--profile ollama` adds a local LLM | Local use |
+| [`infra/docker-compose.yml`](infra/docker-compose.yml) | Local demo: Postgres/pgvector, corpus seed, API with Ollama, browser search page | Tested locally, see [LOCAL-DEMO](docs/LOCAL-DEMO.md) |
 | [`infra/cloudrun/service.yaml`](infra/cloudrun/service.yaml) | Read-only API demo, scale to zero, max one instance | Template, **not applied** |
 
 ```mermaid
 flowchart LR
   subgraph Local ["Local: docker compose, $0"]
-    API[ragmark API :8000] --> PG[(Postgres + pgvector)]
-    API -. profile ollama .-> OL[Ollama :11434]
+    SEED[seed: ingest corpus] --> PG[(Postgres + pgvector)]
+    API[ragmark API :8800] --> PG
+    API --> OL[Ollama on the host :11434]
+    WEB[web :8880] --> EXP[demo/export + search.js]
   end
   subgraph Demo ["Public demo: static, $0"]
     V[Portfolio platform] --> EX[demo/export: JSON index + search.js]
@@ -233,9 +235,10 @@ flowchart LR
 ```
 
 ```powershell
-$env:POSTGRES_PASSWORD = "<local password>"
-docker compose -f infra/docker-compose.yml --profile ollama up
+docker compose -f infra/docker-compose.yml up --build -d   # or: make demo
 ```
+
+Browser search at http://127.0.0.1:8880/web/, API at http://127.0.0.1:8800/docs, answers from `ollama:deepseek-r1:8b` on the host. Full walkthrough, live-demo script and how to stop it: [docs/LOCAL-DEMO.md](docs/LOCAL-DEMO.md).
 
 The public demo needs no server: the platform serves `demo/export/` and `search.js` ranks in the browser. Deploying the Cloud Run template needs approval, a GCP project and a budget alert. Details in [infra/README.md](infra/README.md).
 
@@ -278,6 +281,8 @@ p50 was measured on an idle machine; in the video, with Ollama using the CPU, Mi
 Reproduce: `uv run ragmark bench configs/bench/demo-es.yaml`.
 
 ## 10. Try it
+
+**Fastest way to see it:** `make demo` (Docker + Ollama), see [docs/LOCAL-DEMO.md](docs/LOCAL-DEMO.md).
 
 **Requirements:** Python 3.12 and [uv](https://docs.astral.sh/uv/). Optional: [Ollama](https://ollama.com) for local answers, Docker for Postgres, Node for the parity check.
 
