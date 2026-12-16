@@ -367,7 +367,7 @@ answer (ollama:deepseek-r1:8b):
 
 **Flow:** `feature/*` → `develop` → `staging` → `main` → version tag on `main`, each step merged with a merge commit and checked by CI. A `hotfix/*` starts from `main` and is merged back into `staging` and `develop`.
 
-Real history of v0.1.0:
+Real history up to v0.1.1:
 
 ```mermaid
 gitGraph
@@ -483,6 +483,23 @@ gitGraph
    merge develop
    checkout main
    merge staging tag: "v0.1.0"
+   checkout develop
+   branch feature/local-demo
+   commit id: "One-command local demo"
+   checkout develop
+   merge feature/local-demo
+   branch chore/media-polish
+   commit id: "English demo media"
+   checkout develop
+   merge chore/media-polish
+   branch chore/release-0.1.1
+   commit id: "Changelog 0.1.1"
+   checkout develop
+   merge chore/release-0.1.1
+   checkout staging
+   merge develop
+   checkout main
+   merge staging tag: "v0.1.1"
 ```
 
 ### How to contribute
