@@ -291,7 +291,9 @@ git clone https://github.com/danielyatacoblas/ragmark
 cd ragmark
 uv sync
 uv run ragmark ingest corpora/ragmark-demo-es/docs --db demo.db
-uv run ragmark query "¿Qué valor se usa normalmente para la constante k de RRF?" --db demo.db --answer
+uv run ragmark query "¿Qué valor suele tener el parámetro k1 en BM25?" --db demo.db --answer
+# answer (synthetic): El parámetro k1 controla esa saturación; un valor típico es 1,2. [1]
+#   [1] bm25.md (ok)
 ```
 
 With semantic local embeddings and a local model (no cost):
