@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections.abc import Sequence
 from dataclasses import replace
@@ -19,6 +20,16 @@ from ragmark.retrieve import RETRIEVERS, build_retriever
 from ragmark.store import EmbedderMismatchError, SQLiteVecStore
 
 DEFAULT_DB = "ragmark.db"
+
+
+def _open_store(args: argparse.Namespace, spec: str | None = None, dim: int | None = None) -> Any:
+    """SQLite by default; Postgres + pgvector with ``--pg-dsn`` or ``RAGMARK_PG_DSN``."""
+    dsn = getattr(args, "pg_dsn", None) or os.environ.get("RAGMARK_PG_DSN")
+    if dsn:
+        from ragmark.store.pgvector import PgVectorStore
+
+        return PgVectorStore(dsn, spec, dim)
+    return SQLiteVecStore(args.db, spec, dim)
 
 
 def _print_json(data: Any) -> None:
@@ -42,7 +53,8 @@ def _cmd_ingest(args: argparse.Namespace) -> int:
 
         cache = Path(args.db).with_suffix(".context-cache.json")
         contextualizer = Contextualizer(make_llm(args.contextual_llm), cache_path=cache)
-    with SQLiteVecStore(args.db, embedder.spec, embedder.dim) as store:
+    where = "postgres" if (args.pg_dsn or os.environ.get("RAGMARK_PG_DSN")) else args.db
+    with _open_store(args, embedder.spec, embedder.dim) as store:
         stats = ingest(args.paths, store, embedder, chunker, contextualizer)
         store.set_meta(
             "chunker",
@@ -52,7 +64,7 @@ def _cmd_ingest(args: argparse.Namespace) -> int:
         )
         total_docs, total_chunks = store.count_documents(), store.count_chunks()
     print(
-        f"ingested {stats.documents} documents, {stats.chunks} chunks into {args.db} "
+        f"ingested {stats.documents} documents, {stats.chunks} chunks into {where} "
         f"(index now: {total_docs} documents, {total_chunks} chunks; "
         f"embedder {embedder.spec}; chunker {config.strategy} size={config.size} "
         f"overlap={config.overlap})"
@@ -89,13 +101,13 @@ def _score_detail(scores: dict[str, float]) -> str:
 
 
 def _cmd_query(args: argparse.Namespace) -> int:
-    if not Path(args.db).exists():
+    if not (args.pg_dsn or os.environ.get("RAGMARK_PG_DSN")) and not Path(args.db).exists():
         print(f"index not found: {args.db} (run `ragmark ingest` first)", file=sys.stderr)
         return 2
     from ragmark.generate import extractive_answer, generate_answer
     from ragmark.rerank import make_reranker
 
-    with SQLiteVecStore(args.db) as store:
+    with _open_store(args) as store:
         embedder = make_embedder(store.embedder_spec)
         reranker = make_reranker(args.rerank) if args.rerank else None
         retriever = build_retriever(args.method, store, embedder, reranker=reranker)
@@ -166,7 +178,7 @@ def _cmd_eval(args: argparse.Namespace) -> int:
     from ragmark.eval.harness import evaluate_retrieval
 
     items = load_queries_json(args.queries)
-    with SQLiteVecStore(args.db) as store:
+    with _open_store(args) as store:
         embedder = make_embedder(store.embedder_spec)
         retriever = build_retriever(args.method, store, embedder)
         report = evaluate_retrieval(retriever, items, doc_key=lambda h: Path(h.source).name)
@@ -251,6 +263,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("ingest", help="parse, chunk, embed and index files or folders")
     p.add_argument("paths", nargs="+", help="files or folders (.md .html .pdf .docx)")
     p.add_argument("--db", default=DEFAULT_DB, help=f"SQLite index file (default {DEFAULT_DB})")
+    p.add_argument("--pg-dsn", help="use Postgres + pgvector instead (or set RAGMARK_PG_DSN)")
     p.add_argument("--embedder", default="fake", help="fake[:dim] | bge-m3 | st:<model id>")
     p.add_argument("--config", help="YAML with a 'chunker:' section")
     p.add_argument("--strategy", choices=STRATEGIES, help="override chunking strategy")
@@ -262,6 +275,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("query", help="search the index, optionally answer with citations")
     p.add_argument("text", help="question or keywords")
     p.add_argument("--db", default=DEFAULT_DB)
+    p.add_argument("--pg-dsn", help="use Postgres + pgvector instead (or set RAGMARK_PG_DSN)")
     p.add_argument("-k", type=int, default=5, help="number of results (default 5)")
     p.add_argument("--method", choices=RETRIEVERS, default="hybrid")
     p.add_argument("--rerank", help="none | local[:model] | voyage[:model] (hybrid only)")
@@ -273,6 +287,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("eval", help="retrieval metrics for labeled questions")
     p.add_argument("queries", help="queries.json with relevant_doc_ids as file names")
     p.add_argument("--db", default=DEFAULT_DB)
+    p.add_argument("--pg-dsn", help="use Postgres + pgvector instead (or set RAGMARK_PG_DSN)")
     p.add_argument("--method", choices=RETRIEVERS, default="hybrid")
     p.add_argument("--rows", action="store_true", help="include per-question rows")
     p.set_defaults(func=_cmd_eval)

@@ -7,6 +7,26 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Added
+
+- One-command local demo (`docker compose -f infra/docker-compose.yml up --build -d` or
+  `make demo`): Postgres + pgvector, a seed job that indexes the demo corpus, the API answering
+  with Ollama on the host, and a static browser search page (`demo/web/`). Guide in
+  `docs/LOCAL-DEMO.md`.
+- `--pg-dsn` (or `RAGMARK_PG_DSN`) for `ragmark ingest`, `query` and `eval`.
+- `Makefile` with `demo`, `demo-down`, `demo-reset`, `demo-logs` and `test`.
+
+### Changed
+
+- The compose demo publishes the API on port 8800 and the web page on 8880 (configurable),
+  and uses a local-only default database password.
+- Demo video, GIF, screenshots and showcase re-recorded in English: fixed header and caption
+  bar, the cited passage next to the answer, the real local-model latency, a note that the
+  browser embedder is not semantic, and a closing architecture frame. `scripts/record-demo.py`
+  now fails if a frame's content overflows.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

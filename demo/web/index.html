@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ragmark · live demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d1117; color: #e6edf3; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { margin: 0 0 4px; font-size: 32px; }
+  .sub { color: #8b949e; margin: 0 0 24px; }
+  input { width: 100%; padding: 12px 16px; font-size: 18px; background: #010409; color: #fff;
+          border: 1px solid #388bfd; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  th { color: #8b949e; font-weight: 400; }
+  td.num { color: #ffa657; font-family: Consolas, monospace; white-space: nowrap; }
+  td small { display: block; color: #8b949e; margin-top: 2px; }
+  section { margin-top: 36px; }
+  select { width: 100%; padding: 10px; background: #010409; color: #fff; border: 1px solid #30363d; border-radius: 8px; font-size: 15px; }
+  .answer { margin-top: 12px; padding: 14px 16px; background: #0b1d33; border: 1px solid #1f6feb; border-radius: 8px; }
+  .tag { display: inline-block; padding: 2px 8px; border: 1px solid #30363d; border-radius: 999px; color: #8b949e; font-size: 13px; margin-right: 6px; }
+  a { color: #58a6ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ragmark</h1>
+  <p class="sub">Hybrid search (BM25 + vectors + RRF) running in your browser over the exported index. No server, no API key.
+    <span id="meta"></span></p>
+  <input id="q" placeholder="Ask in Spanish, e.g. ¿cómo combino BM25 con la búsqueda vectorial?" autofocus>
+  <table><thead><tr><th>#</th><th>chunk</th><th>bm25</th><th>vector</th><th>rrf</th></tr></thead><tbody id="rows"></tbody></table>
+
+  <section>
+    <h2>Recorded answers</h2>
+    <p class="sub">The 30 labeled questions, with the answer and citations recorded by <code>ragmark demo export</code>. Each says its source.</p>
+    <select id="recorded"></select>
+    <div class="answer" id="answer"></div>
+  </section>
+
+  <section>
+    <p class="sub">Live API with a local LLM: <a href="http://127.0.0.1:8800/docs">http://127.0.0.1:8800/docs</a> (when the docker compose demo is running).</p>
+  </section>
+</main>
+<script type="module">
+  import { hybridSearch } from "../export/search.js";
+  const load = (p) => fetch(`../export/${p}`).then((r) => r.json());
+  const [bm25, vectors, chunks, queries, manifest] = await Promise.all([
+    load("index/bm25.json"), load("index/vectors.json"), load("index/chunks.json"),
+    load("queries.json"), load("manifest.json"),
+  ]);
+  const byId = Object.fromEntries(chunks.map((c) => [c.id, c]));
+  document.getElementById("meta").textContent =
+    `${manifest.corpus.chunks} chunks · embedder ${manifest.embedder.spec}` +
+    (manifest.embedder.semantic ? "" : " (hashing, not semantic)");
+
+  const q = document.getElementById("q");
+  const rows = document.getElementById("rows");
+  const cell = (tr, text, cls, small) => {
+    const td = document.createElement("td");
+    td.textContent = text;
+    if (cls) td.className = cls;
+    if (small) { const s = document.createElement("small"); s.textContent = small; td.appendChild(s); }
+    tr.appendChild(td);
+  };
+  const render = () => {
+    rows.replaceChildren();
+    if (!q.value.trim()) return;
+    hybridSearch(bm25, vectors, q.value, 5).forEach((h, i) => {
+      const c = byId[h.id];
+      const tr = document.createElement("tr");
+      cell(tr, String(i + 1));
+      cell(tr, c.file + (c.headings.length ? " § " + c.headings.at(-1) : ""), "", c.text.slice(0, 140) + "…");
+      cell(tr, h.scores.bm25 != null ? `#${h.scores.bm25_rank} ${h.scores.bm25.toFixed(2)}` : "—", "num");
+      cell(tr, h.scores.vector != null ? `#${h.scores.vector_rank} ${h.scores.vector.toFixed(3)}` : "—", "num");
+      cell(tr, h.rrf.toFixed(4), "num");
+      rows.appendChild(tr);
+    });
+  };
+  q.addEventListener("input", render);
+
+  const sel = document.getElementById("recorded");
+  const ans = document.getElementById("answer");
+  for (const item of queries.queries) {
+    const o = document.createElement("option");
+    o.value = item.id;
+    o.textContent = `${item.id} · ${item.question}`;
+    sel.appendChild(o);
+  }
+  const show = () => {
+    const item = queries.queries.find((x) => x.id === sel.value);
+    ans.replaceChildren();
+    const src = document.createElement("span"); src.className = "tag"; src.textContent = `source: ${item.answer.source}`;
+    const hit = document.createElement("span"); hit.className = "tag"; hit.textContent = item.hit_at_k ? "gold doc in top 5" : "gold doc missed";
+    const text = document.createElement("p"); text.textContent = item.answer.text;
+    const cites = document.createElement("p"); cites.className = "sub";
+    cites.textContent = item.answer.citations.map((c) => `[${c.marker}] ${c.file} (${c.supported ? "supported" : "weak"})`).join(" · ") || "no citations";
+    ans.append(src, hit, text, cites);
+  };
+  sel.addEventListener("change", show);
+  show();
+</script>
+</body>
+</html>
