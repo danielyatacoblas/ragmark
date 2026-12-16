@@ -12,11 +12,11 @@
 [![pyright strict](https://img.shields.io/badge/pyright-strict-informational)](pyproject.toml)
 ![Paid APIs off by default](https://img.shields.io/badge/paid%20APIs-off%20by%20default-black)
 
-![ragmark: live hybrid search in the browser, hybrid search with per-method scores, benchmark](docs/showcase.png)
+![ragmark: hybrid search with per-method scores, cited answer with its passage, benchmark](docs/showcase.png)
 
-<img src="docs/media/demo.gif" alt="Demo: ingest, hybrid search with scores, answer with verified citations, benchmark, in-browser search" width="760">
+<img src="docs/media/demo.gif" alt="Demo on a CPU-only laptop: ingest, hybrid search with scores, cited answer with its passage, benchmark, in-browser search" width="760">
 
-<sub><a href="docs/media/demo.mp4">Full demo video (MP4, 72 s)</a> · live demo on the portfolio platform: coming soon</sub>
+<sub><a href="docs/media/demo.mp4">Full demo video (MP4, 69 s)</a> · live demo on the portfolio platform: coming soon</sub>
 
 </div>
 
@@ -215,14 +215,16 @@ Resolved versions from `uv.lock` (2026-12-04).
 | File | What it is | Status |
 |---|---|---|
 | [`infra/Dockerfile`](infra/Dockerfile) | API image: Python 3.12 slim, uv, non-root, healthcheck | Not built in CI yet |
-| [`infra/docker-compose.yml`](infra/docker-compose.yml) | API + Postgres/pgvector; `--profile ollama` adds a local LLM | Local use |
+| [`infra/docker-compose.yml`](infra/docker-compose.yml) | Local demo: Postgres/pgvector, corpus seed, API with Ollama, browser search page | Tested locally, see [LOCAL-DEMO](docs/LOCAL-DEMO.md) |
 | [`infra/cloudrun/service.yaml`](infra/cloudrun/service.yaml) | Read-only API demo, scale to zero, max one instance | Template, **not applied** |
 
 ```mermaid
 flowchart LR
   subgraph Local ["Local: docker compose, $0"]
-    API[ragmark API :8000] --> PG[(Postgres + pgvector)]
-    API -. profile ollama .-> OL[Ollama :11434]
+    SEED[seed: ingest corpus] --> PG[(Postgres + pgvector)]
+    API[ragmark API :8800] --> PG
+    API --> OL[Ollama on the host :11434]
+    WEB[web :8880] --> EXP[demo/export + search.js]
   end
   subgraph Demo ["Public demo: static, $0"]
     V[Portfolio platform] --> EX[demo/export: JSON index + search.js]
@@ -233,9 +235,10 @@ flowchart LR
 ```
 
 ```powershell
-$env:POSTGRES_PASSWORD = "<local password>"
-docker compose -f infra/docker-compose.yml --profile ollama up
+docker compose -f infra/docker-compose.yml up --build -d   # or: make demo
 ```
+
+Browser search at http://127.0.0.1:8880/web/, API at http://127.0.0.1:8800/docs, answers from `ollama:deepseek-r1:8b` on the host. Full walkthrough, live-demo script and how to stop it: [docs/LOCAL-DEMO.md](docs/LOCAL-DEMO.md).
 
 The public demo needs no server: the platform serves `demo/export/` and `search.js` ranks in the browser. Deploying the Cloud Run template needs approval, a GCP project and a budget alert. Details in [infra/README.md](infra/README.md).
 
@@ -271,13 +274,15 @@ Demo corpus: 14 documents, 58 chunks, 30 hand-labeled Spanish questions; 95 % bo
 | C6 | full context | pending | | | needs a generator |
 | V1, V2 | Vertex AI RAG Engine and control | pending | | | needs spend |
 
-p50 was measured on an idle machine; in the video, with Ollama using the CPU, MiniLM search rises to about 1.7 s. Answers in `demo/export/`: 3 from `ollama:deepseek-r1:8b`, 27 `synthetic` (extractive baseline, no LLM). Claude and Gemini columns stay "pending a real run".
+p50 was measured on an idle machine. Answers in `demo/export/`: 3 from `ollama:deepseek-r1:8b`, 27 `synthetic` (extractive baseline, no LLM). Claude and Gemini columns stay "pending a real run".
 
 **Reading the table honestly:** this corpus is small and written by the same author as the questions, so lexical and semantic search both hit the ceiling. It proves the pipeline works; it does not say which method wins. The hypotheses need MIRACL-es, SQAC and SQuAD 2.0 ([benchmarks/README.md](benchmarks/README.md)).
 
 Reproduce: `uv run ragmark bench configs/bench/demo-es.yaml`.
 
 ## 10. Try it
+
+**Fastest way to see it:** `make demo` (Docker + Ollama), see [docs/LOCAL-DEMO.md](docs/LOCAL-DEMO.md).
 
 **Requirements:** Python 3.12 and [uv](https://docs.astral.sh/uv/). Optional: [Ollama](https://ollama.com) for local answers, Docker for Postgres, Node for the parity check.
 
@@ -362,7 +367,7 @@ answer (ollama:deepseek-r1:8b):
 
 **Flow:** `feature/*` → `develop` → `staging` → `main` → version tag on `main`, each step merged with a merge commit and checked by CI. A `hotfix/*` starts from `main` and is merged back into `staging` and `develop`.
 
-Real history of v0.1.0:
+Real history up to v0.1.1:
 
 ```mermaid
 gitGraph
@@ -478,6 +483,23 @@ gitGraph
    merge develop
    checkout main
    merge staging tag: "v0.1.0"
+   checkout develop
+   branch feature/local-demo
+   commit id: "One-command local demo"
+   checkout develop
+   merge feature/local-demo
+   branch chore/media-polish
+   commit id: "English demo media"
+   checkout develop
+   merge chore/media-polish
+   branch chore/release-0.1.1
+   commit id: "Changelog 0.1.1"
+   checkout develop
+   merge chore/release-0.1.1
+   checkout staging
+   merge develop
+   checkout main
+   merge staging tag: "v0.1.1"
 ```
 
 ### How to contribute

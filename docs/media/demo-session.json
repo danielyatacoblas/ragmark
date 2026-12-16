@@ -1,0 +1,186 @@
+{
+  "recorded_at": "2026-12-15",
+  "machine": "CPU-only laptop, no GPU",
+  "files": [
+    "bm25.md",
+    "cache-de-prompt.md",
+    "chunking.md",
+    "citas.md",
+    "contexto-completo.md",
+    "contextual-retrieval.md",
+    "costos.md",
+    "embeddings.md",
+    "evaluacion-recuperacion.md",
+    "evaluacion-respuestas.md",
+    "pgvector.md",
+    "reranking.md",
+    "rrf.md",
+    "sqlite-fts5.md"
+  ],
+  "ingest": {
+    "cmd": "ragmark ingest corpora/ragmark-demo-es/docs --db .demo-video.db --embedder st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "out": [
+      "ingested 14 documents, 58 chunks into .demo-video.db (index now: 14 documents, 58 chunks; embedder st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2; chunker heading size=1200 overlap=100)"
+    ]
+  },
+  "query": {
+    "cmd": "ragmark query \"¿Qué valor se usa normalmente para la constante k de RRF?\" --db .demo-video.db -k 3",
+    "out": [
+      "1. [0.0325] rrf.md § Reciprocal Rank Fusion > La fórmula",
+      "   bm25 #1 6.756 · vector #2 0.529 · rrf 0.0325",
+      "   La fórmula Cada documento recibe la suma de 1 / (k + posición) en cada lista donde aparece. La posición empieza en 1. La constante k suele valer 60. Un documen…",
+      "2. [0.0323] evaluacion-recuperacion.md § Métricas de recuperación > Recall@k",
+      "   bm25 #3 4.936 · vector #1 0.529 · rrf 0.0323",
+      "   Recall@k Recall@k es la fracción de documentos relevantes que aparecen entre los k primeros resultados. Con un solo documento relevante, vale 1 si aparece y 0 …",
+      "3. [0.0315] rrf.md § Reciprocal Rank Fusion > Por qué es robusta",
+      "   bm25 #4 4.931 · vector #3 0.485 · rrf 0.0315",
+      "   Por qué es robusta RRF solo usa posiciones, no puntajes. No hace falta calibrar la escala de BM25 contra la escala del coseno, que son muy distintas."
+    ]
+  },
+  "bench": {
+    "cmd": "ragmark bench configs/bench/demo-es.yaml --out .demo-video-bench",
+    "rows": [
+      {
+        "id": "C1",
+        "label": "Vector only (baseline)",
+        "status": "done",
+        "recall": {
+          "n": 30,
+          "mean": 0.9833333333333333,
+          "ci_low": 0.95,
+          "ci_high": 1.0
+        },
+        "mrr": {
+          "n": 30,
+          "mean": 0.95,
+          "ci_low": 0.9,
+          "ci_high": 1.0
+        },
+        "p50": 10.746899999503512
+      },
+      {
+        "id": "C1f",
+        "label": "Vector only, fake hashing embedder (browser demo index)",
+        "status": "done",
+        "recall": {
+          "n": 30,
+          "mean": 0.9166666666666666,
+          "ci_low": 0.8166666666666667,
+          "ci_high": 1.0
+        },
+        "mrr": {
+          "n": 30,
+          "mean": 0.7225396825396826,
+          "ci_low": 0.5966607142857142,
+          "ci_high": 0.840892857142857
+        },
+        "p50": 0.7422000053338706
+      },
+      {
+        "id": "C2",
+        "label": "BM25 only",
+        "status": "done",
+        "recall": {
+          "n": 30,
+          "mean": 0.9833333333333333,
+          "ci_low": 0.95,
+          "ci_high": 1.0
+        },
+        "mrr": {
+          "n": 30,
+          "mean": 0.95,
+          "ci_low": 0.9,
+          "ci_high": 1.0
+        },
+        "p50": 0.37885000347159803
+      },
+      {
+        "id": "C3",
+        "label": "Hybrid BM25 + vector + RRF",
+        "status": "done",
+        "recall": {
+          "n": 30,
+          "mean": 0.9833333333333333,
+          "ci_low": 0.95,
+          "ci_high": 1.0
+        },
+        "mrr": {
+          "n": 30,
+          "mean": 0.95,
+          "ci_low": 0.9,
+          "ci_high": 1.0
+        },
+        "p50": 11.107100006483961
+      },
+      {
+        "id": "C3f",
+        "label": "Hybrid with the fake hashing embedder (same as the browser demo)",
+        "status": "done",
+        "recall": {
+          "n": 30,
+          "mean": 0.95,
+          "ci_low": 0.8666666666666667,
+          "ci_high": 1.0
+        },
+        "mrr": {
+          "n": 30,
+          "mean": 0.8742063492063491,
+          "ci_low": 0.7761904761904762,
+          "ci_high": 0.955625
+        },
+        "p50": 1.676349995250348
+      },
+      {
+        "id": "C4",
+        "label": "Hybrid + contextual retrieval (local Ollama)",
+        "status": "pending",
+        "reason": "takes hours on this CPU"
+      },
+      {
+        "id": "C5",
+        "label": "Hybrid + local reranker",
+        "status": "pending",
+        "reason": "reranker model (~2 GB) not downloaded"
+      },
+      {
+        "id": "C6",
+        "label": "Full context (whole corpus in the prompt)",
+        "status": "pending",
+        "reason": "only measurable with an LLM generator"
+      },
+      {
+        "id": "C0",
+        "label": "Closed-book (no retrieval), contamination control",
+        "status": "pending",
+        "reason": "takes hours on this CPU"
+      },
+      {
+        "id": "V1",
+        "label": "Vertex AI RAG Engine, default parameters",
+        "status": "pending",
+        "reason": "needs a paid API (no spend approved)"
+      },
+      {
+        "id": "V2",
+        "label": "C1 with the V1 embedding (engine vs embedding control)",
+        "status": "pending",
+        "reason": "needs a paid API (no spend approved)"
+      }
+    ]
+  },
+  "answer": {
+    "cmd": "ragmark query \"¿Qué valor se usa normalmente para la constante k de RRF?\" --db .demo-video.db -k 3 --llm ollama:deepseek-r1:8b --json",
+    "text": "60 [1].",
+    "source": "ollama:deepseek-r1:8b",
+    "citations": [
+      {
+        "marker": 1,
+        "file": "rrf.md",
+        "supported": true,
+        "heading": "Reciprocal Rank Fusion > La fórmula",
+        "text": "La fórmula\n\nCada documento recibe la suma de 1 / (k + posición) en cada lista donde aparece. La posición empieza en 1. La constante k suele valer 60.\n\nUn documento que sale tercero en BM25 y primero en la búsqueda vectorial suma 1/63 + 1/61."
+      }
+    ],
+    "seconds": 89
+  }
+}

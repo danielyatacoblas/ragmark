@@ -15,7 +15,7 @@ spec:
       containerConcurrency: 20
       timeoutSeconds: 30
       containers:
-        - image: REGION-docker.pkg.dev/PROJECT/ragmark/ragmark:0.1.0
+        - image: REGION-docker.pkg.dev/PROJECT/ragmark/ragmark:0.1.1
           ports:
             - containerPort: 8000
           env:
