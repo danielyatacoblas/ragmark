@@ -12,11 +12,11 @@
 [![pyright strict](https://img.shields.io/badge/pyright-strict-informational)](pyproject.toml)
 ![Paid APIs off by default](https://img.shields.io/badge/paid%20APIs-off%20by%20default-black)
 
-![ragmark: live hybrid search in the browser, hybrid search with per-method scores, benchmark](docs/showcase.png)
+![ragmark: hybrid search with per-method scores, cited answer with its passage, benchmark](docs/showcase.png)
 
-<img src="docs/media/demo.gif" alt="Demo: ingest, hybrid search with scores, answer with verified citations, benchmark, in-browser search" width="760">
+<img src="docs/media/demo.gif" alt="Demo on a CPU-only laptop: ingest, hybrid search with scores, cited answer with its passage, benchmark, in-browser search" width="760">
 
-<sub><a href="docs/media/demo.mp4">Full demo video (MP4, 72 s)</a> · live demo on the portfolio platform: coming soon</sub>
+<sub><a href="docs/media/demo.mp4">Full demo video (MP4, 69 s)</a> · live demo on the portfolio platform: coming soon</sub>
 
 </div>
 
@@ -274,7 +274,7 @@ Demo corpus: 14 documents, 58 chunks, 30 hand-labeled Spanish questions; 95 % bo
 | C6 | full context | pending | | | needs a generator |
 | V1, V2 | Vertex AI RAG Engine and control | pending | | | needs spend |
 
-p50 was measured on an idle machine; in the video, with Ollama using the CPU, MiniLM search rises to about 1.7 s. Answers in `demo/export/`: 3 from `ollama:deepseek-r1:8b`, 27 `synthetic` (extractive baseline, no LLM). Claude and Gemini columns stay "pending a real run".
+p50 was measured on an idle machine. Answers in `demo/export/`: 3 from `ollama:deepseek-r1:8b`, 27 `synthetic` (extractive baseline, no LLM). Claude and Gemini columns stay "pending a real run".
 
 **Reading the table honestly:** this corpus is small and written by the same author as the questions, so lexical and semantic search both hit the ceiling. It proves the pipeline works; it does not say which method wins. The hypotheses need MIRACL-es, SQAC and SQuAD 2.0 ([benchmarks/README.md](benchmarks/README.md)).
 
