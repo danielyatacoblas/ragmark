@@ -7,6 +7,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
 ### Added
 
 - One-command local demo (`docker compose -f infra/docker-compose.yml up --build -d` or
@@ -20,6 +22,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 - The compose demo publishes the API on port 8800 and the web page on 8880 (configurable),
   and uses a local-only default database password.
+- Demo video, GIF, screenshots and showcase re-recorded in English: fixed header and caption
+  bar, the cited passage next to the answer, the real local-model latency, a note that the
+  browser embedder is not semantic, and a closing architecture frame. `scripts/record-demo.py`
+  now fails if a frame's content overflows.
 
 ## [0.1.0] - 2026-12-04
 

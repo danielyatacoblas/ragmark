@@ -40,7 +40,7 @@ Ports are configurable with `RAGMARK_API_PORT` and `RAGMARK_WEB_PORT`. Check tha
 curl http://127.0.0.1:8800/health
 ```
 
-Expected: `{"status":"ok","version":"0.1.0","store":"pgvector","embedder":"fake:256","docs":14,"chunks":58}`.
+Expected: `{"status":"ok","version":"0.1.1","store":"pgvector","embedder":"fake:256","docs":14,"chunks":58}`.
 
 ## Show it live (about 5 minutes)
 
